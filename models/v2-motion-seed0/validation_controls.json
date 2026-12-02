@@ -1,0 +1,32 @@
+{
+  "true": {
+    "step1_visual_mse": 0.09265837253871978,
+    "step1_proprio_mse": 0.0019401438125816895,
+    "step1_moving_patch_mse": 0.23399252299905607,
+    "step2_visual_mse": 0.12501081092315808,
+    "step2_proprio_mse": 0.0024955137762669452,
+    "step2_moving_patch_mse": 0.3052906242215581,
+    "total_loss": 0.18929583862881114,
+    "uniform_total_loss": 0.10889234769631896
+  },
+  "shuffled": {
+    "step1_visual_mse": 0.3584753964178003,
+    "step1_proprio_mse": 0.3266573882081726,
+    "step1_moving_patch_mse": 1.3059195428759904,
+    "step2_visual_mse": 0.5519635268372663,
+    "step2_proprio_mse": 0.6736444493596393,
+    "step2_moving_patch_mse": 1.6955250739038252,
+    "total_loss": 0.9909956485187181,
+    "uniform_total_loss": 0.4682442252442502
+  },
+  "no_action": {
+    "step1_visual_mse": 0.3039866716952243,
+    "step1_proprio_mse": 0.17261256834286828,
+    "step1_moving_patch_mse": 1.231186463579274,
+    "step2_visual_mse": 0.4802556297692813,
+    "step2_proprio_mse": 0.35170468065878496,
+    "step2_moving_patch_mse": 1.6930888950857415,
+    "total_loss": 0.9339564625454225,
+    "uniform_total_loss": 0.3989481973919299
+  }
+}

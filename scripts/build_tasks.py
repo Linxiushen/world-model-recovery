@@ -19,7 +19,8 @@ from wm_recovery.environment import PushTEnvironment
 from wm_recovery.tasks import ImageGoalTask, POLICY_KEYS, TASK_SCHEMA, pose_goal_success
 
 
-TASK_SPLITS = {"development": range(300, 310), "final_test": range(10000, 10030)}
+TASK_SPLITS = {"development": range(300, 310), "final_test": range(10000, 10030),
+               "final_v2": range(20000, 20030)}
 SEARCH = {
     "maximum_microsteps": 600, "reference_microsteps": 25, "first_start_microstep": 10,
     "candidate_stride": 5, "frameskip": 5, "history_length": 3,
@@ -141,11 +142,14 @@ def main():
     seeds = parse_seeds(args.seeds)
     if any(seed not in TASK_SPLITS[args.split] for seed in seeds):
         parser.error(f"seed outside declared {args.split} partition")
-    if args.split == "final_test" and (args.freeze_manifest is None or not args.freeze_manifest.is_file()):
-        parser.error("final_test task generation requires a saved freeze manifest")
+    if args.split in {"final_test", "final_v2"} and (args.freeze_manifest is None or not args.freeze_manifest.is_file()):
+        parser.error("final task generation requires a saved freeze manifest")
     if args.split == "final_test":
         from wm_recovery.provenance import verify_frozen_generation
         verify_frozen_generation(args.freeze_manifest, seeds, Path(__file__).resolve().parents[1], size=args.size)
+    if args.split == "final_v2":
+        from wm_recovery.provenance_v2 import verify_frozen_generation_v2
+        verify_frozen_generation_v2(args.freeze_manifest, seeds, Path(__file__).resolve().parents[1], size=args.size)
     args.out.mkdir(parents=True, exist_ok=False)
     root = Path(__file__).resolve().parents[1]
     manifest = {

@@ -1,4 +1,170 @@
-# Reproducing the experiment
+# Reproducing World Model Recovery
+
+Run commands from the project root. The default public branch contains the v2
+source and both historical v1 and v2 results. The verified accelerator is Apple
+M5 / MPS with 24 GB unified memory. CPU model wiring was checked separately;
+full CPU evaluation is slow. CUDA is an available device option, not a tested
+performance or outcome claim. No robot, paid model API or cloud GPU is required.
+
+## v2: inspect and verify without a model download
+
+```bash
+git clone https://github.com/Linxiushen/world-model-recovery.git
+cd world-model-recovery
+python3 release_tools/verify_release.py
+python3 -m http.server 8800 --bind 127.0.0.1
+# http://127.0.0.1:8800/results/v2/index.html
+# http://127.0.0.1:8800/results/v2/final-gallery/index.html
+```
+
+The standard-library verifier checks frozen local source, adapter and task
+hashes, the amendment runner, complete control panels, recorded episode hashes,
+and shared forecast observation files. Before the official fetch, it explicitly
+lists upstream source files absent from the cache. It does not rerun physics,
+model inference or statistical estimation. A Release ZIP's file manifest can
+also be checked with `--package-manifest PACKAGE-MANIFEST.json`.
+
+The HTML report and its 18 fixed replay cases require no model server. These
+are recorded simulator trajectories, not live browser inference. All 174 control
+episodes and 29 common forecast tasks are included. The original assignment had
+30 tasks; seed 20021 could not be generated under the frozen search budget.
+The [amendment](../results/v2/PROTOCOL_CHANGE.md) evaluates all 29 constructible
+tasks without replacing the missing seed or scoring it as a model failure.
+
+Public path normalization changes only declared configuration/directory metadata.
+The publication map records original and public hashes; numerical measurements,
+frozen source, model weights, task files, original freeze and amendment runner
+remain unchanged. Original run/delivery receipts describe the bytes audited
+before release; some document hashes predate the updated release documentation.
+The current package manifest binds the distributed files.
+
+## v2: install and check the original source/model inputs
+
+```bash
+uv sync --frozen --python 3.12
+uv run python -m unittest discover -s tests -q
+uv run python -m integrations.dino_wm.fetch
+uv run python release_tools/verify_release.py --require-upstream
+uv run python release_tools/reproduce_v2.py --verify-only
+uv run python -m integrations.dino_wm.smoke --device mps --out artifacts/my-smoke
+```
+
+The official source and model downloads exceed 1 GB. The fetch command verifies
+pinned source revisions and the base archive digest. The first model load also
+downloads and verifies the DINOv2 encoder. The adapter checks the actual base and
+encoder identities. Base weights and downloaded source stay under `.cache/`;
+they are not redistributed in this project. See the
+[provenance and licensing notes](../integrations/dino_wm/README.md).
+
+Use `--device cpu` for a CPU smoke. The published control comparison used an
+FP16 predictor with an FP32 encoder on MPS; forecast error evaluation used FP32.
+Different devices can change planning choices. A successful wiring check is
+not a guarantee of identical success counts on another machine.
+
+## v2: one development episode with the candidate adapter
+
+This is a quick end-to-end wiring check on development seed 300, not a subset of
+the independent final evaluation. It does not require training data or latent
+caches. Use a new output directory each time.
+
+```bash
+uv run python -m scripts.build_tasks --out artifacts/reproduction/tasks-development --seeds 300:301 --split development
+uv run python -m scripts.evaluate_control \
+  --tasks artifacts/reproduction/tasks-development \
+  --out artifacts/reproduction/one-episode \
+  --seeds 300 --conditions clean --policy adapted_mpc --model-seed 0 \
+  --adapter models/v2-motion-seed0/adapter.pt \
+  --horizon 75 --planning-horizon 2 --candidates 16 --iterations 2 \
+  --batch-size 8 --proprio-weight .2 --goal-patch-weight 0 \
+  --proprio-objective embedding --predictor-precision fp16 \
+  --device mps --capture-seeds 300
+uv run python -m scripts.render_demo \
+  --trace artifacts/reproduction/one-episode/clean_300.npz \
+  --out artifacts/reproduction/one-episode-demo
+```
+
+Use `models/seed0/adapter.pt` for the v1 default on the same development task,
+with a different output directory. The grey object's pose in the goal image is
+the target. The green mark is a separate simulator reference. The initial image
+is an observation, and a truncated final action chunk can leave prediction and
+actual timestamps unmatched; the replay reports that difference.
+
+## v2: rerun all frozen forecasts and control episodes
+
+```bash
+uv run python release_tools/reproduce_v2.py \
+  --out artifacts/reproduction/v2 --device mps
+```
+
+This runs the shared 29-task prediction comparison, then 29 tasks × three
+conditions × two models = 174 control episodes. It can take substantial time.
+For just one stage, use `--mode forecasts` or `--mode control` with its own new
+output directory. A control run also generates its statistical summary.
+
+The wrapper imports the unchanged, hash-pinned original amendment runner and
+copies `amendment.json` byte-for-byte into the new output directory. Only output
+placement changes: the original runner still checks the frozen source, model,
+task and planning settings against the project root. No original result is
+overwritten, and incomplete output is preserved. A failed run requires a new
+directory; automatic resumption is not implemented. `reproduction.json` records
+the wrapper/runner/amendment identities and marks completion only after success.
+
+Do not use `scripts.evaluate_control` directly on the incomplete original v2
+manifest: that entry point correctly rejects an incomplete panel. Do not edit
+the original manifest to mark it complete, replace seed 20021, or change frozen
+weights to satisfy the guard. The explicit amendment is the valid execution
+path for this published 29-task comparison.
+
+Rerunning this already observed panel is replication, not a new independent
+test. New modeling decisions require a newly declared unseen task partition.
+All paired intervals in the published v2 comparison include zero; v1 remains
+the default. The block intervention requests 35 pixels, but seed 20013 was
+boundary-clipped to 0.193394475 pixels for both models and stays in the results.
+
+## v2: regenerate training data and train new adapters
+
+These commands write new data and new models. They do not replace the supplied
+frozen artifacts. Source-only users can generate the train and validation data
+locally; an optional raw-data release bundle avoids regeneration. Latent caches
+are regenerated with the pinned encoder and are never required for inference.
+
+```bash
+uv run python -m scripts.collect_data --out artifacts/retrain/data/train --seeds 0:40 --split train --frames 60 --frameskip 5
+uv run python -m scripts.collect_data --out artifacts/retrain/data/validation --seeds 100:108 --split validation --frames 60 --frameskip 5
+uv run python -m scripts.cache_latents --data artifacts/retrain/data/train --out artifacts/retrain/cache/train --device mps
+uv run python -m scripts.cache_latents --data artifacts/retrain/data/validation --out artifacts/retrain/cache/validation --device mps
+uv run python -m scripts.train_rollout_adapter \
+  --train artifacts/retrain/cache/train --validation artifacts/retrain/cache/validation \
+  --out artifacts/retrain/two-step --epochs 10 --steps-per-epoch 50 \
+  --batch-size 4 --rank 4 --lr .0002 --seed 0 --device mps
+uv run python -m scripts.train_motion_adapter \
+  --train artifacts/retrain/cache/train --validation artifacts/retrain/cache/validation \
+  --init-adapter artifacts/retrain/two-step/adapter.pt \
+  --out artifacts/retrain/motion --epochs 5 --steps-per-epoch 50 \
+  --batch-size 4 --rank 4 --lr .0001 --seed 0 --device mps
+```
+
+Training uses simulator seeds 0–39 and validation 100–107; development tasks use
+300–309. The published two-step run selected update 450 of its 500 updates.
+Motion continuation selected its 250th update. Total training compute was 750
+updates, while the selected parameter lineage was 450+250=700. V1 used 500
+updates; this is not an equal-training-budget or motion-loss-only causal study.
+Only training RNG seed 0 was tested for v2. New weights must be evaluated under
+a new protocol, not substituted into the original freeze.
+
+## Historical v1 instructions
+
+The remainder applies only to the historical v1 source. Use a separate clone or
+checkout so the v2 source guard is not bypassed:
+
+```bash
+git clone --branch v1-source https://github.com/Linxiushen/world-model-recovery.git world-model-recovery-v1
+cd world-model-recovery-v1
+```
+
+`v1-source` is the sanitized public source snapshot corresponding to the original
+local public candidate `e34fd388363afd8923143eb4a33dfdc6c4fd04d1`. Public commit
+identifiers differ because local path-bearing history was not published.
 
 Run commands from the project root. The verified machine is an Apple M5 with
 24 GB unified memory, using MPS. No physical robot, paid API or cloud GPU is

@@ -1,0 +1,29 @@
+{
+  "true": {
+    "step1_visual_mse": 0.09296694541709465,
+    "step1_proprio_mse": 0.0019650132236372947,
+    "step1_moving_patch_mse": 0.23669088916166833,
+    "step2_visual_mse": 0.12733593535723917,
+    "step2_proprio_mse": 0.0026939363207068375,
+    "step2_moving_patch_mse": 0.3172854203567432,
+    "total_loss": 0.1102121042398115
+  },
+  "shuffled": {
+    "step1_visual_mse": 0.35872708567369144,
+    "step1_proprio_mse": 0.32558144067042394,
+    "step1_moving_patch_mse": 1.3097944563548816,
+    "step2_visual_mse": 0.5517004955919427,
+    "step2_proprio_mse": 0.6688436035213894,
+    "step2_moving_patch_mse": 1.6994745364706767,
+    "total_loss": 0.4681620349323279
+  },
+  "no_action": {
+    "step1_visual_mse": 0.3050495564913083,
+    "step1_proprio_mse": 0.1724686360783444,
+    "step1_moving_patch_mse": 1.2360942930048495,
+    "step2_visual_mse": 0.4817038264836332,
+    "step2_proprio_mse": 0.35088274809925024,
+    "step2_moving_patch_mse": 1.6992640749044847,
+    "total_loss": 0.40019116178154945
+  }
+}

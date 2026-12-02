@@ -31,6 +31,7 @@ def run_episode(task, wm, args, condition, threshold=None):
     planner = LatentCEM(wm, horizon=args.planning_horizon, candidates=args.candidates,
                         iterations=args.iterations, elites=min(5, args.candidates),
                         batch_size=args.batch_size, proprio_weight=args.proprio_weight, seed=task.seed+937,
+                        proprio_objective=args.proprio_objective,
                         goal_patch_weight=args.goal_patch_weight, goal_patch_count=args.goal_patch_count,
                         predictor_precision=args.predictor_precision)
     # Only this policy dictionary, never the task's hidden state, enters planning.
@@ -85,6 +86,8 @@ def run_episode(task, wm, args, condition, threshold=None):
             alarm = bool(threshold is not None and residual is not None and
                          history_length == wm.num_hist and residual > threshold)
             row = {"step": env.steps-task.prefix_len, "prediction_step": predicted_step, "predicted_goal_cost": plan.predicted_cost,
+                   "predicted_visual_cost": plan.predicted_visual_cost,
+                   "predicted_proprio_cost": plan.predicted_proprio_cost,
                    "prediction_error": residual, "alarm": alarm,
                    "planning_s": plan.elapsed_s, "success": success,
                    "applied_actions": np.asarray(applied).tolist(),
@@ -138,6 +141,8 @@ def main():
     parser.add_argument("--iterations", type=int, default=4)
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--proprio-weight", type=float, default=1.)
+    parser.add_argument("--proprio-objective", choices=["embedding", "position"], default="embedding")
+    parser.add_argument("--experiment-variant", help="required for a named frozen final_v2 run")
     parser.add_argument("--goal-patch-weight", type=float, default=0.)
     parser.add_argument("--goal-patch-count", type=int, default=32)
     parser.add_argument("--predictor-precision", choices=["fp32", "fp16"], default="fp32")
@@ -174,10 +179,20 @@ def main():
     if (args.policy == "residual_mpc") != bool(args.calibration):
         raise ValueError("policy label must agree with alarm use")
     root = Path(__file__).resolve().parents[1]
-    freeze_sha = verify_frozen_run(manifest, args, root)
+    if manifest["split"] == "final_test" and args.proprio_objective != "embedding":
+        raise ValueError("v1 final runs require the original embedding proprio objective")
+    if manifest["split"] == "final_v2":
+        from wm_recovery.provenance_v2 import verify_frozen_run_v2
+        freeze_sha = verify_frozen_run_v2(manifest, args, root)
+    else:
+        freeze_sha = verify_frozen_run(manifest, args, root)
     args.out.mkdir(parents=True, exist_ok=False)
     wm = DinoWM(device=args.device)
-    verify_frozen_runtime(manifest, wm.metadata, root)
+    if manifest["split"] == "final_v2":
+        from wm_recovery.provenance_v2 import verify_frozen_runtime_v2
+        verify_frozen_runtime_v2(manifest, wm.metadata, root)
+    else:
+        verify_frozen_runtime(manifest, wm.metadata, root)
     adaptation = None
     merged_layers = []
     if args.adapter:

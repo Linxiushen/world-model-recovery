@@ -1,0 +1,50 @@
+usage: evaluate_control.py [-h] --tasks TASKS [--seeds SEEDS] --out OUT
+                           [--adapter ADAPTER] [--calibration CALIBRATION]
+                           [--policy {frozen_mpc,adapted_mpc,residual_mpc}]
+                           [--model-seed MODEL_SEED]
+                           [--conditions {clean,block_shift,camera_shift} [{clean,block_shift,camera_shift} ...]]
+                           [--horizon HORIZON]
+                           [--planning-horizon PLANNING_HORIZON]
+                           [--candidates CANDIDATES] [--iterations ITERATIONS]
+                           [--batch-size BATCH_SIZE]
+                           [--proprio-weight PROPRIO_WEIGHT]
+                           [--proprio-objective {embedding,position}]
+                           [--experiment-variant EXPERIMENT_VARIANT]
+                           [--goal-patch-weight GOAL_PATCH_WEIGHT]
+                           [--goal-patch-count GOAL_PATCH_COUNT]
+                           [--predictor-precision {fp32,fp16}]
+                           [--disturbance-step DISTURBANCE_STEP]
+                           [--shift-pixels SHIFT_PIXELS]
+                           [--camera-pixels CAMERA_PIXELS]
+                           [--capture-seeds CAPTURE_SEEDS] [--device DEVICE]
+
+Run an image-goal policy in real PushT physics; record forecasts and actual
+outcomes.
+
+options:
+  -h, --help            show this help message and exit
+  --tasks TASKS
+  --seeds SEEDS
+  --out OUT
+  --adapter ADAPTER
+  --calibration CALIBRATION
+  --policy {frozen_mpc,adapted_mpc,residual_mpc}
+  --model-seed MODEL_SEED
+  --conditions {clean,block_shift,camera_shift} [{clean,block_shift,camera_shift} ...]
+  --horizon HORIZON
+  --planning-horizon PLANNING_HORIZON
+  --candidates CANDIDATES
+  --iterations ITERATIONS
+  --batch-size BATCH_SIZE
+  --proprio-weight PROPRIO_WEIGHT
+  --proprio-objective {embedding,position}
+  --experiment-variant EXPERIMENT_VARIANT
+                        required for a named frozen final_v2 run
+  --goal-patch-weight GOAL_PATCH_WEIGHT
+  --goal-patch-count GOAL_PATCH_COUNT
+  --predictor-precision {fp32,fp16}
+  --disturbance-step DISTURBANCE_STEP
+  --shift-pixels SHIFT_PIXELS
+  --camera-pixels CAMERA_PIXELS
+  --capture-seeds CAPTURE_SEEDS
+  --device DEVICE

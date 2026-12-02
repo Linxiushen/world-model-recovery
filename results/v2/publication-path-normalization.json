@@ -1,0 +1,102 @@
+{
+  "schema": "world_model_publication_paths_v1",
+  "source_commit": "5bdb1254656915443c00811183a5fb513ff701c6",
+  "changed_files": [
+    {
+      "file": "results/v2/development-runs/motion/config.json",
+      "original_sha256": "e79c5566e29be94e7b69eca5e0e2cd5d66a77e261b68e7fa3307da5383f1b777",
+      "public_sha256": "8e73f4967774137912dd5cd7e6953a960415387ff8e52fe2e59df4e9decb66b8",
+      "changed_json_fields": [
+        "/args/tasks"
+      ],
+      "change": "Only local path metadata becomes project-relative; all other JSON values are identical."
+    },
+    {
+      "file": "results/v2/development-runs/position/config.json",
+      "original_sha256": "73babce54c90902c0c9ea4dfc44640e307b3783ff1d1d2df446c983ce5397482",
+      "public_sha256": "1aba9c6ac035ede5f54b2ec9deeac888e249a443c59228bcb3fddb4ec6f3047e",
+      "changed_json_fields": [
+        "/args/tasks"
+      ],
+      "change": "Only local path metadata becomes project-relative; all other JSON values are identical."
+    },
+    {
+      "file": "results/v2/development-runs/pretrained/config.json",
+      "original_sha256": "be15a283177cc52cd8dd48ff44ac46590ae82c3074315a144088b91078098f4d",
+      "public_sha256": "4abbfd1951447af760fd1fcc54d941feea91cce1d2550fb6600d7963f5a48b28",
+      "changed_json_fields": [
+        "/args/tasks"
+      ],
+      "change": "Only local path metadata becomes project-relative; all other JSON values are identical."
+    },
+    {
+      "file": "results/v2/development-runs/two_step/config.json",
+      "original_sha256": "b95d6a5552738d90e6d3d667baf428c4318a66410ab8b334f707da8a7e4e779c",
+      "public_sha256": "c34be234714378fddb852b7a0c435981e4a4e1c60b47988e2ced32e2cdd96967",
+      "changed_json_fields": [
+        "/args/tasks"
+      ],
+      "change": "Only local path metadata becomes project-relative; all other JSON values are identical."
+    },
+    {
+      "file": "results/v2/development-runs/v1/config.json",
+      "original_sha256": "4b87e2705b43e09e8be178fc1260732f34c983c1bc522f24c2e4159bc3ca5b53",
+      "public_sha256": "618e81a9359ffda0bb82bfb45f4a1f759e01b46bc016e703d857ed7769d42abe",
+      "changed_json_fields": [
+        "/args/tasks"
+      ],
+      "change": "Only local path metadata becomes project-relative; all other JSON values are identical."
+    },
+    {
+      "file": "results/v2/development-summary/summary.json",
+      "original_sha256": "27fb002065308d070abf68e0b5641257c883f43235e7a6e666d4cc6bb037f921",
+      "public_sha256": "ba4e76397223cb59bbdc363862d1913a03a84c8c26f63195bb33b3cd5757bf1b",
+      "changed_json_fields": [
+        "/variants/pretrained/config/tasks",
+        "/variants/v1/config/tasks",
+        "/variants/position/config/tasks",
+        "/variants/two_step/config/tasks",
+        "/variants/motion/config/tasks"
+      ],
+      "change": "Only local path metadata becomes project-relative; all other JSON values are identical."
+    },
+    {
+      "file": "results/v2/protocol-amendment-v2/control/motion/config.json",
+      "original_sha256": "461141a9564c87b60d1860c350c9487cad3ba17bce5c55b541484784031ffe4d",
+      "public_sha256": "fa808d37d4f987fff7dfb1a4f81269db8f827ed84a902430a2fe224c59b0efab",
+      "changed_json_fields": [
+        "/args/tasks",
+        "/args/out",
+        "/args/adapter"
+      ],
+      "change": "Only local path metadata becomes project-relative; all other JSON values are identical."
+    },
+    {
+      "file": "results/v2/protocol-amendment-v2/control/v1/config.json",
+      "original_sha256": "0838564f325815e27faeb898ca33932b5798ed3b93a4187b274917063494f7be",
+      "public_sha256": "de3684674ac88a4c239b0e08aacb6380f51797274e5d2660ba633c9cc70422ad",
+      "changed_json_fields": [
+        "/args/tasks",
+        "/args/out",
+        "/args/adapter"
+      ],
+      "change": "Only local path metadata becomes project-relative; all other JSON values are identical."
+    },
+    {
+      "file": "results/v2/protocol-amendment-v2/summary/summary.json",
+      "original_sha256": "d660265fde7891c0f1f01b79f315c00f4cc7d4b6db049efda48c6f10f607a485",
+      "public_sha256": "37647fe61f7f48d9eb6e958027d7c41681598b737ce82cfb28e20fae1660f769",
+      "changed_json_fields": [
+        "/variants/v1/config/tasks",
+        "/variants/v1/config/out",
+        "/variants/v1/config/adapter",
+        "/variants/motion/config/tasks",
+        "/variants/motion/config/out",
+        "/variants/motion/config/adapter"
+      ],
+      "change": "Only local path metadata becomes project-relative; all other JSON values are identical."
+    }
+  ],
+  "interpretation": "Historical receipts and frozen development config hashes identify original measured bytes. This mapping binds the public path-normalized copies. Scientific source, models, task manifests, episode records and numerical metrics are unchanged.",
+  "omitted_local_links": []
+}

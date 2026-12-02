@@ -1,0 +1,97 @@
+[
+  {
+    "step": 5,
+    "prediction_step": 5,
+    "predicted_goal_cost": 0.2585776150226593,
+    "predicted_visual_cost": 0.25470051169395447,
+    "predicted_proprio_cost": 0.01938561722636223,
+    "prediction_error": 0.0946984812617302,
+    "alarm": false,
+    "planning_s": 0.5626045409590006,
+    "success": false,
+    "applied_actions": [
+      [
+        0.21711239218711853,
+        0.10777106881141663
+      ],
+      [
+        0.2525160014629364,
+        0.12199793756008148
+      ],
+      [
+        0.20630250871181488,
+        0.1426907479763031
+      ],
+      [
+        0.20806285738945007,
+        0.15688961744308472
+      ],
+      [
+        0.25388598442077637,
+        0.14831236004829407
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 123.69791412353516,
+    "angle_error": 0.06930184364318848,
+    "coverage": 0.0006146913306836573
+  },
+  {
+    "step": 10,
+    "prediction_step": 10,
+    "predicted_goal_cost": 0.18123644590377808,
+    "predicted_visual_cost": 0.17013049125671387,
+    "predicted_proprio_cost": 0.05552976578474045,
+    "prediction_error": 0.20949290692806244,
+    "alarm": false,
+    "planning_s": 0.5014259577728808,
+    "success": false,
+    "applied_actions": [
+      [
+        0.328263521194458,
+        0.08277932554483414
+      ],
+      [
+        0.3543877601623535,
+        0.10176790505647659
+      ],
+      [
+        0.35829928517341614,
+        0.09313210099935532
+      ],
+      [
+        0.31941601634025574,
+        0.1308140605688095
+      ],
+      [
+        0.3287968337535858,
+        0.1670617163181305
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 25.249094009399414,
+    "angle_error": 0.09707236289978027,
+    "coverage": 0.3682004787413935
+  },
+  {
+    "step": 11,
+    "prediction_step": 15,
+    "predicted_goal_cost": 0.12313023209571838,
+    "predicted_visual_cost": 0.10549036413431168,
+    "predicted_proprio_cost": 0.08819928020238876,
+    "prediction_error": null,
+    "alarm": false,
+    "planning_s": 0.5103259170427918,
+    "success": true,
+    "applied_actions": [
+      [
+        0.011419281363487244,
+        0.012666793540120125
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 18.2385311126709,
+    "angle_error": 0.08649659156799316,
+    "coverage": 0.389310873072429
+  }
+]

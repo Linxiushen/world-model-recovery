@@ -1,0 +1,108 @@
+[
+  {
+    "step": 5,
+    "prediction_step": 5,
+    "predicted_goal_cost": 0.16191327571868896,
+    "predicted_visual_cost": 0.12422943115234375,
+    "predicted_proprio_cost": 0.1884191930294037,
+    "prediction_error": 1.1221932172775269,
+    "alarm": false,
+    "planning_s": 0.4921827078796923,
+    "success": false,
+    "applied_actions": [
+      [
+        0.44999998807907104,
+        -0.039738722145557404
+      ],
+      [
+        0.44999998807907104,
+        -0.008691249415278435
+      ],
+      [
+        0.44999998807907104,
+        -0.017688347026705742
+      ],
+      [
+        0.44999998807907104,
+        -0.021856365725398064
+      ],
+      [
+        0.44999998807907104,
+        -0.0594288595020771
+      ]
+    ],
+    "disturbance_event": {
+      "kind": "camera_shift",
+      "step": 30,
+      "offset": [
+        4.0,
+        0.0
+      ]
+    },
+    "position_error": 75.1561050415039,
+    "angle_error": 0.21903276443481445,
+    "coverage": 0.2898366299759171
+  },
+  {
+    "step": 10,
+    "prediction_step": 10,
+    "predicted_goal_cost": 0.2535180449485779,
+    "predicted_visual_cost": 0.22282829880714417,
+    "predicted_proprio_cost": 0.15344882011413574,
+    "prediction_error": 0.7232539057731628,
+    "alarm": false,
+    "planning_s": 0.6062739579938352,
+    "success": false,
+    "applied_actions": [
+      [
+        0.2730890214443207,
+        0.11673961579799652
+      ],
+      [
+        0.2403489500284195,
+        0.11194096505641937
+      ],
+      [
+        0.1694917529821396,
+        0.0693788006901741
+      ],
+      [
+        0.24734580516815186,
+        0.09434093534946442
+      ],
+      [
+        0.2351791113615036,
+        0.14540734887123108
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 24.068668365478516,
+    "angle_error": 0.04595232009887695,
+    "coverage": 0.3224035549257479
+  },
+  {
+    "step": 12,
+    "prediction_step": 15,
+    "predicted_goal_cost": 0.25138935446739197,
+    "predicted_visual_cost": 0.2308816760778427,
+    "predicted_proprio_cost": 0.10253836214542389,
+    "prediction_error": null,
+    "alarm": false,
+    "planning_s": 0.6371146673336625,
+    "success": true,
+    "applied_actions": [
+      [
+        0.009705062955617905,
+        -0.04443677142262459
+      ],
+      [
+        -0.01668298803269863,
+        -0.08861943334341049
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 19.401430130004883,
+    "angle_error": 0.015437126159667969,
+    "coverage": 0.32592073608168887
+  }
+]

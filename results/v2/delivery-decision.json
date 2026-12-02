@@ -1,0 +1,8 @@
+{
+  "headline": "新候选小幅领先，尚未建立稳定优势",
+  "assessment": "独立控制实测：正常场景16/29→18/29，画面偏移14/29→15/29，物体位移6/29→6/29；配对置信区间均跨零。独立预测的两步综合损失只下降约0.05%。本轮继续使用旧版默认策略，候选作为可复现实验分支保留，尚未达到可宣称稳定升级的证据标准。",
+  "promote_candidate": false,
+  "default": "v1",
+  "candidate": "motion",
+  "reason": "Development control gate failed; independent single-training-seed comparisons are inconclusive. Preserve measured positive mean changes without claiming robust improvement."
+}

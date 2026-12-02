@@ -1,0 +1,182 @@
+[
+  {
+    "step": 5,
+    "prediction_step": 5,
+    "predicted_goal_cost": 0.3902497887611389,
+    "predicted_visual_cost": 0.3291667401790619,
+    "predicted_proprio_cost": 0.3054152727127075,
+    "prediction_error": 1.0658698081970215,
+    "alarm": false,
+    "planning_s": 0.8509732503443956,
+    "success": false,
+    "applied_actions": [
+      [
+        0.13103993237018585,
+        0.3167247772216797
+      ],
+      [
+        0.1321667730808258,
+        0.3282185196876526
+      ],
+      [
+        0.11729796230792999,
+        0.35668325424194336
+      ],
+      [
+        0.08057559281587601,
+        0.31256261467933655
+      ],
+      [
+        0.14056453108787537,
+        0.3767135739326477
+      ]
+    ],
+    "disturbance_event": {
+      "kind": "camera_shift",
+      "step": 15,
+      "offset": [
+        4.0,
+        0.0
+      ]
+    },
+    "position_error": 161.68325805664062,
+    "angle_error": 0.1775527000427246,
+    "coverage": 0.0
+  },
+  {
+    "step": 10,
+    "prediction_step": 10,
+    "predicted_goal_cost": 0.2908921241760254,
+    "predicted_visual_cost": 0.28870007395744324,
+    "predicted_proprio_cost": 0.010960337705910206,
+    "prediction_error": 0.6413111686706543,
+    "alarm": false,
+    "planning_s": 1.3874067082069814,
+    "success": false,
+    "applied_actions": [
+      [
+        0.3256380259990692,
+        0.07195381820201874
+      ],
+      [
+        0.3428710401058197,
+        -0.03559418022632599
+      ],
+      [
+        0.29737070202827454,
+        -0.07243921607732773
+      ],
+      [
+        0.3082004487514496,
+        0.020316509529948235
+      ],
+      [
+        0.3257784843444824,
+        -0.02768552675843239
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 95.61300659179688,
+    "angle_error": 0.13660001754760742,
+    "coverage": 0.0
+  },
+  {
+    "step": 15,
+    "prediction_step": 15,
+    "predicted_goal_cost": 0.3489314019680023,
+    "predicted_visual_cost": 0.34702742099761963,
+    "predicted_proprio_cost": 0.009520107880234718,
+    "prediction_error": 0.5506917238235474,
+    "alarm": false,
+    "planning_s": 1.0654642502777278,
+    "success": false,
+    "applied_actions": [
+      [
+        0.23179015517234802,
+        -0.23919762670993805
+      ],
+      [
+        0.21973103284835815,
+        -0.27241218090057373
+      ],
+      [
+        0.2057817131280899,
+        -0.24461498856544495
+      ],
+      [
+        0.2419425994157791,
+        -0.22886699438095093
+      ],
+      [
+        0.24201731383800507,
+        -0.21447721123695374
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 48.162044525146484,
+    "angle_error": 0.12030887603759766,
+    "coverage": 0.0
+  },
+  {
+    "step": 20,
+    "prediction_step": 20,
+    "predicted_goal_cost": 0.30915358662605286,
+    "predicted_visual_cost": 0.3086491823196411,
+    "predicted_proprio_cost": 0.002522095339372754,
+    "prediction_error": 0.47325804829597473,
+    "alarm": false,
+    "planning_s": 0.7444184999912977,
+    "success": false,
+    "applied_actions": [
+      [
+        0.21456436812877655,
+        -0.08874238282442093
+      ],
+      [
+        0.19680863618850708,
+        -0.08785420656204224
+      ],
+      [
+        0.22208818793296814,
+        -0.036672141402959824
+      ],
+      [
+        0.22866857051849365,
+        -0.0442674346268177
+      ],
+      [
+        0.23825505375862122,
+        -0.09225071966648102
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 35.20807647705078,
+    "angle_error": 0.12030887603759766,
+    "coverage": 0.0
+  },
+  {
+    "step": 22,
+    "prediction_step": 25,
+    "predicted_goal_cost": 0.302558571100235,
+    "predicted_visual_cost": 0.2982204258441925,
+    "predicted_proprio_cost": 0.021690746769309044,
+    "prediction_error": null,
+    "alarm": false,
+    "planning_s": 0.868236375041306,
+    "success": true,
+    "applied_actions": [
+      [
+        0.09736784547567368,
+        0.3021697402000427
+      ],
+      [
+        0.05761943757534027,
+        0.3657058775424957
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 18.286712646484375,
+    "angle_error": 0.12030887603759766,
+    "coverage": 0.0
+  }
+]

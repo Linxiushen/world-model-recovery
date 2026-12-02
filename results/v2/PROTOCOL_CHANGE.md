@@ -1,0 +1,11 @@
+# Final-panel generation amendment
+
+The original model/source freeze remains unchanged (SHA256 `c50122646aa78b8bb8e167a52f158702e637109061b4230f9621ad86789ec9f4`). The original generation manifest remains unchanged (SHA256 `c11a1e01baa14969fa8c202decdbe7e2514883c8dfbc7064220950e84646e326`).
+
+The fixed 600-microstep task search generated 29 of the 30 assigned tasks. Seed 20021 had no eligible task: 101 candidate windows lacked early contact and 13 had insufficient object motion. Its full rejected-candidate record is retained. No final model forecast or control outcome existed when this issue was observed and the amendment was decided.
+
+The original all-30 pipeline stopped correctly. Its incomplete manifest is not relabeled complete. A separately hashed amendment runner uses all 29 verified tasks for both frozen models, with the same unchanged planning parameters and weights. Seed 20021 is not replaced, and its absence is not scored as a model failure. Primary success rates use the 29 evaluable tasks; reports must also disclose 30 assigned / 29 evaluable / 1 generation failure. This is an amendment of the analysis population before model evaluation, not completion of the original all-30 contract.
+
+The new result split is `final_v2_evaluable`. It contains 174 closed-loop episodes (29 tasks × 3 conditions × 2 models), plus common clean reference-trajectory forecasts. The original source/model freeze and the amendment runner hash are both checked. No model or planner tuning is allowed after these final outcomes become available.
+
+The record in `generation-failure-receipt.json` binds the original artifacts and records the absence of final model outputs at amendment time. `protocol-amendment-v2/amendment.json` binds the executable missingness rule before any forecast or control outcome. The first amendment attempt is preserved under `protocol-amendment/`: it stopped while loading a model because the upstream eval method returns None. Its output header has zero tasks and zero metrics. The active runner only splits that method call from requires_grad; `protocol-amendment-v2/technical-repair.json` records all prior hashes. A real MPS model-loading preflight and a non-fluent-eval regression test passed before retry.

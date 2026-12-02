@@ -1,0 +1,93 @@
+{
+  "schema": "world_model_v2_local_delivery_v1",
+  "complete": true,
+  "created_utc": "2026-12-02T02:20:06.695093+00:00",
+  "decision": {
+    "headline": "新候选小幅领先，尚未建立稳定优势",
+    "assessment": "独立控制实测：正常场景16/29→18/29，画面偏移14/29→15/29，物体位移6/29→6/29；配对置信区间均跨零。独立预测的两步综合损失只下降约0.05%。本轮继续使用旧版默认策略，候选作为可复现实验分支保留，尚未达到可宣称稳定升级的证据标准。",
+    "promote_candidate": false,
+    "default": "v1",
+    "candidate": "motion",
+    "reason": "Development control gate failed; independent single-training-seed comparisons are inconclusive. Preserve measured positive mean changes without claiming robust improvement."
+  },
+  "counts": {
+    "assigned_tasks": 30,
+    "evaluable_tasks": 29,
+    "generation_failures": [
+      20021
+    ],
+    "control_episodes": 174,
+    "episodes_by_model": {
+      "v1": 87,
+      "motion": 87
+    },
+    "common_forecast_tasks": 29,
+    "fixed_replay_cases": 18,
+    "replay_pngs": 342
+  },
+  "verification": {
+    "original_source_models_freeze_and_amendment": "verified by active verify_amendment at delivery",
+    "original_v1_git_status": "clean",
+    "core_tests": {
+      "status": "passed",
+      "test_count": 157,
+      "mps_enabled": true,
+      "evidence": "completed execution earlier in this same task; not rerun for documentation-only delivery"
+    },
+    "active_amendment_tests": {
+      "status": "passed",
+      "test_count": 10,
+      "evidence": "completed execution earlier in this same task"
+    },
+    "independent_statistical_audit": {
+      "reviewer": "v2_protocol",
+      "status": "passed",
+      "scope": "174 episode records, applied actions, first-hit outcomes, planning budgets, hashes and paired uncertainty"
+    },
+    "delivery_link_audit": {
+      "reviewer": "delivery_link_audit",
+      "status": "passed",
+      "http_links_checked": 14,
+      "http_hashes_match_disk": true,
+      "embedded_replay_images_match_files": true
+    },
+    "browser_qa": {
+      "status": "passed",
+      "viewport_width": 1280,
+      "report_images": true,
+      "gallery_switch_slider_play_pause_reset": true,
+      "console_errors": [],
+      "mobile_tested": false,
+      "evidence": "CUA observed earlier in this task; no screenshot files saved"
+    }
+  },
+  "limitations": [
+    "Original panel has one generation failure; not a model failure and not replaced.",
+    "One training seed; all paired control and forecast intervals include zero.",
+    "Block shift seed 20013 is boundary-clipped to 0.193394475 pixels in both variants.",
+    "Training budgets differ: 750 candidate updates versus 500 v1 updates.",
+    "Simulation image-goal control only; no language-agent or real-robot validation."
+  ],
+  "files_sha256": {
+    "README.md": "19c5369e406033bf1865bd71a6a41c45f2756677a31c3ddbff38b99d39e374b2",
+    "V2_RESULTS.md": "ac55db800f5a248b7714bf781de6839f0f2a920d132399dcbb6bbe1b4e7b1f05",
+    "docs/V2_EXPERIMENT.md": "022f9663ece092361e51fc8f2ebbf8dec7fac07491db87860966ff5fc583c72f",
+    "results/v2/index.html": "19c7e080945b5eb6bf8d8cb058327c8a2e49eb1d667af48acb8bf3b39bd5fb34",
+    "results/v2/final-gallery/index.html": "491d6690e2453d55cf9f264a5d0a0a981a6d5ec96edc9d06bdfe17b82eb528d2",
+    "results/v2/final-gallery/gallery.json": "9ec98a3978cb5ed9832d96db5dc7a4117ef5b8cb51ae50726cbda3ce201b1621",
+    "results/v2/experiment-freeze.json": "c50122646aa78b8bb8e167a52f158702e637109061b4230f9621ad86789ec9f4",
+    "results/v2/tasks-final/manifest.json": "c11a1e01baa14969fa8c202decdbe7e2514883c8dfbc7064220950e84646e326",
+    "results/v2/protocol-amendment-v2/amendment.json": "885ee59dbd902e9d2f1ac121dc2514a11fe4fbdf68e5ff165eb7c150f50896eb",
+    "results/v2/protocol-amendment-v2/run_evaluable_panel.py": "7c34e071360ed48189102e1e6dea913c2c274d11646911ac10a351a40a5815a5",
+    "results/v2/protocol-amendment-v2/summary/summary.json": "d660265fde7891c0f1f01b79f315c00f4cc7d4b6db049efda48c6f10f607a485",
+    "results/v2/protocol-amendment-v2/forecasts.json": "f2d037597eb7de7db37aad5a7e5a692ef5b2526e980982fa89215a47ae465017",
+    "results/v2/protocol-amendment-v2/forecasts.observations.npz": "93b3f0a9c273afdba9a7df64fc1042064893821e47c3cca9a395fbd49315abf3",
+    "results/v2/protocol-amendment-v2/summary/episodes.csv": "2d6f72603e604326f84820e8f54fdb6dbc997d5aa760a0a4796a51fffcf2b11f",
+    "models/v2-seed0/adapter.pt": "40afb5b7bc5a6becff17558934c5bf627097b8102d1d61c3b6329f3c798c31a8",
+    "models/v2-motion-seed0/adapter.pt": "567fcffa3d90361d1ab7867e727a86b1d5f792ab3dfb0dbeb2205369d94759d7"
+  },
+  "publication": {
+    "published": false,
+    "pushed": false
+  }
+}

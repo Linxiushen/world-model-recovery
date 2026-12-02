@@ -1,0 +1,19 @@
+{
+  "independent_final_if_promoted": [
+    20000,
+    20001,
+    20002
+  ],
+  "development_if_not_promoted": [
+    300,
+    301,
+    302
+  ],
+  "conditions": [
+    "clean",
+    "block_shift",
+    "camera_shift"
+  ],
+  "selection": "first three predeclared seeds, all conditions, preserve failures, never pick best episodes",
+  "declared_before_motion_development": true
+}

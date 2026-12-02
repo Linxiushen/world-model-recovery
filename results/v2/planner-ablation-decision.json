@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-12-02T00:59:08.184799+00:00",
+  "evaluated": "velocity_marginalized_proprio",
+  "development_runs": {
+    "baseline": "artifacts/v2/dev-v1",
+    "candidate": "artifacts/v2/dev-v1-position-retry"
+  },
+  "successes": {
+    "baseline": [
+      6,
+      3,
+      4
+    ],
+    "candidate": [
+      6,
+      3,
+      4
+    ]
+  },
+  "condition_order": [
+    "clean",
+    "block_shift",
+    "camera_shift"
+  ],
+  "decision": "Do not promote position objective: no development aggregate gain; retain embedding objective for model-only comparison.",
+  "reason": "Clean and camera each exchange one win and one loss; block outcomes identical. All exact paired p=1.",
+  "final_panel_accessed": false
+}

@@ -1,0 +1,6 @@
+{
+  "version": "two_future_chunks_raw_zero_v1",
+  "true": "all four recorded applied action chunks",
+  "shuffled": "replace both future chunks (indices 2 and 3) using a different validation window; preserve past chunks",
+  "no_action": "set both future raw action chunks to physical zero before normalization; preserve past chunks"
+}

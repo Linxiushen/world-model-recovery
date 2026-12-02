@@ -7,10 +7,17 @@ simulator. There is no human video, hardware capture or customer data.
 |---|---|---:|---:|---|
 | Train | 0–39 | 40 | 2,400 | LoRA gradients |
 | Validation | 100–107 | 8 | 480 | Select adaptation epoch |
-| Calibration | 200–207 | 8 | 480 | Residual alarm threshold |
+| Calibration (v1) | 200–207 | 8 | 480 | Residual alarm threshold |
 | Development tasks | 300–309 | 10 | Variable online episodes | Planner development |
 | Integration probes | 41700–41709, 41800–41802 | 13 | Separate smoke/probes | Adapter correctness |
-| Frozen final tasks | 10000–10029 | 30 | Frozen evaluation | Final paired comparison |
+| Frozen final tasks (v1) | 10000–10029 | 30 | Variable online length | Historical 720-control-episode comparison |
+| Assigned final tasks (v2) | 20000–20029 | 30 assigned, 29 generated | Variable online length | Independent 174-control-episode comparison |
+
+The v2 panel is distinct from the already observed v1 panel. The v2 assigned
+seed 20021 could not produce an eligible task within the frozen 600-microstep
+search. All 29 constructible tasks are included under the explicit amendment
+described below. The two versions share training/validation trajectories; v2
+does not introduce a new training dataset or claim more diverse training data.
 
 One macro transition is **five consecutive actions**, not a single held action.
 Each data trajectory has 60 macro transitions / 300 microsteps. The recorded
@@ -60,7 +67,7 @@ reference actions prove reachability and never enter the online planner. A final
 run must bind its task manifest, exact code, model files, alarm calibration,
 planning budget and disturbance configuration to a saved freeze manifest.
 
-## Final generation receipt
+## Historical v1 generation receipt
 
 All 30 declared final seeds 10000–10029 were generated after configuration freeze,
 verified by exact prefix/reference replay, and retained. The final manifest has
@@ -74,6 +81,41 @@ Boundary constraints can reduce requested translation; assigned outcomes keep
 all seeds, while actual displacement is recorded separately. Camera shifts are
 image translations, not changes in physical camera geometry. They shift online
 observations while the supplied goal remains the original target image.
+
+## V2 generation amendment and evaluation inputs
+
+The original v2 manifest remains complete=false: it records 30 assignments and
+29 valid tasks. Seed 20021 failed because 101 candidate windows lacked early
+contact and 13 had insufficient object motion. No task was substituted, and this
+generation failure is not a model failure. Before any final forecasts or control
+outcomes, a separately hashed [amendment](../results/v2/PROTOCOL_CHANGE.md)
+specified a conditional comparison on every constructible task, with 30 assigned,
+29 evaluable and one missing assignment disclosed together.
+
+Both frozen models receive the same 29 tasks in clean, block-shift and
+camera-shift conditions, producing 174 closed-loop episodes. In block-shift
+seed 20013, the boundary clips the requested 35-pixel translation to
+0.193394475 pixels; both models receive that same intervention and the task stays
+in its assigned condition. The missing task and clipping limit the interpretation
+of robustness claims. All paired control intervals include zero.
+
+The auxiliary forecast comparison uses the same initial three observations and
+the same applied reference action chunks for both models, targeting observations
+at microsteps 5 and 10. Its 29 common input trajectories and seven paired metrics
+are recorded separately from closed-loop control. Reference future actions are
+used only in this explicitly open-loop forecast test; they never enter the
+online planner. All seven forecast difference intervals include zero.
+
+Three fixed seeds, 20000–20002, supply all three conditions and both model variants
+for 18 replay cases. Selection is independent of success; failures remain visible.
+The original [task manifest](../results/v2/tasks-final/manifest.json),
+[amendment](../results/v2/protocol-amendment-v2/amendment.json),
+[forecast inputs and metrics](../results/v2/protocol-amendment-v2/forecasts.json)
+and [control records](../results/v2/protocol-amendment-v2/summary/episodes.csv)
+retain the exact evaluated panel. It is now observed data; future tuning needs a
+new untouched task panel for independent claims.
+
+## Data distribution and provenance
 
 The optional review data bundle includes all raw train/validation/calibration
 shards (approximately 17 MB uncompressed) and their manifests. Large latent

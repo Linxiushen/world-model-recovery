@@ -1,0 +1,49 @@
+{
+  "created_at": "2026-12-02T01:25:24.262951+00:00",
+  "scope": "Development selection only; final panel not yet generated",
+  "conditions": [
+    "clean",
+    "block_shift",
+    "camera_shift"
+  ],
+  "outcomes": {
+    "pretrained": [
+      4,
+      2,
+      4
+    ],
+    "v1": [
+      6,
+      3,
+      4
+    ],
+    "position": [
+      6,
+      3,
+      4
+    ],
+    "two_step": [
+      6,
+      2,
+      5
+    ],
+    "motion": [
+      6,
+      2,
+      5
+    ]
+  },
+  "control_promotion_gate_passed": false,
+  "default_policy": "v1",
+  "frozen_characterization_variants": [
+    "v1",
+    "motion"
+  ],
+  "selection_basis": "Motion is the best two-step/moving-region validation predictor of the bounded candidates; not selected as a better controller. Independent tests will characterize both forecast and control; no tuning after opening final.",
+  "training_budget": "v1 500 optimizer updates; motion pipeline consumes 500 two-step +250 focused updates; deployed lineage starts from two-step selected epoch9 (450) and focused epoch5 (250).",
+  "notes": [
+    "Development runs have per-run source hashes; older default scoring preserved by tests; final variants will share exact frozen source.",
+    "Single local training RNG seed; no model-seed robustness claim.",
+    "Nominal intervals and exact paired tests; no multiplicity correction."
+  ]
+}

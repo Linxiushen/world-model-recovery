@@ -1,0 +1,314 @@
+{
+  "schema": "world_model_control_v2_paired_summary",
+  "complete": true,
+  "split": "final_v2_evaluable",
+  "reference": "v1",
+  "task_manifest_sha256": "c11a1e01baa14969fa8c202decdbe7e2514883c8dfbc7064220950e84646e326",
+  "variants": {
+    "v1": {
+      "config": {
+        "horizon": 75,
+        "planning_horizon": 2,
+        "candidates": 16,
+        "iterations": 2,
+        "batch_size": 8,
+        "proprio_weight": 0.2,
+        "proprio_objective": "embedding",
+        "goal_patch_weight": 0.0,
+        "goal_patch_count": 32,
+        "predictor_precision": "fp16",
+        "conditions": [
+          "clean",
+          "block_shift",
+          "camera_shift"
+        ],
+        "disturbance_step": 0,
+        "shift_pixels": 35.0,
+        "camera_pixels": 4.0,
+        "tasks": "results/v2/tasks-final",
+        "out": "results/v2/protocol-amendment-v2/control/v1",
+        "adapter": "models/seed0/adapter.pt",
+        "policy": "adapted_mpc",
+        "model_seed": 0,
+        "calibration": null,
+        "experiment_variant": "v1",
+        "capture_seeds": "20000,20001,20002",
+        "device": "mps",
+        "seeds": "20000,20001,20002,20003,20004,20005,20006,20007,20008,20009,20010,20011,20012,20013,20014,20015,20016,20017,20018,20019,20020,20022,20023,20024,20025,20026,20027,20028,20029"
+      },
+      "adapter_sha256": "ae7349f7d73ee071f343c8059df5958eef2b5b0ed0c9f56e9ed768a52bbc5108",
+      "freeze_sha256": "c50122646aa78b8bb8e167a52f158702e637109061b4230f9621ad86789ec9f4",
+      "source_hashes": {
+        "integrations/dino_wm/__init__.py": "d946e41a7a5a429cf54f5ea4b0934e33e43bae9dbf90b8221cba7c38302a1d35",
+        "integrations/dino_wm/adapter.py": "d13a5ac4d890bb95a7331c01520226fd9510b297982be3e345a137fbb6bcb87b",
+        "integrations/dino_wm/attention.py": "0f1158c2ef9a2bfee64258dc4eff54ee82bc874cfe5d56cbcd17bf49a4df83da",
+        "integrations/dino_wm/attention_probe.py": "c64676a6ccb0e5ee52cd93474acbc221f97bf81ecc37a9ea72483b4578975a6b",
+        "integrations/dino_wm/fetch.py": "d8c8ea05d3e306d7fff8822d2ef3799f59e319674ec7ab8d8f21b4624d58781d",
+        "integrations/dino_wm/planner_probe.py": "6ea056019cc45bd6f719cfdff759683f67ba66116b13359cc4e8e71c5256b4e9",
+        "integrations/dino_wm/smoke.py": "31e4eb8af3d415dff3f03e2649b004eddf4e17d170b86f611839bb05a5b8af85",
+        "scripts/build_report.py": "38404cb3f7b1127ae81a4181bd8f9f8a068cb54b2a3207da92477d529f8e1f61",
+        "scripts/build_tasks.py": "0bf879da6e9c82b8c6f9c8eed73238efa666651479b9a02cd4f0cfdbf29f8b5e",
+        "scripts/build_v2_gallery.py": "14ca61a7b4df63c7e605361d735444e0700e4e1813b6b82c4a1ff997ec41f71f",
+        "scripts/cache_latents.py": "50e99313d68ef19a4b73380dced4bcfb4929500f68949982188b212286ee8aaf",
+        "scripts/calibrate_alarm.py": "e83a1a756f0a9577496f2ceaac456d6e0a79fbc131b7fc866f61b658832941ad",
+        "scripts/check_predictor_precision.py": "7d4c7391208c2393145eaa4116806ed71fae1c4bb44f19c43c7f0952dfa4d11d",
+        "scripts/collect_data.py": "faf805bed30ca7e68e4605c661a16e7e08fa7de5c6ccb02b562ef3483c1b7314",
+        "scripts/evaluate_control.py": "cf15b594a15dca3f7e11c01bec7ee11b423b45680300b0274b6bd4618078eca7",
+        "scripts/evaluate_rollout.py": "c21e8725cb99dcb03a078eb959aa1803c4d2c4d6053553a50761c1498d30020b",
+        "scripts/evaluate_servo.py": "fd881918afa2c548579d952d53f910de83b16ab55cf145eb0022a0a46e83c077",
+        "scripts/evaluate_task_forecasts.py": "2b07b94314f52841947a501fa3eb2c8fd56c9af78577dcf327228403416d5d78",
+        "scripts/freeze_experiment.py": "acdb564391a9cd467b2bc6c0e11984c9a4e125804388bb83c53d4b9cf233e24a",
+        "scripts/freeze_v2.py": "892e45cfe305dac07dc962ca40a1f7d9ecc673865e8115f09eeb775cd97aa31c",
+        "scripts/package_release.py": "def0eaffd4036804c9e6f7f42736a563c75a916d14c0a8d28f3c01cf99c3852d",
+        "scripts/plot_training.py": "b5e248c02ebb2931082d83cbd167b80ab920b806ca49c56a86de84957ed8002d",
+        "scripts/plot_v2_learning.py": "8ed255998c1bb6c18217d172c03031569574ae84f8ad4dd6b1882057370157fe",
+        "scripts/render_demo.py": "aa459c7cc836a900d49998dc2a58f5c5f0eb4ec5c00a2ac63f8513c9c85857f1",
+        "scripts/run_frozen_evaluation.py": "0bd93c588387fbd23ac64b2d6764cb113a7f3ea330af9c13462bd58789ca8d4a",
+        "scripts/run_v2_matrix.py": "01b25aca70e2b7117d6a56bb4bae065c4444bc9d04286d0c5afeebf09c59f678",
+        "scripts/summarize_results.py": "66260bf991307991c4fc2538d425ec4ef26baf5d63b10622cca1ca3699f9c022",
+        "scripts/summarize_v2.py": "12a93b912cd48b26a451f3e7e19539c2340fc9db16e1eabe99aa4be6009f25e7",
+        "scripts/train_adapter.py": "1609cbf33aaf27dadba2a87185f67ca562807bc511921c5d6a2191bb8320dc2d",
+        "scripts/train_motion_adapter.py": "ba47e8789902cc72895e0553f04a111331dfcc42c0608d7586b83d224c614407",
+        "scripts/train_rollout_adapter.py": "f3f4e98fd222f3eba8057d086fe46a52ec90bfb07ef2f1d21aa1edc183cb3a18",
+        "wm_recovery/__init__.py": "1c55a8735a9c3dc97087e9ba8a4587e910ba6a8ff2a81a6ef4419a3d96ff243e",
+        "wm_recovery/adaptation.py": "6d3b36fa0f5f9ba6562af2b2fffd0f11b2e4d8bda6dd59ab39a9996c45cf0ee2",
+        "wm_recovery/analysis.py": "efda7476a03bbcdf6e514d81bd11e2b6f7af884a503223dc25884463cd19cb0c",
+        "wm_recovery/environment.py": "962d154ad69a70e6559ee4cadbc6ca56e3d262d55baef5261dab19822e5a1b1e",
+        "wm_recovery/planning.py": "a290e78ecc79222896f87a3d160c08dbed6b55adefa04386a689a87b6d3b74bc",
+        "wm_recovery/precision.py": "08e010d5184d4deea0121aa7adb796c594181020a7c12ae5e9753fc63e33f918",
+        "wm_recovery/provenance.py": "131d1f7350b2503adf3751d7036813e9dbcaa7c6859feec9489107e6014cd77c",
+        "wm_recovery/provenance_v2.py": "f5015228391d2c14060a0fd7146d664ae2c070724aa1db7c5b2242ac14bdfe67",
+        "wm_recovery/tasks.py": "ef379a79f432b29dde45778f5c53563e21855b8abbc08bdb4be56dad21232ba2"
+      },
+      "conditions": {
+        "clean": {
+          "successes": 16,
+          "n": 29,
+          "success_rate": 0.5517241379310345,
+          "wilson_95ci": [
+            0.37547963210970914,
+            0.7158683197696281
+          ],
+          "vs_reference": {
+            "difference": 0.0,
+            "nominal_95ci": [
+              0.0,
+              0.0
+            ],
+            "exact_paired_p": 1.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 29
+          },
+          "mean_final_position_error": 26.9698376491152,
+          "mean_planning_seconds": 4.137715828749512,
+          "total_model_rollouts": 8576
+        },
+        "block_shift": {
+          "successes": 6,
+          "n": 29,
+          "success_rate": 0.20689655172413793,
+          "wilson_95ci": [
+            0.09846070197841039,
+            0.38390090403867905
+          ],
+          "vs_reference": {
+            "difference": 0.0,
+            "nominal_95ci": [
+              0.0,
+              0.0
+            ],
+            "exact_paired_p": 1.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 29
+          },
+          "mean_final_position_error": 60.618884842971276,
+          "mean_planning_seconds": 6.523571360406691,
+          "total_model_rollouts": 12480
+        },
+        "camera_shift": {
+          "successes": 14,
+          "n": 29,
+          "success_rate": 0.4827586206896552,
+          "wilson_95ci": [
+            0.3138609015268349,
+            0.6556897811800528
+          ],
+          "vs_reference": {
+            "difference": 0.0,
+            "nominal_95ci": [
+              0.0,
+              0.0
+            ],
+            "exact_paired_p": 1.0,
+            "wins": 0,
+            "losses": 0,
+            "ties": 29
+          },
+          "mean_final_position_error": 34.233284095238,
+          "mean_planning_seconds": 4.873324767236823,
+          "total_model_rollouts": 9376
+        }
+      }
+    },
+    "motion": {
+      "config": {
+        "horizon": 75,
+        "planning_horizon": 2,
+        "candidates": 16,
+        "iterations": 2,
+        "batch_size": 8,
+        "proprio_weight": 0.2,
+        "proprio_objective": "embedding",
+        "goal_patch_weight": 0.0,
+        "goal_patch_count": 32,
+        "predictor_precision": "fp16",
+        "conditions": [
+          "clean",
+          "block_shift",
+          "camera_shift"
+        ],
+        "disturbance_step": 0,
+        "shift_pixels": 35.0,
+        "camera_pixels": 4.0,
+        "tasks": "results/v2/tasks-final",
+        "out": "results/v2/protocol-amendment-v2/control/motion",
+        "adapter": "models/v2-motion-seed0/adapter.pt",
+        "policy": "adapted_mpc",
+        "model_seed": 0,
+        "calibration": null,
+        "experiment_variant": "motion",
+        "capture_seeds": "20000,20001,20002",
+        "device": "mps",
+        "seeds": "20000,20001,20002,20003,20004,20005,20006,20007,20008,20009,20010,20011,20012,20013,20014,20015,20016,20017,20018,20019,20020,20022,20023,20024,20025,20026,20027,20028,20029"
+      },
+      "adapter_sha256": "567fcffa3d90361d1ab7867e727a86b1d5f792ab3dfb0dbeb2205369d94759d7",
+      "freeze_sha256": "c50122646aa78b8bb8e167a52f158702e637109061b4230f9621ad86789ec9f4",
+      "source_hashes": {
+        "integrations/dino_wm/__init__.py": "d946e41a7a5a429cf54f5ea4b0934e33e43bae9dbf90b8221cba7c38302a1d35",
+        "integrations/dino_wm/adapter.py": "d13a5ac4d890bb95a7331c01520226fd9510b297982be3e345a137fbb6bcb87b",
+        "integrations/dino_wm/attention.py": "0f1158c2ef9a2bfee64258dc4eff54ee82bc874cfe5d56cbcd17bf49a4df83da",
+        "integrations/dino_wm/attention_probe.py": "c64676a6ccb0e5ee52cd93474acbc221f97bf81ecc37a9ea72483b4578975a6b",
+        "integrations/dino_wm/fetch.py": "d8c8ea05d3e306d7fff8822d2ef3799f59e319674ec7ab8d8f21b4624d58781d",
+        "integrations/dino_wm/planner_probe.py": "6ea056019cc45bd6f719cfdff759683f67ba66116b13359cc4e8e71c5256b4e9",
+        "integrations/dino_wm/smoke.py": "31e4eb8af3d415dff3f03e2649b004eddf4e17d170b86f611839bb05a5b8af85",
+        "scripts/build_report.py": "38404cb3f7b1127ae81a4181bd8f9f8a068cb54b2a3207da92477d529f8e1f61",
+        "scripts/build_tasks.py": "0bf879da6e9c82b8c6f9c8eed73238efa666651479b9a02cd4f0cfdbf29f8b5e",
+        "scripts/build_v2_gallery.py": "14ca61a7b4df63c7e605361d735444e0700e4e1813b6b82c4a1ff997ec41f71f",
+        "scripts/cache_latents.py": "50e99313d68ef19a4b73380dced4bcfb4929500f68949982188b212286ee8aaf",
+        "scripts/calibrate_alarm.py": "e83a1a756f0a9577496f2ceaac456d6e0a79fbc131b7fc866f61b658832941ad",
+        "scripts/check_predictor_precision.py": "7d4c7391208c2393145eaa4116806ed71fae1c4bb44f19c43c7f0952dfa4d11d",
+        "scripts/collect_data.py": "faf805bed30ca7e68e4605c661a16e7e08fa7de5c6ccb02b562ef3483c1b7314",
+        "scripts/evaluate_control.py": "cf15b594a15dca3f7e11c01bec7ee11b423b45680300b0274b6bd4618078eca7",
+        "scripts/evaluate_rollout.py": "c21e8725cb99dcb03a078eb959aa1803c4d2c4d6053553a50761c1498d30020b",
+        "scripts/evaluate_servo.py": "fd881918afa2c548579d952d53f910de83b16ab55cf145eb0022a0a46e83c077",
+        "scripts/evaluate_task_forecasts.py": "2b07b94314f52841947a501fa3eb2c8fd56c9af78577dcf327228403416d5d78",
+        "scripts/freeze_experiment.py": "acdb564391a9cd467b2bc6c0e11984c9a4e125804388bb83c53d4b9cf233e24a",
+        "scripts/freeze_v2.py": "892e45cfe305dac07dc962ca40a1f7d9ecc673865e8115f09eeb775cd97aa31c",
+        "scripts/package_release.py": "def0eaffd4036804c9e6f7f42736a563c75a916d14c0a8d28f3c01cf99c3852d",
+        "scripts/plot_training.py": "b5e248c02ebb2931082d83cbd167b80ab920b806ca49c56a86de84957ed8002d",
+        "scripts/plot_v2_learning.py": "8ed255998c1bb6c18217d172c03031569574ae84f8ad4dd6b1882057370157fe",
+        "scripts/render_demo.py": "aa459c7cc836a900d49998dc2a58f5c5f0eb4ec5c00a2ac63f8513c9c85857f1",
+        "scripts/run_frozen_evaluation.py": "0bd93c588387fbd23ac64b2d6764cb113a7f3ea330af9c13462bd58789ca8d4a",
+        "scripts/run_v2_matrix.py": "01b25aca70e2b7117d6a56bb4bae065c4444bc9d04286d0c5afeebf09c59f678",
+        "scripts/summarize_results.py": "66260bf991307991c4fc2538d425ec4ef26baf5d63b10622cca1ca3699f9c022",
+        "scripts/summarize_v2.py": "12a93b912cd48b26a451f3e7e19539c2340fc9db16e1eabe99aa4be6009f25e7",
+        "scripts/train_adapter.py": "1609cbf33aaf27dadba2a87185f67ca562807bc511921c5d6a2191bb8320dc2d",
+        "scripts/train_motion_adapter.py": "ba47e8789902cc72895e0553f04a111331dfcc42c0608d7586b83d224c614407",
+        "scripts/train_rollout_adapter.py": "f3f4e98fd222f3eba8057d086fe46a52ec90bfb07ef2f1d21aa1edc183cb3a18",
+        "wm_recovery/__init__.py": "1c55a8735a9c3dc97087e9ba8a4587e910ba6a8ff2a81a6ef4419a3d96ff243e",
+        "wm_recovery/adaptation.py": "6d3b36fa0f5f9ba6562af2b2fffd0f11b2e4d8bda6dd59ab39a9996c45cf0ee2",
+        "wm_recovery/analysis.py": "efda7476a03bbcdf6e514d81bd11e2b6f7af884a503223dc25884463cd19cb0c",
+        "wm_recovery/environment.py": "962d154ad69a70e6559ee4cadbc6ca56e3d262d55baef5261dab19822e5a1b1e",
+        "wm_recovery/planning.py": "a290e78ecc79222896f87a3d160c08dbed6b55adefa04386a689a87b6d3b74bc",
+        "wm_recovery/precision.py": "08e010d5184d4deea0121aa7adb796c594181020a7c12ae5e9753fc63e33f918",
+        "wm_recovery/provenance.py": "131d1f7350b2503adf3751d7036813e9dbcaa7c6859feec9489107e6014cd77c",
+        "wm_recovery/provenance_v2.py": "f5015228391d2c14060a0fd7146d664ae2c070724aa1db7c5b2242ac14bdfe67",
+        "wm_recovery/tasks.py": "ef379a79f432b29dde45778f5c53563e21855b8abbc08bdb4be56dad21232ba2"
+      },
+      "conditions": {
+        "clean": {
+          "successes": 18,
+          "n": 29,
+          "success_rate": 0.6206896551724138,
+          "wilson_95ci": [
+            0.4400254420598852,
+            0.7731197789919015
+          ],
+          "vs_reference": {
+            "difference": 0.06896551724137931,
+            "nominal_95ci": [
+              -0.06896551724137931,
+              0.20689655172413793
+            ],
+            "exact_paired_p": 0.625,
+            "wins": 3,
+            "losses": 1,
+            "ties": 25
+          },
+          "mean_final_position_error": 24.656239641123804,
+          "mean_planning_seconds": 5.091636800351713,
+          "total_model_rollouts": 7808
+        },
+        "block_shift": {
+          "successes": 6,
+          "n": 29,
+          "success_rate": 0.20689655172413793,
+          "wilson_95ci": [
+            0.09846070197841039,
+            0.38390090403867905
+          ],
+          "vs_reference": {
+            "difference": 0.0,
+            "nominal_95ci": [
+              -0.10344827586206896,
+              0.10344827586206896
+            ],
+            "exact_paired_p": 1.0,
+            "wins": 1,
+            "losses": 1,
+            "ties": 27
+          },
+          "mean_final_position_error": 53.64565388909702,
+          "mean_planning_seconds": 8.047523772905999,
+          "total_model_rollouts": 12192
+        },
+        "camera_shift": {
+          "successes": 15,
+          "n": 29,
+          "success_rate": 0.5172413793103449,
+          "wilson_95ci": [
+            0.34431021881994717,
+            0.6861390984731652
+          ],
+          "vs_reference": {
+            "difference": 0.034482758620689655,
+            "nominal_95ci": [
+              -0.10344827586206896,
+              0.1724137931034483
+            ],
+            "exact_paired_p": 1.0,
+            "wins": 3,
+            "losses": 2,
+            "ties": 24
+          },
+          "mean_final_position_error": 29.05495762002879,
+          "mean_planning_seconds": 5.9912628737792115,
+          "total_model_rollouts": 9152
+        }
+      }
+    }
+  },
+  "episode_horizon": 75,
+  "development_source_hashes_differ": false,
+  "uncertainty": "Wilson intervals for rates; paired task percentile bootstrap (20000 draws) for differences; two-sided exact McNemar/binomial test on discordant pairs. Intervals and p-values are nominal with no multiplicity correction. Discrete small-sample bootstrap intervals may under-cover and must not alone establish improvement. Conditions share seeds; do not pool as independent trials.",
+  "assigned_count": 30,
+  "evaluated_count": 29,
+  "generation_failed": [
+    20021
+  ],
+  "estimand": "Success among all 29 tasks constructible under the original frozen task generator. Report successes/29, plus 1/30 generation missingness; do not count the ungenerated task as a model failure.",
+  "amendment_sha256": "885ee59dbd902e9d2f1ac121dc2514a11fe4fbdf68e5ff165eb7c150f50896eb",
+  "original_freeze_sha256": "c50122646aa78b8bb8e167a52f158702e637109061b4230f9621ad86789ec9f4"
+}

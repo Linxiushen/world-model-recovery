@@ -1,5 +1,7 @@
 # World Model Recovery
 
+[**Interactive demo / 在线回放**](https://huggingface.co/spaces/Linxiushen/world-model-recovery-demo) · [**Adapter weights**](https://huggingface.co/Linxiushen/world-model-recovery) · [**Reproduce v2**](docs/REPRODUCING.md) · [**Results**](V2_RESULTS.md)
+
 **A pixel-goal embodied control experiment you can run on an Apple Silicon laptop.**
 Given a current observation and a goal image, a DINO-WM world model predicts the
 effects of candidate actions. A planner executes five actions, observes again,
@@ -11,7 +13,24 @@ observed-error history reset improve that closed loop.
 [DINOv2](https://github.com/facebookresearch/dinov2) 编码器，新增小型 LoRA
 动力学适配与残差告警实验。无需购买机械臂或使用付费模型 API。
 
-**Measured outcome:** all 720 episodes are complete. Adaptation lowered validation
+**Latest: v2 model-improvement experiment (2026-12-02).** Two-step autoregressive
+LoRA and motion-weighted continuation are trained and evaluated. Across 174
+independent closed-loop episodes, v1 → candidate successes are **16→18 / 29**
+(clean), **6→6 / 29** (block shift), and **14→15 / 29** (camera shift). All paired
+uncertainty intervals include zero; **v1 remains the default**. Of 30 assigned
+tasks, one failed the frozen generation search; all 29 constructible tasks were
+evaluated under an explicit amendment, without a replacement seed.
+
+- [v2 中文结果](V2_RESULTS.md) · [可视化报告](results/v2/index.html)
+- [18 个固定样本回放](results/v2/final-gallery/index.html) · [方法与限制](docs/V2_EXPERIMENT.md)
+- [原始统计](results/v2/protocol-amendment-v2/summary/summary.json) · [协议修订](results/v2/PROTOCOL_CHANGE.md)
+
+The sections below describe the historical v1 experiment. Its frozen source is
+available at the [`v1-source` tag](https://github.com/Linxiushen/world-model-recovery/tree/v1-source);
+v2 intentionally changes training/planning source and must not bypass v1's
+source-hash checks when reproducing those earlier results.
+
+**Historical v1 outcome:** all 720 episodes are complete. Adaptation lowered validation
 visual MSE by 5.85–6.24%, but control gains were not established; camera-shift
 performance regressed, and history-reset outcomes varied across training seeds.
 See the full results and uncertainty before using this as a recovery method.
@@ -84,13 +103,13 @@ uv run python -m unittest discover -s tests -q
 uv run python -m integrations.dino_wm.smoke --device mps --out artifacts/my-smoke
 ```
 
-To reproduce the frozen evaluation with the included adapters and task panel:
+For the latest v2 panel, use the included adapters and the amended 29-task runner:
 
 ```bash
-uv run python -m scripts.run_frozen_evaluation \
-  --freeze results/2026-12-01/experiment-freeze.json \
-  --tasks results/2026-12-01/tasks-final \
-  --out artifacts/reproduction/final --device mps
+python3 release_tools/verify_release.py
+uv run python release_tools/reproduce_v2.py --verify-only
+uv run python release_tools/reproduce_v2.py \
+  --out artifacts/reproduction/v2 --device mps
 ```
 
 Use a new output directory. This command runs the full matrix and can take hours;
@@ -125,6 +144,7 @@ and [minimal upstream device portability patch](contributions/dino-wm-device-por
 The upstream patch has local verification and a prepared PR description; it has
 not been submitted or accepted. See [portfolio and distribution mapping](docs/PORTFOLIO.md)
 for the GitHub/Hugging Face asset split and concrete adoption criteria.
+See [contribution guidance](CONTRIBUTING.md) for reproducible reports and scoped changes.
 
 When reporting a reproduction, include the freeze hash, model hash, hardware,
 runtime versions and complete episode logs. Failure cases, replication results
@@ -137,4 +157,6 @@ verified from the supplied code and evidence, not from authorship claims.
 
 Public distribution note: derived summary run-directory metadata is normalized to
 project-relative paths. Numerical results and original experiment inputs remain
-unchanged. See the [original-to-public hash mapping](results/2026-12-01/report/publication-path-normalization.json).
+unchanged. See the [v1 mapping](results/2026-12-01/report/publication-path-normalization.json)
+and the v2 publication mapping included with the public release. Model weights
+have their own [attribution and license terms](release_assets/huggingface-model/ATTRIBUTION.md).

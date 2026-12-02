@@ -1,0 +1,44 @@
+{
+  "schema": "release_reproduction_validation_v1",
+  "complete": true,
+  "created_utc": "2026-12-02T03:20:01.400890+00:00",
+  "environment": {
+    "creation": "UV_PROJECT_ENVIRONMENT=.cache/release-reproduction-venv uv sync --frozen --python 3.12",
+    "new_virtual_environment": true,
+    "locked_dependencies": true,
+    "package_cache_reused": true,
+    "official_model_cache_reused": true,
+    "fresh_internet_download_tested": false,
+    "independent_machine_tested": false,
+    "device": "cpu"
+  },
+  "checks": {
+    "stdlib_artifact_verifier": "passed including cached upstream sources",
+    "original_amendment_verifier": "passed",
+    "byte_identical_copied_amendment_verified_by_original_runner": "passed",
+    "existing_output_refusal": "passed; existing marker preserved",
+    "frozen_evidence_directory_refusal": "passed",
+    "cpu_smoke": "passed"
+  },
+  "cpu_smoke": {
+    "command": "python -m integrations.dino_wm.smoke --device cpu --seeds 2 --out <new-directory>",
+    "reference_attention_backend": "upstream",
+    "development_seeds": [
+      41700,
+      41701
+    ],
+    "planning_probe_seeds": [
+      41800,
+      41801
+    ],
+    "cached_rollout_vs_upstream_max_abs": 0.0,
+    "report": "release_assets/validation/clean-environment-cpu-smoke.json",
+    "report_sha256": "6bcf6269a6a0d1cb8b1f55013fda4f67300cc138c84f52a487cf2551898f058b",
+    "limitations": "Small wiring check only; not a new benchmark or full controller replication. Nonfatal duplicate SDL library warnings were emitted on this Mac."
+  },
+  "files_sha256": {
+    "release_tools/reproduce_v2.py": "1fc867b41b11c038d99a64d1a59946fd3f5616cdd1a66944692f56bbd16fda43",
+    "release_tools/verify_release.py": "e9edb1bada525d5cbf1c0bbb98265f549858c11c860a16fab179886ae3cc8199",
+    "docs/REPRODUCING.md": "acfe30652ea8fe6c84cebd85f3562ce4ddcf7b026438d0904fcff74e4a44126a"
+  }
+}

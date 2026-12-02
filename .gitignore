@@ -1,4 +1,5 @@
 .venv/
+.venv
 .cache/
 artifacts/
 !contributions/posthoc-stability/fixtures/artifacts/

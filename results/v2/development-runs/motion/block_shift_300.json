@@ -1,0 +1,155 @@
+[
+  {
+    "step": 5,
+    "prediction_step": 5,
+    "predicted_goal_cost": 0.16191327571868896,
+    "predicted_visual_cost": 0.12422943115234375,
+    "predicted_proprio_cost": 0.1884191930294037,
+    "prediction_error": 0.18263472616672516,
+    "alarm": false,
+    "planning_s": 0.634012958034873,
+    "success": false,
+    "applied_actions": [
+      [
+        0.44999998807907104,
+        -0.039738722145557404
+      ],
+      [
+        0.44999998807907104,
+        -0.008691249415278435
+      ],
+      [
+        0.44999998807907104,
+        -0.017688347026705742
+      ],
+      [
+        0.44999998807907104,
+        -0.021856365725398064
+      ],
+      [
+        0.44999998807907104,
+        -0.0594288595020771
+      ]
+    ],
+    "disturbance_event": {
+      "kind": "block_shift",
+      "step": 30,
+      "offset": [
+        35.0,
+        0.0
+      ],
+      "before_pose": [
+        109.0,
+        313.0,
+        4.11653272329627
+      ],
+      "after_pose": [
+        144.0,
+        313.0,
+        4.11653272329627
+      ],
+      "applied_offset": [
+        35.0,
+        0.0
+      ]
+    },
+    "position_error": 74.83721923828125,
+    "angle_error": 0.23832225799560547,
+    "coverage": 0.36320341148504426
+  },
+  {
+    "step": 10,
+    "prediction_step": 10,
+    "predicted_goal_cost": 0.2596481740474701,
+    "predicted_visual_cost": 0.23663854598999023,
+    "predicted_proprio_cost": 0.11504809558391571,
+    "prediction_error": 0.12737132608890533,
+    "alarm": false,
+    "planning_s": 0.6511405827477574,
+    "success": false,
+    "applied_actions": [
+      [
+        0.2525389492511749,
+        0.18420128524303436
+      ],
+      [
+        0.24050363898277283,
+        0.16841863095760345
+      ],
+      [
+        0.16537632048130035,
+        0.15282443165779114
+      ],
+      [
+        0.2383567988872528,
+        0.17886938154697418
+      ],
+      [
+        0.20987142622470856,
+        0.22886741161346436
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 38.58865737915039,
+    "angle_error": 0.1502985954284668,
+    "coverage": 0.3478672622398938
+  },
+  {
+    "step": 15,
+    "prediction_step": 15,
+    "predicted_goal_cost": 0.12177787721157074,
+    "predicted_visual_cost": 0.1104508712887764,
+    "predicted_proprio_cost": 0.05663495138287544,
+    "prediction_error": 0.07050806283950806,
+    "alarm": false,
+    "planning_s": 0.6456019589677453,
+    "success": false,
+    "applied_actions": [
+      [
+        0.041131775826215744,
+        -0.07556511461734772
+      ],
+      [
+        0.03304631635546684,
+        -0.09040763974189758
+      ],
+      [
+        0.04436329007148743,
+        -0.09575416147708893
+      ],
+      [
+        0.07521568238735199,
+        -0.07069592922925949
+      ],
+      [
+        0.03660467267036438,
+        -0.07758612930774689
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 22.1347599029541,
+    "angle_error": 0.020510196685791016,
+    "coverage": 0.35756490959410037
+  },
+  {
+    "step": 16,
+    "prediction_step": 20,
+    "predicted_goal_cost": 0.11731316894292831,
+    "predicted_visual_cost": 0.10228810459375381,
+    "predicted_proprio_cost": 0.07512535154819489,
+    "prediction_error": null,
+    "alarm": false,
+    "planning_s": 0.7662071660161018,
+    "success": true,
+    "applied_actions": [
+      [
+        -0.04370998591184616,
+        -0.08212003856897354
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 19.377046585083008,
+    "angle_error": 0.013362884521484375,
+    "coverage": 0.36408003296723584
+  }
+]

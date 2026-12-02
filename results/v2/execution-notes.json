@@ -1,0 +1,5 @@
+{
+  "created_at": "2026-12-02T00:48:25.724989+00:00",
+  "development_concurrency": "dev-v1-position ran while two-step training was active on MPS. Development wall time is observational and must not be used for a speed advantage claim. Candidate/model rollout budgets are identical. Final evaluation will run serially.",
+  "training_budget": "500 updates, validation every 50 updates; 1 epoch means one validation round, not a complete dataset pass."
+}

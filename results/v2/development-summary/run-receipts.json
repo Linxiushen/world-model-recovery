@@ -1,0 +1,27 @@
+{
+  "pretrained": {
+    "path": "results/v2/development-runs/pretrained",
+    "config_sha256": "be15a283177cc52cd8dd48ff44ac46590ae82c3074315a144088b91078098f4d",
+    "episodes_sha256": "0cbea6dbd5f2d588787da9ff44f2eb8e2cd59f30ef2fef3f167c81b9b796bd1d"
+  },
+  "v1": {
+    "path": "results/v2/development-runs/v1",
+    "config_sha256": "4b87e2705b43e09e8be178fc1260732f34c983c1bc522f24c2e4159bc3ca5b53",
+    "episodes_sha256": "ada39fa80f8feb05afb1df7e4f5491d0440a5e635a6817a5d4b10fec3b09e790"
+  },
+  "position": {
+    "path": "results/v2/development-runs/position",
+    "config_sha256": "73babce54c90902c0c9ea4dfc44640e307b3783ff1d1d2df446c983ce5397482",
+    "episodes_sha256": "774bebfc04b9821932ed5cd793dc6f91b7315d29405e6a9ce99c5e3a793f2d2b"
+  },
+  "two_step": {
+    "path": "results/v2/development-runs/two_step",
+    "config_sha256": "b95d6a5552738d90e6d3d667baf428c4318a66410ab8b334f707da8a7e4e779c",
+    "episodes_sha256": "26e3c76cb08098177d27adeb375cde1714bda27e8e858641249f59150745150f"
+  },
+  "motion": {
+    "path": "results/v2/development-runs/motion",
+    "config_sha256": "e79c5566e29be94e7b69eca5e0e2cd5d66a77e261b68e7fa3307da5383f1b777",
+    "episodes_sha256": "f98bab480a0de581b8c83acb67176e2768c2f25c4101313b6dd87816680723d4"
+  }
+}

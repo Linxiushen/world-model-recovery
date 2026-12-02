@@ -1,0 +1,11 @@
+{
+  "reason": "Pinned upstream VisualWorldModel.eval returns None; invoke eval and requires_grad separately. No model or planner change.",
+  "previous_attempt": "results/v2/protocol-amendment",
+  "previous_runner_sha256": "fce67e7deda6e814a626243bdc3cd421e98f87c7173a65ea8c08364c8536cd0a",
+  "previous_amendment_sha256": "f8daa3433ad44322399e4f2caecc241505bf7b45ecf84d062c980bda1b7cf445",
+  "previous_header_sha256": "3683e9b47babb9198324af65ed77b74b1773bd29173cfffa7c2f43d8d7296dcb",
+  "previous_metrics_count": 0,
+  "previous_control_episodes": 0,
+  "new_runner_sha256": "7c34e071360ed48189102e1e6dea913c2c274d11646911ac10a351a40a5815a5",
+  "original_freeze_unchanged": "c50122646aa78b8bb8e167a52f158702e637109061b4230f9621ad86789ec9f4"
+}
