@@ -1,0 +1,5 @@
+Pinned revision: 0a9492fa12044b852ae9e001cc74604b79c8bb0c
+git apply --check: exit 0
+git apply: exit 0
+git diff --check: exit 0
+git apply --reverse --check: exit 0

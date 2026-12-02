@@ -1,0 +1,15 @@
+{
+  "scope": "development-only diagnosis plus validation-only numerical merge check; no final-test data accessed",
+  "development_seeds": [
+    300,
+    301,
+    302
+  ],
+  "validation_seed_for_merge_equivalence": 100,
+  "gpu_used": false,
+  "files_sha256": {
+    "observed_costs.json": "d926bc23a47603a48b8f1411da470b65d2ee575dd6afb81b576194c46830bebb",
+    "lora_merge_cpu.json": "bc04001c92b98e29db5fed8757c33292fcd8139cfa93e796f60e10b5f2f9acd3",
+    "candidate_reachability.json": "a54f05729a25008042a2bf9c7b4cd08cb06587b448f3198bfe89f634717a6941"
+  }
+}

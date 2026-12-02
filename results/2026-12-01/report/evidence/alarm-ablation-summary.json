@@ -1,0 +1,3766 @@
+{
+  "complete": true,
+  "diagnostics": [],
+  "baseline": "adapted_mpc",
+  "split": "final_test",
+  "expected_seeds": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10011,
+    10012,
+    10013,
+    10014,
+    10015,
+    10016,
+    10017,
+    10018,
+    10019,
+    10020,
+    10021,
+    10022,
+    10023,
+    10024,
+    10025,
+    10026,
+    10027,
+    10028,
+    10029
+  ],
+  "conditions": [
+    "block_shift",
+    "camera_shift",
+    "clean"
+  ],
+  "success_metric": "dino_pose_goal",
+  "task_manifest_sha256": "a7e8b31839d4436c69ed411fe1388078c6152ee22c5de1bb31bca61127a74467",
+  "model_seed_expectation": {
+    "explicit": [
+      0,
+      1,
+      2
+    ],
+    "final_adaptation_default": [
+      0,
+      1,
+      2
+    ],
+    "development_default": "observed training seeds only"
+  },
+  "budget": {
+    "horizon": 75,
+    "planning_horizon": 2,
+    "candidates": 16,
+    "iterations": 2,
+    "batch_size": 8,
+    "proprio_weight": 0.2,
+    "goal_patch_weight": 0.0,
+    "goal_patch_count": 32,
+    "predictor_precision": "fp16",
+    "frameskip": 5,
+    "num_hist": 3,
+    "rollouts_per_planning_call": 32,
+    "model_calls_per_planning_call": 8
+  },
+  "budget_rule": "equal allowance per planning call and maximum episode horizon; success early-stopping totals may differ",
+  "comparisons": {
+    "residual_mpc": {
+      "replicates": {
+        "0": {
+          "model_seed": 0,
+          "conditions": {
+            "block_shift": {
+              "planned_pairs": 30,
+              "success_difference": {
+                "n_pairs": 30,
+                "delta": 0.06666666666666667,
+                "delta_ci95": [
+                  -0.42924189036872984,
+                  0.5625752237020631
+                ],
+                "wins": 3,
+                "losses": 1,
+                "ties": 26,
+                "sign_test_pvalue": 0.625
+              },
+              "final_coverage_difference": {
+                "n_pairs": 30,
+                "delta": -0.0004341582825832853,
+                "delta_ci95": [
+                  -0.4963427153179798,
+                  0.4954743987528132
+                ]
+              },
+              "policies": {
+                "adapted_mpc": {
+                  "success": {
+                    "count": 5,
+                    "total": 30,
+                    "rate": 0.16666666666666666,
+                    "ci95": [
+                      0.0733654237184855,
+                      0.3356435050641603
+                    ]
+                  },
+                  "final_coverage_mean": 0.03414571734509518,
+                  "max_coverage_mean": 0.11555491143667079,
+                  "steps_mean": 66.26666666666667,
+                  "observed_disturbance": {
+                    "count": 30,
+                    "total": 30,
+                    "rate": 1.0,
+                    "ci95": [
+                      0.8864866068260312,
+                      1.0
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 5,
+                    "total": 30,
+                    "rate": 0.16666666666666666,
+                    "ci95": [
+                      0.0733654237184855,
+                      0.3356435050641603
+                    ]
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 13.3,
+                    "median": 15.0,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 425.6,
+                    "median": 480.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 106.4,
+                    "median": 120.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 0,
+                    "median": 0.0,
+                    "max": 0
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 9.302357323747128,
+                    "median": 10.33121456252411,
+                    "max": 11.533158666919917
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 8.681010897178203,
+                    "median": 9.79734102007933,
+                    "max": 10.94762762915343
+                  }
+                },
+                "residual_mpc": {
+                  "success": {
+                    "count": 7,
+                    "total": 30,
+                    "rate": 0.23333333333333334,
+                    "ci95": [
+                      0.11792388144489496,
+                      0.40928326158122164
+                    ]
+                  },
+                  "final_coverage_mean": 0.033711559062511894,
+                  "max_coverage_mean": 0.11009731347199528,
+                  "steps_mean": 64.8,
+                  "observed_disturbance": {
+                    "count": 30,
+                    "total": 30,
+                    "rate": 1.0,
+                    "ci95": [
+                      0.8864866068260312,
+                      1.0
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 7,
+                    "total": 30,
+                    "rate": 0.23333333333333334,
+                    "ci95": [
+                      0.11792388144489496,
+                      0.40928326158122164
+                    ]
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 13.066666666666666,
+                    "median": 15.0,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 418.1333333333333,
+                    "median": 480.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 104.53333333333333,
+                    "median": 120.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 1.1666666666666667,
+                    "median": 1.0,
+                    "max": 3
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 8.051117666608965,
+                    "median": 9.011793208075687,
+                    "max": 11.504709500353783
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 7.441329042830815,
+                    "median": 8.441652811132371,
+                    "max": 9.989002086222172
+                  }
+                }
+              },
+              "paired_bootstrap": {
+                "n_pairs": 30,
+                "baseline": {
+                  "count": 5,
+                  "total": 30,
+                  "rate": 0.16666666666666666,
+                  "ci95": [
+                    0.0733654237184855,
+                    0.3356435050641603
+                  ],
+                  "bootstrap_ci95": [
+                    0.03333333333333333,
+                    0.3
+                  ]
+                },
+                "candidate": {
+                  "count": 7,
+                  "total": 30,
+                  "rate": 0.23333333333333334,
+                  "ci95": [
+                    0.11792388144489496,
+                    0.40928326158122164
+                  ],
+                  "bootstrap_ci95": [
+                    0.1,
+                    0.4
+                  ]
+                },
+                "difference": {
+                  "n_pairs": 30,
+                  "delta": 0.06666666666666667,
+                  "delta_ci95": [
+                    -0.42924189036872984,
+                    0.5625752237020631
+                  ],
+                  "bootstrap_ci95": [
+                    -0.06666666666666665,
+                    0.19999999999999998
+                  ]
+                },
+                "bootstrap": {
+                  "samples": 10000,
+                  "rng_seed": 0,
+                  "resampling_unit": "paired environment seed",
+                  "method": "percentile with linear quantiles; nominal 95%, exploratory and unadjusted",
+                  "limitation": "small or constant panels can have degenerate percentile intervals; inspect Wilson and bounded intervals too"
+                }
+              },
+              "paired_seed_ids": [
+                10000,
+                10001,
+                10002,
+                10003,
+                10004,
+                10005,
+                10006,
+                10007,
+                10008,
+                10009,
+                10010,
+                10011,
+                10012,
+                10013,
+                10014,
+                10015,
+                10016,
+                10017,
+                10018,
+                10019,
+                10020,
+                10021,
+                10022,
+                10023,
+                10024,
+                10025,
+                10026,
+                10027,
+                10028,
+                10029
+              ],
+              "wins": [
+                10011,
+                10012,
+                10021
+              ],
+              "losses": [
+                10018
+              ],
+              "failure_analysis": {
+                "adapted_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10002,
+                    10003,
+                    10004,
+                    10005,
+                    10006,
+                    10008,
+                    10009,
+                    10010,
+                    10011,
+                    10012,
+                    10013,
+                    10015,
+                    10016,
+                    10017,
+                    10019,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10025,
+                    10026,
+                    10027,
+                    10028,
+                    10029
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 10,
+                    "position_tolerance_missed": 14,
+                    "rotation_tolerance_missed": 1
+                  },
+                  "failed_with_observed_disturbance": 25,
+                  "failed_without_observed_disturbance": 0,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 5,
+                      "episode_mean_residual_mean": 0.1378407464362681,
+                      "episode_mean_residual_median": 0.11136961355805397
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 25,
+                      "episode_mean_residual_mean": 0.08353336381912231,
+                      "episode_mean_residual_median": 0.08207958365480104
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                },
+                "residual_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10002,
+                    10003,
+                    10004,
+                    10005,
+                    10006,
+                    10008,
+                    10009,
+                    10010,
+                    10013,
+                    10015,
+                    10016,
+                    10017,
+                    10018,
+                    10019,
+                    10020,
+                    10023,
+                    10024,
+                    10025,
+                    10026,
+                    10027,
+                    10028,
+                    10029
+                  ],
+                  "failure_criteria": {
+                    "position_tolerance_missed": 16,
+                    "position_and_rotation_tolerance_missed": 6,
+                    "rotation_tolerance_missed": 1
+                  },
+                  "failed_with_observed_disturbance": 23,
+                  "failed_without_observed_disturbance": 0,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 7,
+                      "episode_mean_residual_mean": 0.1404926507959892,
+                      "episode_mean_residual_median": 0.13083550133384192
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 23,
+                      "episode_mean_residual_mean": 0.08481026330179926,
+                      "episode_mean_residual_median": 0.07548146372040113
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                }
+              },
+              "disturbance_intensity": {
+                "adapted_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 30,
+                  "recorded_episodes": 30,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": 2.100000001490571,
+                    "median": 35.0,
+                    "max": 35.00000000000003
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 29,
+                  "weak_recorded_count": 1,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                },
+                "residual_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 30,
+                  "recorded_episodes": 30,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": 2.100000001490571,
+                    "median": 35.0,
+                    "max": 35.00000000000003
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 29,
+                  "weak_recorded_count": 1,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                }
+              }
+            },
+            "camera_shift": {
+              "planned_pairs": 30,
+              "success_difference": {
+                "n_pairs": 30,
+                "delta": 0.03333333333333333,
+                "delta_ci95": [
+                  -0.46257522370206317,
+                  0.5292418903687298
+                ],
+                "wins": 1,
+                "losses": 0,
+                "ties": 29,
+                "sign_test_pvalue": 1.0
+              },
+              "final_coverage_difference": {
+                "n_pairs": 30,
+                "delta": -0.015383760542380892,
+                "delta_ci95": [
+                  -0.5112923175777774,
+                  0.4805247964930156
+                ]
+              },
+              "policies": {
+                "adapted_mpc": {
+                  "success": {
+                    "count": 18,
+                    "total": 30,
+                    "rate": 0.6,
+                    "ci95": [
+                      0.42320360253322475,
+                      0.7540937188319815
+                    ]
+                  },
+                  "final_coverage_mean": 0.04532101522450958,
+                  "max_coverage_mean": 0.12658110714827558,
+                  "steps_mean": 44.46666666666667,
+                  "observed_disturbance": {
+                    "count": 30,
+                    "total": 30,
+                    "rate": 1.0,
+                    "ci95": [
+                      0.8864866068260312,
+                      1.0
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 18,
+                    "total": 30,
+                    "rate": 0.6,
+                    "ci95": [
+                      0.42320360253322475,
+                      0.7540937188319815
+                    ]
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 9.066666666666666,
+                    "median": 7.5,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 290.1333333333333,
+                    "median": 240.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 72.53333333333333,
+                    "median": 60.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 0,
+                    "median": 0.0,
+                    "max": 0
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 6.200274869442607,
+                    "median": 5.301871041301638,
+                    "max": 11.433108207769692
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 5.749951204269504,
+                    "median": 4.995857334695756,
+                    "max": 10.345597999636084
+                  }
+                },
+                "residual_mpc": {
+                  "success": {
+                    "count": 19,
+                    "total": 30,
+                    "rate": 0.6333333333333333,
+                    "ci95": [
+                      0.4551356365479487,
+                      0.7812607919389929
+                    ]
+                  },
+                  "final_coverage_mean": 0.029937254682128683,
+                  "max_coverage_mean": 0.11486921520411296,
+                  "steps_mean": 44.233333333333334,
+                  "observed_disturbance": {
+                    "count": 30,
+                    "total": 30,
+                    "rate": 1.0,
+                    "ci95": [
+                      0.8864866068260312,
+                      1.0
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 19,
+                    "total": 30,
+                    "rate": 0.6333333333333333,
+                    "ci95": [
+                      0.4551356365479487,
+                      0.7812607919389929
+                    ]
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 9.033333333333333,
+                    "median": 8.0,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 289.06666666666666,
+                    "median": 256.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 72.26666666666667,
+                    "median": 64.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 2.933333333333333,
+                    "median": 2.5,
+                    "max": 5
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 4.594501241715625,
+                    "median": 3.9911844374146312,
+                    "max": 9.576059625018388
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 4.166215827812751,
+                    "median": 3.707772374153137,
+                    "max": 8.146683040540665
+                  }
+                }
+              },
+              "paired_bootstrap": {
+                "n_pairs": 30,
+                "baseline": {
+                  "count": 18,
+                  "total": 30,
+                  "rate": 0.6,
+                  "ci95": [
+                    0.42320360253322475,
+                    0.7540937188319815
+                  ],
+                  "bootstrap_ci95": [
+                    0.43333333333333335,
+                    0.7666666666666667
+                  ]
+                },
+                "candidate": {
+                  "count": 19,
+                  "total": 30,
+                  "rate": 0.6333333333333333,
+                  "ci95": [
+                    0.4551356365479487,
+                    0.7812607919389929
+                  ],
+                  "bootstrap_ci95": [
+                    0.4666666666666667,
+                    0.8
+                  ]
+                },
+                "difference": {
+                  "n_pairs": 30,
+                  "delta": 0.03333333333333333,
+                  "delta_ci95": [
+                    -0.46257522370206317,
+                    0.5292418903687298
+                  ],
+                  "bootstrap_ci95": [
+                    0.0,
+                    0.10000000000000009
+                  ]
+                },
+                "bootstrap": {
+                  "samples": 10000,
+                  "rng_seed": 0,
+                  "resampling_unit": "paired environment seed",
+                  "method": "percentile with linear quantiles; nominal 95%, exploratory and unadjusted",
+                  "limitation": "small or constant panels can have degenerate percentile intervals; inspect Wilson and bounded intervals too"
+                }
+              },
+              "paired_seed_ids": [
+                10000,
+                10001,
+                10002,
+                10003,
+                10004,
+                10005,
+                10006,
+                10007,
+                10008,
+                10009,
+                10010,
+                10011,
+                10012,
+                10013,
+                10014,
+                10015,
+                10016,
+                10017,
+                10018,
+                10019,
+                10020,
+                10021,
+                10022,
+                10023,
+                10024,
+                10025,
+                10026,
+                10027,
+                10028,
+                10029
+              ],
+              "wins": [
+                10018
+              ],
+              "losses": [],
+              "failure_analysis": {
+                "adapted_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10006,
+                    10009,
+                    10011,
+                    10017,
+                    10018,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10026,
+                    10028
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 4,
+                    "position_tolerance_missed": 8
+                  },
+                  "failed_with_observed_disturbance": 12,
+                  "failed_without_observed_disturbance": 0,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 18,
+                      "episode_mean_residual_mean": 0.8262933479809257,
+                      "episode_mean_residual_median": 0.8454632088541985
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 12,
+                      "episode_mean_residual_mean": 0.573216933839851,
+                      "episode_mean_residual_median": 0.544475840528806
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                },
+                "residual_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10006,
+                    10009,
+                    10011,
+                    10017,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10026,
+                    10028
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 6,
+                    "position_tolerance_missed": 4,
+                    "rotation_tolerance_missed": 1
+                  },
+                  "failed_with_observed_disturbance": 11,
+                  "failed_without_observed_disturbance": 0,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 19,
+                      "episode_mean_residual_mean": 0.7925997849270614,
+                      "episode_mean_residual_median": 0.7815402746200562
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 11,
+                      "episode_mean_residual_mean": 0.5594025899063457,
+                      "episode_mean_residual_median": 0.5606279850006104
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                }
+              },
+              "disturbance_intensity": {
+                "adapted_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 0,
+                  "recorded_episodes": 0,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": null,
+                    "median": null,
+                    "max": null
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 0,
+                  "weak_recorded_count": 0,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                },
+                "residual_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 0,
+                  "recorded_episodes": 0,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": null,
+                    "median": null,
+                    "max": null
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 0,
+                  "weak_recorded_count": 0,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                }
+              }
+            },
+            "clean": {
+              "planned_pairs": 30,
+              "success_difference": {
+                "n_pairs": 30,
+                "delta": 0.03333333333333333,
+                "delta_ci95": [
+                  -0.46257522370206317,
+                  0.5292418903687298
+                ],
+                "wins": 1,
+                "losses": 0,
+                "ties": 29,
+                "sign_test_pvalue": 1.0
+              },
+              "final_coverage_difference": {
+                "n_pairs": 30,
+                "delta": 0.005412612145157777,
+                "delta_ci95": [
+                  -0.49049594489023873,
+                  0.5013211691805542
+                ]
+              },
+              "policies": {
+                "adapted_mpc": {
+                  "success": {
+                    "count": 19,
+                    "total": 30,
+                    "rate": 0.6333333333333333,
+                    "ci95": [
+                      0.4551356365479487,
+                      0.7812607919389929
+                    ]
+                  },
+                  "final_coverage_mean": 0.039132039334671936,
+                  "max_coverage_mean": 0.12175640521938147,
+                  "steps_mean": 41.166666666666664,
+                  "observed_disturbance": {
+                    "count": 0,
+                    "total": 30,
+                    "rate": 0.0,
+                    "ci95": [
+                      0.0,
+                      0.11351339317396876
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 0,
+                    "total": 0,
+                    "rate": null,
+                    "ci95": null
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 8.433333333333334,
+                    "median": 6.5,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 269.8666666666667,
+                    "median": 208.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 67.46666666666667,
+                    "median": 52.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 0,
+                    "median": 0.0,
+                    "max": 0
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 5.885111686121673,
+                    "median": 4.358007729053497,
+                    "max": 11.605649165809155
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 5.440926784665013,
+                    "median": 4.117740145418793,
+                    "max": 10.663454040884972
+                  }
+                },
+                "residual_mpc": {
+                  "success": {
+                    "count": 20,
+                    "total": 30,
+                    "rate": 0.6666666666666666,
+                    "ci95": [
+                      0.4878005164454384,
+                      0.8076950191632386
+                    ]
+                  },
+                  "final_coverage_mean": 0.04454465147982971,
+                  "max_coverage_mean": 0.12714970897302239,
+                  "steps_mean": 40.833333333333336,
+                  "observed_disturbance": {
+                    "count": 0,
+                    "total": 30,
+                    "rate": 0.0,
+                    "ci95": [
+                      0.0,
+                      0.11351339317396876
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 0,
+                    "total": 0,
+                    "rate": null,
+                    "ci95": null
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 8.466666666666667,
+                    "median": 6.0,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 270.93333333333334,
+                    "median": 192.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 67.73333333333333,
+                    "median": 48.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 0.5666666666666667,
+                    "median": 0.0,
+                    "max": 2
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 5.279030855450158,
+                    "median": 3.4313469163607806,
+                    "max": 11.177614042069763
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 4.880663372327884,
+                    "median": 3.2465360634960234,
+                    "max": 9.778121752664447
+                  }
+                }
+              },
+              "paired_bootstrap": {
+                "n_pairs": 30,
+                "baseline": {
+                  "count": 19,
+                  "total": 30,
+                  "rate": 0.6333333333333333,
+                  "ci95": [
+                    0.4551356365479487,
+                    0.7812607919389929
+                  ],
+                  "bootstrap_ci95": [
+                    0.4666666666666667,
+                    0.8
+                  ]
+                },
+                "candidate": {
+                  "count": 20,
+                  "total": 30,
+                  "rate": 0.6666666666666666,
+                  "ci95": [
+                    0.4878005164454384,
+                    0.8076950191632386
+                  ],
+                  "bootstrap_ci95": [
+                    0.5,
+                    0.8333333333333334
+                  ]
+                },
+                "difference": {
+                  "n_pairs": 30,
+                  "delta": 0.03333333333333333,
+                  "delta_ci95": [
+                    -0.46257522370206317,
+                    0.5292418903687298
+                  ],
+                  "bootstrap_ci95": [
+                    0.0,
+                    0.10000000000000009
+                  ]
+                },
+                "bootstrap": {
+                  "samples": 10000,
+                  "rng_seed": 0,
+                  "resampling_unit": "paired environment seed",
+                  "method": "percentile with linear quantiles; nominal 95%, exploratory and unadjusted",
+                  "limitation": "small or constant panels can have degenerate percentile intervals; inspect Wilson and bounded intervals too"
+                }
+              },
+              "paired_seed_ids": [
+                10000,
+                10001,
+                10002,
+                10003,
+                10004,
+                10005,
+                10006,
+                10007,
+                10008,
+                10009,
+                10010,
+                10011,
+                10012,
+                10013,
+                10014,
+                10015,
+                10016,
+                10017,
+                10018,
+                10019,
+                10020,
+                10021,
+                10022,
+                10023,
+                10024,
+                10025,
+                10026,
+                10027,
+                10028,
+                10029
+              ],
+              "wins": [
+                10026
+              ],
+              "losses": [],
+              "failure_analysis": {
+                "adapted_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10006,
+                    10009,
+                    10011,
+                    10017,
+                    10018,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10026
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 5,
+                    "position_tolerance_missed": 6
+                  },
+                  "failed_with_observed_disturbance": 0,
+                  "failed_without_observed_disturbance": 11,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 19,
+                      "episode_mean_residual_mean": 0.11799880680733157,
+                      "episode_mean_residual_median": 0.1054780837148428
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 11,
+                      "episode_mean_residual_mean": 0.06597384795772307,
+                      "episode_mean_residual_median": 0.06757685008148352
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                },
+                "residual_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10006,
+                    10009,
+                    10011,
+                    10017,
+                    10018,
+                    10020,
+                    10021,
+                    10023,
+                    10024
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 5,
+                    "position_tolerance_missed": 5
+                  },
+                  "failed_with_observed_disturbance": 0,
+                  "failed_without_observed_disturbance": 10,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 20,
+                      "episode_mean_residual_mean": 0.10891883238291296,
+                      "episode_mean_residual_median": 0.10176806338131428
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 10,
+                      "episode_mean_residual_mean": 0.06949098056803146,
+                      "episode_mean_residual_median": 0.0674297172576189
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                }
+              },
+              "disturbance_intensity": {
+                "adapted_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 0,
+                  "recorded_episodes": 0,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": null,
+                    "median": null,
+                    "max": null
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 0,
+                  "weak_recorded_count": 0,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                },
+                "residual_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 0,
+                  "recorded_episodes": 0,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": null,
+                    "median": null,
+                    "max": null
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 0,
+                  "weak_recorded_count": 0,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                }
+              }
+            }
+          },
+          "baseline_model_seed": 0,
+          "baseline_reused_across_training_seeds": false
+        },
+        "1": {
+          "model_seed": 1,
+          "conditions": {
+            "block_shift": {
+              "planned_pairs": 30,
+              "success_difference": {
+                "n_pairs": 30,
+                "delta": 0,
+                "delta_ci95": [
+                  -0.4959085570353965,
+                  0.4959085570353965
+                ],
+                "wins": 1,
+                "losses": 1,
+                "ties": 28,
+                "sign_test_pvalue": 1.0
+              },
+              "final_coverage_difference": {
+                "n_pairs": 30,
+                "delta": -0.0023205904438961746,
+                "delta_ci95": [
+                  -0.49822914747929264,
+                  0.49358796659150034
+                ]
+              },
+              "policies": {
+                "adapted_mpc": {
+                  "success": {
+                    "count": 5,
+                    "total": 30,
+                    "rate": 0.16666666666666666,
+                    "ci95": [
+                      0.0733654237184855,
+                      0.3356435050641603
+                    ]
+                  },
+                  "final_coverage_mean": 0.03136872393824646,
+                  "max_coverage_mean": 0.11616847846482854,
+                  "steps_mean": 65.63333333333334,
+                  "observed_disturbance": {
+                    "count": 30,
+                    "total": 30,
+                    "rate": 1.0,
+                    "ci95": [
+                      0.8864866068260312,
+                      1.0
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 5,
+                    "total": 30,
+                    "rate": 0.16666666666666666,
+                    "ci95": [
+                      0.0733654237184855,
+                      0.3356435050641603
+                    ]
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 13.166666666666666,
+                    "median": 15.0,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 421.3333333333333,
+                    "median": 480.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 105.33333333333333,
+                    "median": 120.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 0,
+                    "median": 0.0,
+                    "max": 0
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 8.354945772327483,
+                    "median": 9.258183083962649,
+                    "max": 10.611955041065812
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 7.784489345488449,
+                    "median": 8.648228998761624,
+                    "max": 10.030622248072177
+                  }
+                },
+                "residual_mpc": {
+                  "success": {
+                    "count": 5,
+                    "total": 30,
+                    "rate": 0.16666666666666666,
+                    "ci95": [
+                      0.0733654237184855,
+                      0.3356435050641603
+                    ]
+                  },
+                  "final_coverage_mean": 0.029048133494350283,
+                  "max_coverage_mean": 0.10786250912318156,
+                  "steps_mean": 68.16666666666667,
+                  "observed_disturbance": {
+                    "count": 30,
+                    "total": 30,
+                    "rate": 1.0,
+                    "ci95": [
+                      0.8864866068260312,
+                      1.0
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 5,
+                    "total": 30,
+                    "rate": 0.16666666666666666,
+                    "ci95": [
+                      0.0733654237184855,
+                      0.3356435050641603
+                    ]
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 13.666666666666666,
+                    "median": 15.0,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 437.3333333333333,
+                    "median": 480.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 109.33333333333333,
+                    "median": 120.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 1.1666666666666667,
+                    "median": 1.0,
+                    "max": 4
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 7.839374333278586,
+                    "median": 8.633595416555181,
+                    "max": 9.560631833039224
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 7.303303291539972,
+                    "median": 7.952384602976963,
+                    "max": 9.041059583891183
+                  }
+                }
+              },
+              "paired_bootstrap": {
+                "n_pairs": 30,
+                "baseline": {
+                  "count": 5,
+                  "total": 30,
+                  "rate": 0.16666666666666666,
+                  "ci95": [
+                    0.0733654237184855,
+                    0.3356435050641603
+                  ],
+                  "bootstrap_ci95": [
+                    0.03333333333333333,
+                    0.3
+                  ]
+                },
+                "candidate": {
+                  "count": 5,
+                  "total": 30,
+                  "rate": 0.16666666666666666,
+                  "ci95": [
+                    0.0733654237184855,
+                    0.3356435050641603
+                  ],
+                  "bootstrap_ci95": [
+                    0.03333333333333333,
+                    0.3
+                  ]
+                },
+                "difference": {
+                  "n_pairs": 30,
+                  "delta": 0,
+                  "delta_ci95": [
+                    -0.4959085570353965,
+                    0.4959085570353965
+                  ],
+                  "bootstrap_ci95": [
+                    -0.1,
+                    0.09999999999999999
+                  ]
+                },
+                "bootstrap": {
+                  "samples": 10000,
+                  "rng_seed": 0,
+                  "resampling_unit": "paired environment seed",
+                  "method": "percentile with linear quantiles; nominal 95%, exploratory and unadjusted",
+                  "limitation": "small or constant panels can have degenerate percentile intervals; inspect Wilson and bounded intervals too"
+                }
+              },
+              "paired_seed_ids": [
+                10000,
+                10001,
+                10002,
+                10003,
+                10004,
+                10005,
+                10006,
+                10007,
+                10008,
+                10009,
+                10010,
+                10011,
+                10012,
+                10013,
+                10014,
+                10015,
+                10016,
+                10017,
+                10018,
+                10019,
+                10020,
+                10021,
+                10022,
+                10023,
+                10024,
+                10025,
+                10026,
+                10027,
+                10028,
+                10029
+              ],
+              "wins": [
+                10025
+              ],
+              "losses": [
+                10018
+              ],
+              "failure_analysis": {
+                "adapted_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10002,
+                    10003,
+                    10004,
+                    10005,
+                    10006,
+                    10008,
+                    10009,
+                    10010,
+                    10011,
+                    10012,
+                    10013,
+                    10015,
+                    10016,
+                    10017,
+                    10019,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10025,
+                    10026,
+                    10027,
+                    10028,
+                    10029
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 10,
+                    "position_tolerance_missed": 14,
+                    "rotation_tolerance_missed": 1
+                  },
+                  "failed_with_observed_disturbance": 25,
+                  "failed_without_observed_disturbance": 0,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 5,
+                      "episode_mean_residual_mean": 0.1398910423119863,
+                      "episode_mean_residual_median": 0.15366741766532263
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 25,
+                      "episode_mean_residual_mean": 0.08375457349419593,
+                      "episode_mean_residual_median": 0.07981374189257621
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                },
+                "residual_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10002,
+                    10003,
+                    10004,
+                    10005,
+                    10006,
+                    10008,
+                    10009,
+                    10010,
+                    10011,
+                    10012,
+                    10013,
+                    10015,
+                    10016,
+                    10017,
+                    10018,
+                    10019,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10026,
+                    10027,
+                    10028,
+                    10029
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 11,
+                    "position_tolerance_missed": 14
+                  },
+                  "failed_with_observed_disturbance": 25,
+                  "failed_without_observed_disturbance": 0,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 5,
+                      "episode_mean_residual_mean": 0.12775992204029207,
+                      "episode_mean_residual_median": 0.11669096164405346
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 25,
+                      "episode_mean_residual_mean": 0.08091055078307788,
+                      "episode_mean_residual_median": 0.0777764211098353
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                }
+              },
+              "disturbance_intensity": {
+                "adapted_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 30,
+                  "recorded_episodes": 30,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": 2.100000001490571,
+                    "median": 35.0,
+                    "max": 35.00000000000003
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 29,
+                  "weak_recorded_count": 1,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                },
+                "residual_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 30,
+                  "recorded_episodes": 30,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": 2.100000001490571,
+                    "median": 35.0,
+                    "max": 35.00000000000003
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 29,
+                  "weak_recorded_count": 1,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                }
+              }
+            },
+            "camera_shift": {
+              "planned_pairs": 30,
+              "success_difference": {
+                "n_pairs": 30,
+                "delta": -0.06666666666666667,
+                "delta_ci95": [
+                  -0.5625752237020631,
+                  0.42924189036872984
+                ],
+                "wins": 1,
+                "losses": 3,
+                "ties": 26,
+                "sign_test_pvalue": 0.625
+              },
+              "final_coverage_difference": {
+                "n_pairs": 30,
+                "delta": 0.0025777217930784352,
+                "delta_ci95": [
+                  -0.4933308352423181,
+                  0.4984862788284749
+                ]
+              },
+              "policies": {
+                "adapted_mpc": {
+                  "success": {
+                    "count": 18,
+                    "total": 30,
+                    "rate": 0.6,
+                    "ci95": [
+                      0.42320360253322475,
+                      0.7540937188319815
+                    ]
+                  },
+                  "final_coverage_mean": 0.03134861588741125,
+                  "max_coverage_mean": 0.1139564245816148,
+                  "steps_mean": 43,
+                  "observed_disturbance": {
+                    "count": 30,
+                    "total": 30,
+                    "rate": 1.0,
+                    "ci95": [
+                      0.8864866068260312,
+                      1.0
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 18,
+                    "total": 30,
+                    "rate": 0.6,
+                    "ci95": [
+                      0.42320360253322475,
+                      0.7540937188319815
+                    ]
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 8.733333333333333,
+                    "median": 6.5,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 279.46666666666664,
+                    "median": 208.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 69.86666666666666,
+                    "median": 52.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 0,
+                    "median": 0.0,
+                    "max": 0
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 5.3553696805456035,
+                    "median": 3.784613228868693,
+                    "max": 10.181720125023276
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 4.9759790694806725,
+                    "median": 3.540079021593556,
+                    "max": 9.517273876816034
+                  }
+                },
+                "residual_mpc": {
+                  "success": {
+                    "count": 16,
+                    "total": 30,
+                    "rate": 0.5333333333333333,
+                    "ci95": [
+                      0.36142299619873297,
+                      0.6976761109230025
+                    ]
+                  },
+                  "final_coverage_mean": 0.033926337680489686,
+                  "max_coverage_mean": 0.12156105323799338,
+                  "steps_mean": 48,
+                  "observed_disturbance": {
+                    "count": 30,
+                    "total": 30,
+                    "rate": 1.0,
+                    "ci95": [
+                      0.8864866068260312,
+                      1.0
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 16,
+                    "total": 30,
+                    "rate": 0.5333333333333333,
+                    "ci95": [
+                      0.36142299619873297,
+                      0.6976761109230025
+                    ]
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 9.7,
+                    "median": 12.5,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 310.4,
+                    "median": 400.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 77.6,
+                    "median": 100.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 3.2,
+                    "median": 4.0,
+                    "max": 5
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 4.702341820672155,
+                    "median": 5.6779594998806715,
+                    "max": 7.734098749700934
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 4.306635571100439,
+                    "median": 5.084406895795837,
+                    "max": 7.250355544500053
+                  }
+                }
+              },
+              "paired_bootstrap": {
+                "n_pairs": 30,
+                "baseline": {
+                  "count": 18,
+                  "total": 30,
+                  "rate": 0.6,
+                  "ci95": [
+                    0.42320360253322475,
+                    0.7540937188319815
+                  ],
+                  "bootstrap_ci95": [
+                    0.43333333333333335,
+                    0.7666666666666667
+                  ]
+                },
+                "candidate": {
+                  "count": 16,
+                  "total": 30,
+                  "rate": 0.5333333333333333,
+                  "ci95": [
+                    0.36142299619873297,
+                    0.6976761109230025
+                  ],
+                  "bootstrap_ci95": [
+                    0.36666666666666664,
+                    0.7
+                  ]
+                },
+                "difference": {
+                  "n_pairs": 30,
+                  "delta": -0.06666666666666667,
+                  "delta_ci95": [
+                    -0.5625752237020631,
+                    0.42924189036872984
+                  ],
+                  "bootstrap_ci95": [
+                    -0.19999999999999996,
+                    0.06666666666666665
+                  ]
+                },
+                "bootstrap": {
+                  "samples": 10000,
+                  "rng_seed": 0,
+                  "resampling_unit": "paired environment seed",
+                  "method": "percentile with linear quantiles; nominal 95%, exploratory and unadjusted",
+                  "limitation": "small or constant panels can have degenerate percentile intervals; inspect Wilson and bounded intervals too"
+                }
+              },
+              "paired_seed_ids": [
+                10000,
+                10001,
+                10002,
+                10003,
+                10004,
+                10005,
+                10006,
+                10007,
+                10008,
+                10009,
+                10010,
+                10011,
+                10012,
+                10013,
+                10014,
+                10015,
+                10016,
+                10017,
+                10018,
+                10019,
+                10020,
+                10021,
+                10022,
+                10023,
+                10024,
+                10025,
+                10026,
+                10027,
+                10028,
+                10029
+              ],
+              "wins": [
+                10005
+              ],
+              "losses": [
+                10010,
+                10025,
+                10028
+              ],
+              "failure_analysis": {
+                "adapted_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10004,
+                    10005,
+                    10006,
+                    10009,
+                    10011,
+                    10017,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10026
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 4,
+                    "position_tolerance_missed": 8
+                  },
+                  "failed_with_observed_disturbance": 12,
+                  "failed_without_observed_disturbance": 0,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 18,
+                      "episode_mean_residual_mean": 0.8486065324809816,
+                      "episode_mean_residual_median": 0.8634222075343132
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 12,
+                      "episode_mean_residual_mean": 0.5607201962007416,
+                      "episode_mean_residual_median": 0.548244803150495
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                },
+                "residual_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10004,
+                    10006,
+                    10009,
+                    10010,
+                    10011,
+                    10017,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10025,
+                    10026,
+                    10028
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 5,
+                    "position_tolerance_missed": 9
+                  },
+                  "failed_with_observed_disturbance": 14,
+                  "failed_without_observed_disturbance": 0,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 16,
+                      "episode_mean_residual_mean": 0.7991119324421836,
+                      "episode_mean_residual_median": 0.7977357382575672
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 14,
+                      "episode_mean_residual_mean": 0.5736397104603903,
+                      "episode_mean_residual_median": 0.5690611362457275
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                }
+              },
+              "disturbance_intensity": {
+                "adapted_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 0,
+                  "recorded_episodes": 0,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": null,
+                    "median": null,
+                    "max": null
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 0,
+                  "weak_recorded_count": 0,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                },
+                "residual_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 0,
+                  "recorded_episodes": 0,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": null,
+                    "median": null,
+                    "max": null
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 0,
+                  "weak_recorded_count": 0,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                }
+              }
+            },
+            "clean": {
+              "planned_pairs": 30,
+              "success_difference": {
+                "n_pairs": 30,
+                "delta": -0.03333333333333333,
+                "delta_ci95": [
+                  -0.5292418903687298,
+                  0.46257522370206317
+                ],
+                "wins": 0,
+                "losses": 1,
+                "ties": 29,
+                "sign_test_pvalue": 1.0
+              },
+              "final_coverage_difference": {
+                "n_pairs": 30,
+                "delta": 0.000932582185698639,
+                "delta_ci95": [
+                  -0.49497597484969785,
+                  0.49684113922109513
+                ]
+              },
+              "policies": {
+                "adapted_mpc": {
+                  "success": {
+                    "count": 19,
+                    "total": 30,
+                    "rate": 0.6333333333333333,
+                    "ci95": [
+                      0.4551356365479487,
+                      0.7812607919389929
+                    ]
+                  },
+                  "final_coverage_mean": 0.0302469316477992,
+                  "max_coverage_mean": 0.11498327524460167,
+                  "steps_mean": 40.86666666666667,
+                  "observed_disturbance": {
+                    "count": 0,
+                    "total": 30,
+                    "rate": 0.0,
+                    "ci95": [
+                      0.0,
+                      0.11351339317396876
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 0,
+                    "total": 0,
+                    "rate": null,
+                    "ci95": null
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 8.4,
+                    "median": 5.5,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 268.8,
+                    "median": 176.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 67.2,
+                    "median": 44.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 0,
+                    "median": 0.0,
+                    "max": 0
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 5.4023369623658555,
+                    "median": 4.028555416269228,
+                    "max": 11.423694666009396
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 5.032767170357207,
+                    "median": 3.61951497849077,
+                    "max": 9.992369040846825
+                  }
+                },
+                "residual_mpc": {
+                  "success": {
+                    "count": 18,
+                    "total": 30,
+                    "rate": 0.6,
+                    "ci95": [
+                      0.42320360253322475,
+                      0.7540937188319815
+                    ]
+                  },
+                  "final_coverage_mean": 0.03117951383349784,
+                  "max_coverage_mean": 0.11477160514830023,
+                  "steps_mean": 42.733333333333334,
+                  "observed_disturbance": {
+                    "count": 0,
+                    "total": 30,
+                    "rate": 0.0,
+                    "ci95": [
+                      0.0,
+                      0.11351339317396876
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 0,
+                    "total": 0,
+                    "rate": null,
+                    "ci95": null
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 8.733333333333333,
+                    "median": 7.0,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 279.46666666666664,
+                    "median": 224.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 69.86666666666666,
+                    "median": 56.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 0.5,
+                    "median": 0.0,
+                    "max": 3
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 5.194607069389894,
+                    "median": 3.652899583335966,
+                    "max": 9.96544341603294
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 4.80904642517368,
+                    "median": 3.416375166736543,
+                    "max": 9.44610746158287
+                  }
+                }
+              },
+              "paired_bootstrap": {
+                "n_pairs": 30,
+                "baseline": {
+                  "count": 19,
+                  "total": 30,
+                  "rate": 0.6333333333333333,
+                  "ci95": [
+                    0.4551356365479487,
+                    0.7812607919389929
+                  ],
+                  "bootstrap_ci95": [
+                    0.4666666666666667,
+                    0.8
+                  ]
+                },
+                "candidate": {
+                  "count": 18,
+                  "total": 30,
+                  "rate": 0.6,
+                  "ci95": [
+                    0.42320360253322475,
+                    0.7540937188319815
+                  ],
+                  "bootstrap_ci95": [
+                    0.43333333333333335,
+                    0.7666666666666667
+                  ]
+                },
+                "difference": {
+                  "n_pairs": 30,
+                  "delta": -0.03333333333333333,
+                  "delta_ci95": [
+                    -0.5292418903687298,
+                    0.46257522370206317
+                  ],
+                  "bootstrap_ci95": [
+                    -0.10000000000000009,
+                    0.0
+                  ]
+                },
+                "bootstrap": {
+                  "samples": 10000,
+                  "rng_seed": 0,
+                  "resampling_unit": "paired environment seed",
+                  "method": "percentile with linear quantiles; nominal 95%, exploratory and unadjusted",
+                  "limitation": "small or constant panels can have degenerate percentile intervals; inspect Wilson and bounded intervals too"
+                }
+              },
+              "paired_seed_ids": [
+                10000,
+                10001,
+                10002,
+                10003,
+                10004,
+                10005,
+                10006,
+                10007,
+                10008,
+                10009,
+                10010,
+                10011,
+                10012,
+                10013,
+                10014,
+                10015,
+                10016,
+                10017,
+                10018,
+                10019,
+                10020,
+                10021,
+                10022,
+                10023,
+                10024,
+                10025,
+                10026,
+                10027,
+                10028,
+                10029
+              ],
+              "wins": [],
+              "losses": [
+                10029
+              ],
+              "failure_analysis": {
+                "adapted_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10006,
+                    10009,
+                    10011,
+                    10017,
+                    10018,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10026
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 4,
+                    "position_tolerance_missed": 6,
+                    "rotation_tolerance_missed": 1
+                  },
+                  "failed_with_observed_disturbance": 0,
+                  "failed_without_observed_disturbance": 11,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 19,
+                      "episode_mean_residual_mean": 0.13308923707300563,
+                      "episode_mean_residual_median": 0.0993020199239254
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 11,
+                      "episode_mean_residual_mean": 0.06190996314540054,
+                      "episode_mean_residual_median": 0.06872023542722067
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                },
+                "residual_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10006,
+                    10009,
+                    10011,
+                    10017,
+                    10018,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10026,
+                    10029
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 4,
+                    "position_tolerance_missed": 7,
+                    "rotation_tolerance_missed": 1
+                  },
+                  "failed_with_observed_disturbance": 0,
+                  "failed_without_observed_disturbance": 12,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 18,
+                      "episode_mean_residual_mean": 0.11073903314074472,
+                      "episode_mean_residual_median": 0.10019702091813087
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 12,
+                      "episode_mean_residual_mean": 0.0663089057430625,
+                      "episode_mean_residual_median": 0.05773252503325542
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                }
+              },
+              "disturbance_intensity": {
+                "adapted_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 0,
+                  "recorded_episodes": 0,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": null,
+                    "median": null,
+                    "max": null
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 0,
+                  "weak_recorded_count": 0,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                },
+                "residual_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 0,
+                  "recorded_episodes": 0,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": null,
+                    "median": null,
+                    "max": null
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 0,
+                  "weak_recorded_count": 0,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                }
+              }
+            }
+          },
+          "baseline_model_seed": 1,
+          "baseline_reused_across_training_seeds": false
+        },
+        "2": {
+          "model_seed": 2,
+          "conditions": {
+            "block_shift": {
+              "planned_pairs": 30,
+              "success_difference": {
+                "n_pairs": 30,
+                "delta": -0.03333333333333333,
+                "delta_ci95": [
+                  -0.5292418903687298,
+                  0.46257522370206317
+                ],
+                "wins": 0,
+                "losses": 1,
+                "ties": 29,
+                "sign_test_pvalue": 1.0
+              },
+              "final_coverage_difference": {
+                "n_pairs": 30,
+                "delta": 0.00014323769813831598,
+                "delta_ci95": [
+                  -0.49576531933725815,
+                  0.49605179473353483
+                ]
+              },
+              "policies": {
+                "adapted_mpc": {
+                  "success": {
+                    "count": 5,
+                    "total": 30,
+                    "rate": 0.16666666666666666,
+                    "ci95": [
+                      0.0733654237184855,
+                      0.3356435050641603
+                    ]
+                  },
+                  "final_coverage_mean": 0.030225595316816595,
+                  "max_coverage_mean": 0.11132018544696244,
+                  "steps_mean": 65.7,
+                  "observed_disturbance": {
+                    "count": 30,
+                    "total": 30,
+                    "rate": 1.0,
+                    "ci95": [
+                      0.8864866068260312,
+                      1.0
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 5,
+                    "total": 30,
+                    "rate": 0.16666666666666666,
+                    "ci95": [
+                      0.0733654237184855,
+                      0.3356435050641603
+                    ]
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 13.166666666666666,
+                    "median": 15.0,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 421.3333333333333,
+                    "median": 480.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 105.33333333333333,
+                    "median": 120.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 0,
+                    "median": 0.0,
+                    "max": 0
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 7.943815674958751,
+                    "median": 8.96670597884804,
+                    "max": 10.11045033391565
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 7.400815108604729,
+                    "median": 8.399820752209052,
+                    "max": 9.440801372285932
+                  }
+                },
+                "residual_mpc": {
+                  "success": {
+                    "count": 4,
+                    "total": 30,
+                    "rate": 0.13333333333333333,
+                    "ci95": [
+                      0.053096554840547455,
+                      0.296813266820363
+                    ]
+                  },
+                  "final_coverage_mean": 0.03036883301495491,
+                  "max_coverage_mean": 0.10918533413237456,
+                  "steps_mean": 68.36666666666666,
+                  "observed_disturbance": {
+                    "count": 30,
+                    "total": 30,
+                    "rate": 1.0,
+                    "ci95": [
+                      0.8864866068260312,
+                      1.0
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 4,
+                    "total": 30,
+                    "rate": 0.13333333333333333,
+                    "ci95": [
+                      0.053096554840547455,
+                      0.296813266820363
+                    ]
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 13.733333333333333,
+                    "median": 15.0,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 439.46666666666664,
+                    "median": 480.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 109.86666666666666,
+                    "median": 120.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 1.1333333333333333,
+                    "median": 1.0,
+                    "max": 3
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 7.703513686203708,
+                    "median": 8.137765646213666,
+                    "max": 9.57611362496391
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 7.164192374997461,
+                    "median": 7.643594896886498,
+                    "max": 8.822218500543386
+                  }
+                }
+              },
+              "paired_bootstrap": {
+                "n_pairs": 30,
+                "baseline": {
+                  "count": 5,
+                  "total": 30,
+                  "rate": 0.16666666666666666,
+                  "ci95": [
+                    0.0733654237184855,
+                    0.3356435050641603
+                  ],
+                  "bootstrap_ci95": [
+                    0.03333333333333333,
+                    0.3
+                  ]
+                },
+                "candidate": {
+                  "count": 4,
+                  "total": 30,
+                  "rate": 0.13333333333333333,
+                  "ci95": [
+                    0.053096554840547455,
+                    0.296813266820363
+                  ],
+                  "bootstrap_ci95": [
+                    0.03333333333333333,
+                    0.26666666666666666
+                  ]
+                },
+                "difference": {
+                  "n_pairs": 30,
+                  "delta": -0.03333333333333333,
+                  "delta_ci95": [
+                    -0.5292418903687298,
+                    0.46257522370206317
+                  ],
+                  "bootstrap_ci95": [
+                    -0.1,
+                    0.0
+                  ]
+                },
+                "bootstrap": {
+                  "samples": 10000,
+                  "rng_seed": 0,
+                  "resampling_unit": "paired environment seed",
+                  "method": "percentile with linear quantiles; nominal 95%, exploratory and unadjusted",
+                  "limitation": "small or constant panels can have degenerate percentile intervals; inspect Wilson and bounded intervals too"
+                }
+              },
+              "paired_seed_ids": [
+                10000,
+                10001,
+                10002,
+                10003,
+                10004,
+                10005,
+                10006,
+                10007,
+                10008,
+                10009,
+                10010,
+                10011,
+                10012,
+                10013,
+                10014,
+                10015,
+                10016,
+                10017,
+                10018,
+                10019,
+                10020,
+                10021,
+                10022,
+                10023,
+                10024,
+                10025,
+                10026,
+                10027,
+                10028,
+                10029
+              ],
+              "wins": [],
+              "losses": [
+                10018
+              ],
+              "failure_analysis": {
+                "adapted_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10002,
+                    10003,
+                    10004,
+                    10005,
+                    10006,
+                    10008,
+                    10009,
+                    10010,
+                    10011,
+                    10012,
+                    10013,
+                    10015,
+                    10016,
+                    10017,
+                    10019,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10025,
+                    10026,
+                    10027,
+                    10028,
+                    10029
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 9,
+                    "position_tolerance_missed": 15,
+                    "rotation_tolerance_missed": 1
+                  },
+                  "failed_with_observed_disturbance": 25,
+                  "failed_without_observed_disturbance": 0,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 5,
+                      "episode_mean_residual_mean": 0.13742906538148722,
+                      "episode_mean_residual_median": 0.13157379999756813
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 25,
+                      "episode_mean_residual_mean": 0.08311764219403267,
+                      "episode_mean_residual_median": 0.07554287786285083
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                },
+                "residual_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10002,
+                    10003,
+                    10004,
+                    10005,
+                    10006,
+                    10008,
+                    10009,
+                    10010,
+                    10011,
+                    10012,
+                    10013,
+                    10015,
+                    10016,
+                    10017,
+                    10018,
+                    10019,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10025,
+                    10026,
+                    10027,
+                    10028,
+                    10029
+                  ],
+                  "failure_criteria": {
+                    "position_tolerance_missed": 17,
+                    "position_and_rotation_tolerance_missed": 8,
+                    "rotation_tolerance_missed": 1
+                  },
+                  "failed_with_observed_disturbance": 26,
+                  "failed_without_observed_disturbance": 0,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 4,
+                      "episode_mean_residual_mean": 0.1195023530938973,
+                      "episode_mean_residual_median": 0.11606598102177182
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 26,
+                      "episode_mean_residual_mean": 0.08679673201762712,
+                      "episode_mean_residual_median": 0.07364898758629958
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                }
+              },
+              "disturbance_intensity": {
+                "adapted_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 30,
+                  "recorded_episodes": 30,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": 2.100000001490571,
+                    "median": 35.0,
+                    "max": 35.00000000000003
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 29,
+                  "weak_recorded_count": 1,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                },
+                "residual_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 30,
+                  "recorded_episodes": 30,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": 2.100000001490571,
+                    "median": 35.0,
+                    "max": 35.00000000000003
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 29,
+                  "weak_recorded_count": 1,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                }
+              }
+            },
+            "camera_shift": {
+              "planned_pairs": 30,
+              "success_difference": {
+                "n_pairs": 30,
+                "delta": -0.06666666666666667,
+                "delta_ci95": [
+                  -0.5625752237020631,
+                  0.42924189036872984
+                ],
+                "wins": 2,
+                "losses": 4,
+                "ties": 24,
+                "sign_test_pvalue": 0.6875
+              },
+              "final_coverage_difference": {
+                "n_pairs": 30,
+                "delta": 0.0019299720203946014,
+                "delta_ci95": [
+                  -0.4939785850150019,
+                  0.49783852905579107
+                ]
+              },
+              "policies": {
+                "adapted_mpc": {
+                  "success": {
+                    "count": 18,
+                    "total": 30,
+                    "rate": 0.6,
+                    "ci95": [
+                      0.42320360253322475,
+                      0.7540937188319815
+                    ]
+                  },
+                  "final_coverage_mean": 0.03276723443087153,
+                  "max_coverage_mean": 0.115450733165103,
+                  "steps_mean": 44.3,
+                  "observed_disturbance": {
+                    "count": 30,
+                    "total": 30,
+                    "rate": 1.0,
+                    "ci95": [
+                      0.8864866068260312,
+                      1.0
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 18,
+                    "total": 30,
+                    "rate": 0.6,
+                    "ci95": [
+                      0.42320360253322475,
+                      0.7540937188319815
+                    ]
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 9,
+                    "median": 7.5,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 288,
+                    "median": 240.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 72,
+                    "median": 60.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 0,
+                    "median": 0.0,
+                    "max": 0
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 5.5024157376183815,
+                    "median": 4.588854833506048,
+                    "max": 10.357537040952593
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 5.135851603994767,
+                    "median": 4.363698727218434,
+                    "max": 9.809024875517935
+                  }
+                },
+                "residual_mpc": {
+                  "success": {
+                    "count": 16,
+                    "total": 30,
+                    "rate": 0.5333333333333333,
+                    "ci95": [
+                      0.36142299619873297,
+                      0.6976761109230025
+                    ]
+                  },
+                  "final_coverage_mean": 0.03469720645126613,
+                  "max_coverage_mean": 0.12128293734192706,
+                  "steps_mean": 46.5,
+                  "observed_disturbance": {
+                    "count": 30,
+                    "total": 30,
+                    "rate": 1.0,
+                    "ci95": [
+                      0.8864866068260312,
+                      1.0
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 16,
+                    "total": 30,
+                    "rate": 0.5333333333333333,
+                    "ci95": [
+                      0.36142299619873297,
+                      0.6976761109230025
+                    ]
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 9.4,
+                    "median": 8.5,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 300.8,
+                    "median": 272.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 75.2,
+                    "median": 68.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 3.1,
+                    "median": 2.5,
+                    "max": 5
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 4.400394602694238,
+                    "median": 4.044777916511521,
+                    "max": 7.621444915886968
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 3.9996212985677024,
+                    "median": 3.71810737461783,
+                    "max": 7.168913456611335
+                  }
+                }
+              },
+              "paired_bootstrap": {
+                "n_pairs": 30,
+                "baseline": {
+                  "count": 18,
+                  "total": 30,
+                  "rate": 0.6,
+                  "ci95": [
+                    0.42320360253322475,
+                    0.7540937188319815
+                  ],
+                  "bootstrap_ci95": [
+                    0.43333333333333335,
+                    0.7666666666666667
+                  ]
+                },
+                "candidate": {
+                  "count": 16,
+                  "total": 30,
+                  "rate": 0.5333333333333333,
+                  "ci95": [
+                    0.36142299619873297,
+                    0.6976761109230025
+                  ],
+                  "bootstrap_ci95": [
+                    0.36666666666666664,
+                    0.7
+                  ]
+                },
+                "difference": {
+                  "n_pairs": 30,
+                  "delta": -0.06666666666666667,
+                  "delta_ci95": [
+                    -0.5625752237020631,
+                    0.42924189036872984
+                  ],
+                  "bootstrap_ci95": [
+                    -0.23333333333333328,
+                    0.09999999999999998
+                  ]
+                },
+                "bootstrap": {
+                  "samples": 10000,
+                  "rng_seed": 0,
+                  "resampling_unit": "paired environment seed",
+                  "method": "percentile with linear quantiles; nominal 95%, exploratory and unadjusted",
+                  "limitation": "small or constant panels can have degenerate percentile intervals; inspect Wilson and bounded intervals too"
+                }
+              },
+              "paired_seed_ids": [
+                10000,
+                10001,
+                10002,
+                10003,
+                10004,
+                10005,
+                10006,
+                10007,
+                10008,
+                10009,
+                10010,
+                10011,
+                10012,
+                10013,
+                10014,
+                10015,
+                10016,
+                10017,
+                10018,
+                10019,
+                10020,
+                10021,
+                10022,
+                10023,
+                10024,
+                10025,
+                10026,
+                10027,
+                10028,
+                10029
+              ],
+              "wins": [
+                10024,
+                10029
+              ],
+              "losses": [
+                10013,
+                10016,
+                10025,
+                10028
+              ],
+              "failure_analysis": {
+                "adapted_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10004,
+                    10006,
+                    10009,
+                    10011,
+                    10017,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10026,
+                    10029
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 5,
+                    "position_tolerance_missed": 7
+                  },
+                  "failed_with_observed_disturbance": 12,
+                  "failed_without_observed_disturbance": 0,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 18,
+                      "episode_mean_residual_mean": 0.8359148151961125,
+                      "episode_mean_residual_median": 0.8493650630116463
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 12,
+                      "episode_mean_residual_mean": 0.5696539166900847,
+                      "episode_mean_residual_median": 0.5572445720434189
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                },
+                "residual_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10004,
+                    10006,
+                    10009,
+                    10011,
+                    10013,
+                    10016,
+                    10017,
+                    10020,
+                    10021,
+                    10023,
+                    10025,
+                    10026,
+                    10028
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 6,
+                    "position_tolerance_missed": 7,
+                    "rotation_tolerance_missed": 1
+                  },
+                  "failed_with_observed_disturbance": 14,
+                  "failed_without_observed_disturbance": 0,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 16,
+                      "episode_mean_residual_mean": 0.8160433338807216,
+                      "episode_mean_residual_median": 0.8027242124080658
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 14,
+                      "episode_mean_residual_mean": 0.5813083895615169,
+                      "episode_mean_residual_median": 0.5813001294930775
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                }
+              },
+              "disturbance_intensity": {
+                "adapted_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 0,
+                  "recorded_episodes": 0,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": null,
+                    "median": null,
+                    "max": null
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 0,
+                  "weak_recorded_count": 0,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                },
+                "residual_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 0,
+                  "recorded_episodes": 0,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": null,
+                    "median": null,
+                    "max": null
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 0,
+                  "weak_recorded_count": 0,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                }
+              }
+            },
+            "clean": {
+              "planned_pairs": 30,
+              "success_difference": {
+                "n_pairs": 30,
+                "delta": -0.03333333333333333,
+                "delta_ci95": [
+                  -0.5292418903687298,
+                  0.46257522370206317
+                ],
+                "wins": 0,
+                "losses": 1,
+                "ties": 29,
+                "sign_test_pvalue": 1.0
+              },
+              "final_coverage_difference": {
+                "n_pairs": 30,
+                "delta": 0.004121959347564656,
+                "delta_ci95": [
+                  -0.49178659768783184,
+                  0.5000305163829611
+                ]
+              },
+              "policies": {
+                "adapted_mpc": {
+                  "success": {
+                    "count": 19,
+                    "total": 30,
+                    "rate": 0.6333333333333333,
+                    "ci95": [
+                      0.4551356365479487,
+                      0.7812607919389929
+                    ]
+                  },
+                  "final_coverage_mean": 0.028154519057937803,
+                  "max_coverage_mean": 0.1110672514592312,
+                  "steps_mean": 42.166666666666664,
+                  "observed_disturbance": {
+                    "count": 0,
+                    "total": 30,
+                    "rate": 0.0,
+                    "ci95": [
+                      0.0,
+                      0.11351339317396876
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 0,
+                    "total": 0,
+                    "rate": null,
+                    "ci95": null
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 8.633333333333333,
+                    "median": 5.5,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 276.26666666666665,
+                    "median": 176.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 69.06666666666666,
+                    "median": 44.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 0,
+                    "median": 0.0,
+                    "max": 0
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 5.374292495924359,
+                    "median": 3.726850061910227,
+                    "max": 10.060988833196461
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 4.998973229558517,
+                    "median": 3.549463604344055,
+                    "max": 9.506013374309987
+                  }
+                },
+                "residual_mpc": {
+                  "success": {
+                    "count": 18,
+                    "total": 30,
+                    "rate": 0.6,
+                    "ci95": [
+                      0.42320360253322475,
+                      0.7540937188319815
+                    ]
+                  },
+                  "final_coverage_mean": 0.032276478405502455,
+                  "max_coverage_mean": 0.1153764555382049,
+                  "steps_mean": 42.96666666666667,
+                  "observed_disturbance": {
+                    "count": 0,
+                    "total": 30,
+                    "rate": 0.0,
+                    "ci95": [
+                      0.0,
+                      0.11351339317396876
+                    ]
+                  },
+                  "disturbance_observation_unknown": 0,
+                  "success_given_observed_disturbance": {
+                    "count": 0,
+                    "total": 0,
+                    "rate": null,
+                    "ci95": null
+                  },
+                  "planning_calls": {
+                    "n_recorded": 30,
+                    "mean": 8.8,
+                    "median": 6.0,
+                    "max": 15
+                  },
+                  "model_rollouts": {
+                    "n_recorded": 30,
+                    "mean": 281.6,
+                    "median": 192.0,
+                    "max": 480
+                  },
+                  "model_calls": {
+                    "n_recorded": 30,
+                    "mean": 70.4,
+                    "median": 48.0,
+                    "max": 120
+                  },
+                  "rejections": {
+                    "n_recorded": 30,
+                    "mean": 0.4666666666666667,
+                    "median": 0.0,
+                    "max": 2
+                  },
+                  "elapsed_s": {
+                    "n_recorded": 30,
+                    "mean": 4.99042123601151,
+                    "median": 3.320365250343457,
+                    "max": 9.530215708073229
+                  },
+                  "planning_time_s": {
+                    "n_recorded": 30,
+                    "mean": 4.61161106643267,
+                    "median": 3.127643500221893,
+                    "max": 9.0816302113235
+                  }
+                }
+              },
+              "paired_bootstrap": {
+                "n_pairs": 30,
+                "baseline": {
+                  "count": 19,
+                  "total": 30,
+                  "rate": 0.6333333333333333,
+                  "ci95": [
+                    0.4551356365479487,
+                    0.7812607919389929
+                  ],
+                  "bootstrap_ci95": [
+                    0.4666666666666667,
+                    0.8
+                  ]
+                },
+                "candidate": {
+                  "count": 18,
+                  "total": 30,
+                  "rate": 0.6,
+                  "ci95": [
+                    0.42320360253322475,
+                    0.7540937188319815
+                  ],
+                  "bootstrap_ci95": [
+                    0.43333333333333335,
+                    0.7666666666666667
+                  ]
+                },
+                "difference": {
+                  "n_pairs": 30,
+                  "delta": -0.03333333333333333,
+                  "delta_ci95": [
+                    -0.5292418903687298,
+                    0.46257522370206317
+                  ],
+                  "bootstrap_ci95": [
+                    -0.10000000000000009,
+                    0.0
+                  ]
+                },
+                "bootstrap": {
+                  "samples": 10000,
+                  "rng_seed": 0,
+                  "resampling_unit": "paired environment seed",
+                  "method": "percentile with linear quantiles; nominal 95%, exploratory and unadjusted",
+                  "limitation": "small or constant panels can have degenerate percentile intervals; inspect Wilson and bounded intervals too"
+                }
+              },
+              "paired_seed_ids": [
+                10000,
+                10001,
+                10002,
+                10003,
+                10004,
+                10005,
+                10006,
+                10007,
+                10008,
+                10009,
+                10010,
+                10011,
+                10012,
+                10013,
+                10014,
+                10015,
+                10016,
+                10017,
+                10018,
+                10019,
+                10020,
+                10021,
+                10022,
+                10023,
+                10024,
+                10025,
+                10026,
+                10027,
+                10028,
+                10029
+              ],
+              "wins": [],
+              "losses": [
+                10018
+              ],
+              "failure_analysis": {
+                "adapted_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10006,
+                    10009,
+                    10011,
+                    10015,
+                    10017,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10026
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 3,
+                    "position_tolerance_missed": 8
+                  },
+                  "failed_with_observed_disturbance": 0,
+                  "failed_without_observed_disturbance": 11,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 19,
+                      "episode_mean_residual_mean": 0.1226024083536054,
+                      "episode_mean_residual_median": 0.10569642297923565
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 11,
+                      "episode_mean_residual_mean": 0.06168837271856539,
+                      "episode_mean_residual_median": 0.05834476426243782
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                },
+                "residual_mpc": {
+                  "failed_seeds": [
+                    10001,
+                    10006,
+                    10009,
+                    10011,
+                    10015,
+                    10017,
+                    10018,
+                    10020,
+                    10021,
+                    10023,
+                    10024,
+                    10026
+                  ],
+                  "failure_criteria": {
+                    "position_and_rotation_tolerance_missed": 5,
+                    "position_tolerance_missed": 6,
+                    "rotation_tolerance_missed": 1
+                  },
+                  "failed_with_observed_disturbance": 0,
+                  "failed_without_observed_disturbance": 12,
+                  "prediction_residuals": {
+                    "success": {
+                      "episodes_with_residuals": 18,
+                      "episode_mean_residual_mean": 0.121382452029656,
+                      "episode_mean_residual_median": 0.10655391868203878
+                    },
+                    "failure": {
+                      "episodes_with_residuals": 12,
+                      "episode_mean_residual_mean": 0.06019230143477519,
+                      "episode_mean_residual_median": 0.0565928952768445
+                    }
+                  },
+                  "scope": "descriptive evaluator diagnostics, not inferred causes; position includes pusher and block"
+                }
+              },
+              "disturbance_intensity": {
+                "adapted_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 0,
+                  "recorded_episodes": 0,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": null,
+                    "median": null,
+                    "max": null
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 0,
+                  "weak_recorded_count": 0,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                },
+                "residual_mpc": {
+                  "condition": "block_shift",
+                  "assigned_episodes": 0,
+                  "recorded_episodes": 0,
+                  "actual_shift_unknown": 0,
+                  "actual_shift_pixels": {
+                    "min": null,
+                    "median": null,
+                    "max": null
+                  },
+                  "effective_threshold_pixels": 30.0,
+                  "effective_count": 0,
+                  "weak_recorded_count": 0,
+                  "effective_count_denominator": "all assigned block_shift episodes; unknown intensity remains unknown",
+                  "scope": "descriptive physical shift intensity; all assigned seeds remain in success statistics; camera pixels are excluded"
+                }
+              }
+            }
+          },
+          "baseline_model_seed": 2,
+          "baseline_reused_across_training_seeds": false
+        }
+      },
+      "across_training_seeds_descriptive": {
+        "block_shift": {
+          "replicates": 3,
+          "mean_delta": 0.011111111111111112,
+          "min_delta": -0.03333333333333333,
+          "max_delta": 0.06666666666666667
+        },
+        "camera_shift": {
+          "replicates": 3,
+          "mean_delta": -0.03333333333333333,
+          "min_delta": -0.06666666666666667,
+          "max_delta": 0.03333333333333333
+        },
+        "clean": {
+          "replicates": 3,
+          "mean_delta": -0.011111111111111112,
+          "min_delta": -0.03333333333333333,
+          "max_delta": 0.03333333333333333
+        }
+      }
+    }
+  },
+  "reference_baselines": {},
+  "runs": [
+    {
+      "directory": "results/2026-12-01/final/adapted_mpc_seed0",
+      "config_sha256": "ddd3ab3bd2f3f6b831e0b243bca3ee958dd3e3a520d32a2b1a6c5cbca7cc78ff",
+      "episodes_sha256": "534ff207349fa5bbd7fd52e3d527d1e2bdd83ca2d9d33698d7af6c1b8a527728",
+      "policy": "adapted_mpc",
+      "model_seed": 0,
+      "selected_seeds": [
+        10000,
+        10001,
+        10002,
+        10003,
+        10004,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009,
+        10010,
+        10011,
+        10012,
+        10013,
+        10014,
+        10015,
+        10016,
+        10017,
+        10018,
+        10019,
+        10020,
+        10021,
+        10022,
+        10023,
+        10024,
+        10025,
+        10026,
+        10027,
+        10028,
+        10029
+      ],
+      "conditions": [
+        "clean",
+        "block_shift",
+        "camera_shift"
+      ],
+      "reference_only": false,
+      "pretrained_cli_seed_normalized": false,
+      "adapter_sha256": "ae7349f7d73ee071f343c8059df5958eef2b5b0ed0c9f56e9ed768a52bbc5108",
+      "calibration_sha256": null,
+      "freeze_sha256": "f86712e802a5f570521ad5016a9f1b096c5501683ce2c4cce5be4e0af1467296",
+      "base_identity": {
+        "checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+        "encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+        "source_revision": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+        "dino_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "frameskip": 5,
+        "num_hist": 3,
+        "image_size": 224,
+        "attention_backend": "sdpa",
+        "attention_implementation_sha256": "0f1158c2ef9a2bfee64258dc4eff54ee82bc874cfe5d56cbcd17bf49a4df83da"
+      },
+      "predictor_precision": "fp16"
+    },
+    {
+      "directory": "results/2026-12-01/final/residual_mpc_seed0",
+      "config_sha256": "f4e2e5dd8a42110eef3d1a490d2193d93809ee4638227e715633477d25b781b6",
+      "episodes_sha256": "d0aa6489c39e2811d49756b68c0edb0263688bf152d0975dd139a4392154a314",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "selected_seeds": [
+        10000,
+        10001,
+        10002,
+        10003,
+        10004,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009,
+        10010,
+        10011,
+        10012,
+        10013,
+        10014,
+        10015,
+        10016,
+        10017,
+        10018,
+        10019,
+        10020,
+        10021,
+        10022,
+        10023,
+        10024,
+        10025,
+        10026,
+        10027,
+        10028,
+        10029
+      ],
+      "conditions": [
+        "clean",
+        "block_shift",
+        "camera_shift"
+      ],
+      "reference_only": false,
+      "pretrained_cli_seed_normalized": false,
+      "adapter_sha256": "ae7349f7d73ee071f343c8059df5958eef2b5b0ed0c9f56e9ed768a52bbc5108",
+      "calibration_sha256": "9eb547bda6f0330db2b8baf22d2874161b9bf485c012727ae0cedac7f1408c83",
+      "freeze_sha256": "f86712e802a5f570521ad5016a9f1b096c5501683ce2c4cce5be4e0af1467296",
+      "base_identity": {
+        "checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+        "encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+        "source_revision": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+        "dino_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "frameskip": 5,
+        "num_hist": 3,
+        "image_size": 224,
+        "attention_backend": "sdpa",
+        "attention_implementation_sha256": "0f1158c2ef9a2bfee64258dc4eff54ee82bc874cfe5d56cbcd17bf49a4df83da"
+      },
+      "predictor_precision": "fp16"
+    },
+    {
+      "directory": "results/2026-12-01/final/adapted_mpc_seed1",
+      "config_sha256": "8e6ff3ed5ca117d19f74fdb86c40d07ca7e03a31c1c15fa7f632a6b03c560d3b",
+      "episodes_sha256": "0bb80a92574235bc3d0c6e74272e5d0ecf44ca99c59e83ef568a7998c7506d02",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "selected_seeds": [
+        10000,
+        10001,
+        10002,
+        10003,
+        10004,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009,
+        10010,
+        10011,
+        10012,
+        10013,
+        10014,
+        10015,
+        10016,
+        10017,
+        10018,
+        10019,
+        10020,
+        10021,
+        10022,
+        10023,
+        10024,
+        10025,
+        10026,
+        10027,
+        10028,
+        10029
+      ],
+      "conditions": [
+        "clean",
+        "block_shift",
+        "camera_shift"
+      ],
+      "reference_only": false,
+      "pretrained_cli_seed_normalized": false,
+      "adapter_sha256": "0ca5a47f9b90cd92547df5e467bbc56f5ae664cdfb72e980f25956482622272a",
+      "calibration_sha256": null,
+      "freeze_sha256": "f86712e802a5f570521ad5016a9f1b096c5501683ce2c4cce5be4e0af1467296",
+      "base_identity": {
+        "checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+        "encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+        "source_revision": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+        "dino_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "frameskip": 5,
+        "num_hist": 3,
+        "image_size": 224,
+        "attention_backend": "sdpa",
+        "attention_implementation_sha256": "0f1158c2ef9a2bfee64258dc4eff54ee82bc874cfe5d56cbcd17bf49a4df83da"
+      },
+      "predictor_precision": "fp16"
+    },
+    {
+      "directory": "results/2026-12-01/final/residual_mpc_seed1",
+      "config_sha256": "d862da1100e4d3dfeda5a47effb41cf9fe91cff63ddbf4c41587accb787cb8dc",
+      "episodes_sha256": "5aadbe37e5bb84569fab7dfd5c4d82153efdba8c0382426c162f02bcad23fdef",
+      "policy": "residual_mpc",
+      "model_seed": 1,
+      "selected_seeds": [
+        10000,
+        10001,
+        10002,
+        10003,
+        10004,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009,
+        10010,
+        10011,
+        10012,
+        10013,
+        10014,
+        10015,
+        10016,
+        10017,
+        10018,
+        10019,
+        10020,
+        10021,
+        10022,
+        10023,
+        10024,
+        10025,
+        10026,
+        10027,
+        10028,
+        10029
+      ],
+      "conditions": [
+        "clean",
+        "block_shift",
+        "camera_shift"
+      ],
+      "reference_only": false,
+      "pretrained_cli_seed_normalized": false,
+      "adapter_sha256": "0ca5a47f9b90cd92547df5e467bbc56f5ae664cdfb72e980f25956482622272a",
+      "calibration_sha256": "b1ed955a7c03298c22ea5418aca914ed6d7d4b2a8d0a30c9a57e7904988dcf32",
+      "freeze_sha256": "f86712e802a5f570521ad5016a9f1b096c5501683ce2c4cce5be4e0af1467296",
+      "base_identity": {
+        "checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+        "encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+        "source_revision": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+        "dino_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "frameskip": 5,
+        "num_hist": 3,
+        "image_size": 224,
+        "attention_backend": "sdpa",
+        "attention_implementation_sha256": "0f1158c2ef9a2bfee64258dc4eff54ee82bc874cfe5d56cbcd17bf49a4df83da"
+      },
+      "predictor_precision": "fp16"
+    },
+    {
+      "directory": "results/2026-12-01/final/adapted_mpc_seed2",
+      "config_sha256": "71c10e158c40d6891f3533b7759232051d20e0f2420f3eb508e81fdeded6767a",
+      "episodes_sha256": "81ea930c4faa7fd099ef031b55aa2d2afe6bc41eeb4bf5c76a979abb97a5512b",
+      "policy": "adapted_mpc",
+      "model_seed": 2,
+      "selected_seeds": [
+        10000,
+        10001,
+        10002,
+        10003,
+        10004,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009,
+        10010,
+        10011,
+        10012,
+        10013,
+        10014,
+        10015,
+        10016,
+        10017,
+        10018,
+        10019,
+        10020,
+        10021,
+        10022,
+        10023,
+        10024,
+        10025,
+        10026,
+        10027,
+        10028,
+        10029
+      ],
+      "conditions": [
+        "clean",
+        "block_shift",
+        "camera_shift"
+      ],
+      "reference_only": false,
+      "pretrained_cli_seed_normalized": false,
+      "adapter_sha256": "707644f12bc30846ab7b2b5c3cf8fd998d83ab2e9e0be1b14b0ed8a6804f834d",
+      "calibration_sha256": null,
+      "freeze_sha256": "f86712e802a5f570521ad5016a9f1b096c5501683ce2c4cce5be4e0af1467296",
+      "base_identity": {
+        "checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+        "encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+        "source_revision": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+        "dino_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "frameskip": 5,
+        "num_hist": 3,
+        "image_size": 224,
+        "attention_backend": "sdpa",
+        "attention_implementation_sha256": "0f1158c2ef9a2bfee64258dc4eff54ee82bc874cfe5d56cbcd17bf49a4df83da"
+      },
+      "predictor_precision": "fp16"
+    },
+    {
+      "directory": "results/2026-12-01/final/residual_mpc_seed2",
+      "config_sha256": "f83b536b4a00c509eec4816d953aebd9348d881a8eb337ea393a9bfa832fc490",
+      "episodes_sha256": "24dfcd5c03a8fec3664e546e7bde69475a6bed37b6335d912a4b4959c50d7420",
+      "policy": "residual_mpc",
+      "model_seed": 2,
+      "selected_seeds": [
+        10000,
+        10001,
+        10002,
+        10003,
+        10004,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009,
+        10010,
+        10011,
+        10012,
+        10013,
+        10014,
+        10015,
+        10016,
+        10017,
+        10018,
+        10019,
+        10020,
+        10021,
+        10022,
+        10023,
+        10024,
+        10025,
+        10026,
+        10027,
+        10028,
+        10029
+      ],
+      "conditions": [
+        "clean",
+        "block_shift",
+        "camera_shift"
+      ],
+      "reference_only": false,
+      "pretrained_cli_seed_normalized": false,
+      "adapter_sha256": "707644f12bc30846ab7b2b5c3cf8fd998d83ab2e9e0be1b14b0ed8a6804f834d",
+      "calibration_sha256": "5d5f53019379b52df0c26d36365c4fb716b51cbd3bb90f146a564d6a99d1e977",
+      "freeze_sha256": "f86712e802a5f570521ad5016a9f1b096c5501683ce2c4cce5be4e0af1467296",
+      "base_identity": {
+        "checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+        "encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+        "source_revision": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+        "dino_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "frameskip": 5,
+        "num_hist": 3,
+        "image_size": 224,
+        "attention_backend": "sdpa",
+        "attention_implementation_sha256": "0f1158c2ef9a2bfee64258dc4eff54ee82bc874cfe5d56cbcd17bf49a4df83da"
+      },
+      "predictor_precision": "fp16"
+    }
+  ],
+  "limitations": [
+    "Bootstrap resamples paired environment seeds within one condition and trained model seed; nominal intervals are exploratory and not multiplicity-adjusted.",
+    "A shared pretrained baseline is reused, not counted as independent trained replicates. Across-training-seed results are descriptive.",
+    "Small or constant panels can produce degenerate bootstrap intervals; Wilson and conservative bounded intervals remain available.",
+    "Recorded task identities and local adaptation splits do not establish absence of overlap with unknown official pretraining data.",
+    "Canonical fixed-target coverage is diagnostic and can be unrelated to sampled image-goal success.",
+    "Block shifts may be clipped by walls. Report actual displacement and the predeclared >=30 px descriptive count; weak/unknown events are not removed from assigned-seed success rates.",
+    "Results with integrity diagnostics are incomplete evidence and must not be presented as a valid complete paired comparison."
+  ],
+  "latency": {
+    "devices": [
+      "mps"
+    ],
+    "same_reported_device": true,
+    "scope": "recorded device label only; capture overhead and hardware differences prohibit unqualified cross-run elapsed-time speedup claims"
+  }
+}

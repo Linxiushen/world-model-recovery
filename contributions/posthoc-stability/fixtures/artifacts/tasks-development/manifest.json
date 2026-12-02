@@ -1,0 +1,735 @@
+{
+  "schema": "pusht_image_goal_task_v1",
+  "complete": true,
+  "split": "development",
+  "seeds": [
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309
+  ],
+  "search": {
+    "maximum_microsteps": 600,
+    "reference_microsteps": 25,
+    "first_start_microstep": 10,
+    "candidate_stride": 5,
+    "frameskip": 5,
+    "history_length": 3,
+    "contact_in_first_microsteps": 5,
+    "minimum_translation_pixels": 25.0,
+    "minimum_rotation_radians": 0.25,
+    "selection": "earliest_eligible_window"
+  },
+  "size": 224,
+  "success_metric": "dino_pose_goal",
+  "policy_input_keys": [
+    "history_rgb",
+    "history_proprio",
+    "history_actions",
+    "goal_rgb",
+    "goal_proprio"
+  ],
+  "actor_uses_privileged_state_offline_only": true,
+  "selection_uses_model_predictions": false,
+  "tasks": [
+    {
+      "seed": 300,
+      "status": "verified",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 35,
+          "translation_pixels": 44.01093292236328,
+          "rotation_radians": 0.2321014404296875,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 15,
+          "end": 40,
+          "translation_pixels": 90.56512451171875,
+          "rotation_radians": 0.18667840957641602,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 20,
+          "end": 45,
+          "translation_pixels": 90.56512451171875,
+          "rotation_radians": 0.18667840957641602,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 25,
+          "end": 50,
+          "translation_pixels": 90.56512451171875,
+          "rotation_radians": 0.18667840957641602,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 30,
+          "end": 55,
+          "translation_pixels": 110.76127624511719,
+          "rotation_radians": 0.028009891510009766,
+          "initial_contact_count": 39,
+          "rejection": null
+        }
+      ],
+      "rejected": {
+        "no_early_contact": 4
+      },
+      "exact_prefix_replay": true,
+      "exact_reference_replay": true,
+      "reference_goal_success": true,
+      "initial_goal_success": false,
+      "reference_position_error": 1.20847749710083,
+      "reference_angle_error": 0.0,
+      "prefix_microsteps": 30,
+      "reference_microsteps": 25,
+      "candidates_examined": 5,
+      "rejected_candidates": 4,
+      "goal_translation_pixels": 110.76127624511719,
+      "goal_rotation_radians": 0.028009891510009766,
+      "goal_render_settling_position_pixels": 1.20847749710083,
+      "file": "task_000300.npz",
+      "sha256": "7c89b5d1fa41e319cdf1e4ab1a1c57350d3c7097283296f497c29d1d07a20fa7",
+      "bytes": 23674
+    },
+    {
+      "seed": 301,
+      "status": "verified",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 35,
+          "translation_pixels": 54.100521087646484,
+          "rotation_radians": 0.09091639518737793,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 15,
+          "end": 40,
+          "translation_pixels": 54.100521087646484,
+          "rotation_radians": 0.09091639518737793,
+          "initial_contact_count": 35,
+          "rejection": null
+        }
+      ],
+      "rejected": {
+        "no_early_contact": 1
+      },
+      "exact_prefix_replay": true,
+      "exact_reference_replay": true,
+      "reference_goal_success": true,
+      "initial_goal_success": false,
+      "reference_position_error": 1.029615044593811,
+      "reference_angle_error": 0.0,
+      "prefix_microsteps": 15,
+      "reference_microsteps": 25,
+      "candidates_examined": 2,
+      "rejected_candidates": 1,
+      "goal_translation_pixels": 54.100521087646484,
+      "goal_rotation_radians": 0.09091639518737793,
+      "goal_render_settling_position_pixels": 1.029615044593811,
+      "file": "task_000301.npz",
+      "sha256": "77e71e14020377b817c540487e792892d8eb1f36bd2859928d9a13f5636b948d",
+      "bytes": 21466
+    },
+    {
+      "seed": 302,
+      "status": "verified",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 35,
+          "translation_pixels": 55.40666198730469,
+          "rotation_radians": 0.09479808807373047,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 15,
+          "end": 40,
+          "translation_pixels": 55.40666198730469,
+          "rotation_radians": 0.09479808807373047,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 20,
+          "end": 45,
+          "translation_pixels": 55.40666198730469,
+          "rotation_radians": 0.09479808807373047,
+          "initial_contact_count": 48,
+          "rejection": null
+        }
+      ],
+      "rejected": {
+        "no_early_contact": 2
+      },
+      "exact_prefix_replay": true,
+      "exact_reference_replay": true,
+      "reference_goal_success": true,
+      "initial_goal_success": false,
+      "reference_position_error": 0.9314581155776978,
+      "reference_angle_error": 0.0,
+      "prefix_microsteps": 20,
+      "reference_microsteps": 25,
+      "candidates_examined": 3,
+      "rejected_candidates": 2,
+      "goal_translation_pixels": 55.40666198730469,
+      "goal_rotation_radians": 0.09479808807373047,
+      "goal_render_settling_position_pixels": 0.9314581155776978,
+      "file": "task_000302.npz",
+      "sha256": "5e232164729f08fb6127a52a8052c70c556087d92dabf920666e20c4f32e4f59",
+      "bytes": 20101
+    },
+    {
+      "seed": 303,
+      "status": "verified",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 35,
+          "translation_pixels": 117.27146911621094,
+          "rotation_radians": 0.08789539337158203,
+          "initial_contact_count": 29,
+          "rejection": null
+        }
+      ],
+      "rejected": {},
+      "exact_prefix_replay": true,
+      "exact_reference_replay": true,
+      "reference_goal_success": true,
+      "initial_goal_success": false,
+      "reference_position_error": 1.0175418853759766,
+      "reference_angle_error": 0.0,
+      "prefix_microsteps": 10,
+      "reference_microsteps": 25,
+      "candidates_examined": 1,
+      "rejected_candidates": 0,
+      "goal_translation_pixels": 117.27146911621094,
+      "goal_rotation_radians": 0.08789539337158203,
+      "goal_render_settling_position_pixels": 1.0175418853759766,
+      "file": "task_000303.npz",
+      "sha256": "b36a7a6a3565d73f5e9b5e27f6d94d0914f69d827a892fea1fdae9dbe8b8f133",
+      "bytes": 23667
+    },
+    {
+      "seed": 304,
+      "status": "verified",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 35,
+          "translation_pixels": 100.82393646240234,
+          "rotation_radians": 0.1279139518737793,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 15,
+          "end": 40,
+          "translation_pixels": 100.82393646240234,
+          "rotation_radians": 0.1279139518737793,
+          "initial_contact_count": 46,
+          "rejection": null
+        }
+      ],
+      "rejected": {
+        "no_early_contact": 1
+      },
+      "exact_prefix_replay": true,
+      "exact_reference_replay": true,
+      "reference_goal_success": true,
+      "initial_goal_success": false,
+      "reference_position_error": 1.176202416419983,
+      "reference_angle_error": 0.0,
+      "prefix_microsteps": 15,
+      "reference_microsteps": 25,
+      "candidates_examined": 2,
+      "rejected_candidates": 1,
+      "goal_translation_pixels": 100.82393646240234,
+      "goal_rotation_radians": 0.1279139518737793,
+      "goal_render_settling_position_pixels": 1.176202416419983,
+      "file": "task_000304.npz",
+      "sha256": "46db2932e7e3c1bd30f9da1573a32e63cf8ce129de118d0e7deec0e151136acc",
+      "bytes": 21656
+    },
+    {
+      "seed": 305,
+      "status": "verified",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 35,
+          "translation_pixels": 12.093195915222168,
+          "rotation_radians": 0.08275413513183594,
+          "initial_contact_count": 39,
+          "rejection": "insufficient_object_motion"
+        },
+        {
+          "start": 15,
+          "end": 40,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 20,
+          "end": 45,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 25,
+          "end": 50,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 30,
+          "end": 55,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 35,
+          "end": 60,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 40,
+          "end": 65,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 45,
+          "end": 70,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 50,
+          "end": 75,
+          "translation_pixels": 18.267492294311523,
+          "rotation_radians": 0.22249269485473633,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 55,
+          "end": 80,
+          "translation_pixels": 64.15382385253906,
+          "rotation_radians": 0.25000667572021484,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 60,
+          "end": 85,
+          "translation_pixels": 69.85645294189453,
+          "rotation_radians": 0.2117166519165039,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 65,
+          "end": 90,
+          "translation_pixels": 69.85645294189453,
+          "rotation_radians": 0.2117166519165039,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 70,
+          "end": 95,
+          "translation_pixels": 96.53564453125,
+          "rotation_radians": 0.16246700286865234,
+          "initial_contact_count": 27,
+          "rejection": null
+        }
+      ],
+      "rejected": {
+        "insufficient_object_motion": 1,
+        "no_early_contact": 11
+      },
+      "exact_prefix_replay": true,
+      "exact_reference_replay": true,
+      "reference_goal_success": true,
+      "initial_goal_success": false,
+      "reference_position_error": 1.344155192375183,
+      "reference_angle_error": 0.0,
+      "prefix_microsteps": 70,
+      "reference_microsteps": 25,
+      "candidates_examined": 13,
+      "rejected_candidates": 12,
+      "goal_translation_pixels": 96.53564453125,
+      "goal_rotation_radians": 0.16246700286865234,
+      "goal_render_settling_position_pixels": 1.344155192375183,
+      "file": "task_000305.npz",
+      "sha256": "4bed1f9bf4281637da8b3736a35f3391a7b23f976b1cabc148b69b2890757812",
+      "bytes": 23890
+    },
+    {
+      "seed": 306,
+      "status": "verified",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 35,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 15,
+          "end": 40,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 20,
+          "end": 45,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 25,
+          "end": 50,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 30,
+          "end": 55,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 35,
+          "end": 60,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 40,
+          "end": 65,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 45,
+          "end": 70,
+          "translation_pixels": 48.44038391113281,
+          "rotation_radians": 0.15561628341674805,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 50,
+          "end": 75,
+          "translation_pixels": 50.56446838378906,
+          "rotation_radians": 0.17722654342651367,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 55,
+          "end": 80,
+          "translation_pixels": 50.56446838378906,
+          "rotation_radians": 0.17722654342651367,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 60,
+          "end": 85,
+          "translation_pixels": 50.56446838378906,
+          "rotation_radians": 0.17722654342651367,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 65,
+          "end": 90,
+          "translation_pixels": 50.56446838378906,
+          "rotation_radians": 0.17722654342651367,
+          "initial_contact_count": 65,
+          "rejection": null
+        }
+      ],
+      "rejected": {
+        "no_early_contact": 11
+      },
+      "exact_prefix_replay": true,
+      "exact_reference_replay": true,
+      "reference_goal_success": true,
+      "initial_goal_success": false,
+      "reference_position_error": 0.5035350322723389,
+      "reference_angle_error": 0.0,
+      "prefix_microsteps": 65,
+      "reference_microsteps": 25,
+      "candidates_examined": 12,
+      "rejected_candidates": 11,
+      "goal_translation_pixels": 50.56446838378906,
+      "goal_rotation_radians": 0.17722654342651367,
+      "goal_render_settling_position_pixels": 0.5035350322723389,
+      "file": "task_000306.npz",
+      "sha256": "2277a6eb4632c5d2c257c00716c4e76c2095af2a758631d2c2101e0d624ac6a1",
+      "bytes": 20005
+    },
+    {
+      "seed": 307,
+      "status": "verified",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 35,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 15,
+          "end": 40,
+          "translation_pixels": 0.0,
+          "rotation_radians": 0.0,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 20,
+          "end": 45,
+          "translation_pixels": 45.633602142333984,
+          "rotation_radians": 0.042311668395996094,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 25,
+          "end": 50,
+          "translation_pixels": 46.624820709228516,
+          "rotation_radians": 0.042342185974121094,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 30,
+          "end": 55,
+          "translation_pixels": 46.624820709228516,
+          "rotation_radians": 0.042342185974121094,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 35,
+          "end": 60,
+          "translation_pixels": 46.624820709228516,
+          "rotation_radians": 0.042342185974121094,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 40,
+          "end": 65,
+          "translation_pixels": 43.3563346862793,
+          "rotation_radians": 0.25478601455688477,
+          "initial_contact_count": 44,
+          "rejection": null
+        }
+      ],
+      "rejected": {
+        "no_early_contact": 6
+      },
+      "exact_prefix_replay": true,
+      "exact_reference_replay": true,
+      "reference_goal_success": true,
+      "initial_goal_success": false,
+      "reference_position_error": 0.9459788203239441,
+      "reference_angle_error": 0.0,
+      "prefix_microsteps": 40,
+      "reference_microsteps": 25,
+      "candidates_examined": 7,
+      "rejected_candidates": 6,
+      "goal_translation_pixels": 43.3563346862793,
+      "goal_rotation_radians": 0.25478601455688477,
+      "goal_render_settling_position_pixels": 0.9459788203239441,
+      "file": "task_000307.npz",
+      "sha256": "9588fb2fa2c848b31fed68d7e90ba9e6e99868b536160740e1c998be91656790",
+      "bytes": 23373
+    },
+    {
+      "seed": 308,
+      "status": "verified",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 35,
+          "translation_pixels": 3.263740301132202,
+          "rotation_radians": 0.030832290649414062,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 15,
+          "end": 40,
+          "translation_pixels": 30.6380615234375,
+          "rotation_radians": 0.10052108764648438,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 20,
+          "end": 45,
+          "translation_pixels": 78.92964935302734,
+          "rotation_radians": 0.13228225708007812,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 25,
+          "end": 50,
+          "translation_pixels": 78.96314239501953,
+          "rotation_radians": 0.13289165496826172,
+          "initial_contact_count": 0,
+          "rejection": "no_early_contact"
+        },
+        {
+          "start": 30,
+          "end": 55,
+          "translation_pixels": 78.96314239501953,
+          "rotation_radians": 0.13289165496826172,
+          "initial_contact_count": 3,
+          "rejection": null
+        }
+      ],
+      "rejected": {
+        "no_early_contact": 4
+      },
+      "exact_prefix_replay": true,
+      "exact_reference_replay": true,
+      "reference_goal_success": true,
+      "initial_goal_success": false,
+      "reference_position_error": 1.3253793716430664,
+      "reference_angle_error": 0.0,
+      "prefix_microsteps": 30,
+      "reference_microsteps": 25,
+      "candidates_examined": 5,
+      "rejected_candidates": 4,
+      "goal_translation_pixels": 78.96314239501953,
+      "goal_rotation_radians": 0.13289165496826172,
+      "goal_render_settling_position_pixels": 1.3253793716430664,
+      "file": "task_000308.npz",
+      "sha256": "1ee6f23918efdda5eceb6ff8ef22ef43c8d47758644d0cec565a53ab5898c49f",
+      "bytes": 22993
+    },
+    {
+      "seed": 309,
+      "status": "verified",
+      "candidates": [
+        {
+          "start": 10,
+          "end": 35,
+          "translation_pixels": 74.0361328125,
+          "rotation_radians": 0.07509660720825195,
+          "initial_contact_count": 6,
+          "rejection": null
+        }
+      ],
+      "rejected": {},
+      "exact_prefix_replay": true,
+      "exact_reference_replay": true,
+      "reference_goal_success": true,
+      "initial_goal_success": false,
+      "reference_position_error": 0.9362614154815674,
+      "reference_angle_error": 0.0,
+      "prefix_microsteps": 10,
+      "reference_microsteps": 25,
+      "candidates_examined": 1,
+      "rejected_candidates": 0,
+      "goal_translation_pixels": 74.0361328125,
+      "goal_rotation_radians": 0.07509660720825195,
+      "goal_render_settling_position_pixels": 0.9362614154815674,
+      "file": "task_000309.npz",
+      "sha256": "6b7c89f47cc3d60e5664109cbb3a7a1da7630a4007d8dc19b4996bf7359a01d2",
+      "bytes": 18440
+    }
+  ],
+  "failed_seeds": [],
+  "source_hashes": {
+    "scripts/build_tasks.py": "1a09b7f038ddc53ecae88592a4d7bfcfd75a4b1fee6495d5c21c108116dbc805",
+    "scripts/collect_data.py": "faf805bed30ca7e68e4605c661a16e7e08fa7de5c6ccb02b562ef3483c1b7314",
+    "wm_recovery/tasks.py": "ef379a79f432b29dde45778f5c53563e21855b8abbc08bdb4be56dad21232ba2",
+    "wm_recovery/environment.py": "962d154ad69a70e6559ee4cadbc6ca56e3d262d55baef5261dab19822e5a1b1e"
+  },
+  "goal_rendering": "upstream reset settles one physics substep; requested and rendered poses saved; reference verified",
+  "environment": {
+    "environment": "DINO-WM PushT (Pymunk)",
+    "source": {
+      "repository": "https://github.com/gaoyuezhou/dino_wm",
+      "revision": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+      "environment_sha256": "1aaac87d49b619eed2370297d5393cd3e22e22f08bbfb2870ee1422e86ef4c3a"
+    },
+    "observation": [
+      "rgb",
+      "agent_xy_velocity"
+    ],
+    "action": "relative pusher target delta_pixels / 100; clipped before upstream PD control",
+    "size": 224,
+    "horizon": 300,
+    "control_hz": 10,
+    "goal_kind": "state",
+    "action_limit": 1.0,
+    "terminate_on_success": true,
+    "disturbance": {
+      "kind": "none",
+      "step": 30,
+      "offset": [
+        45.0,
+        0.0
+      ],
+      "angle": 0.0
+    },
+    "snapshot_method": "deterministic initial-state and action-prefix replay"
+  },
+  "elapsed_seconds": 3.3409716254100204
+}

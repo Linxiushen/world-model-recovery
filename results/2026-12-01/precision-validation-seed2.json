@@ -1,0 +1,74 @@
+{
+  "complete": true,
+  "split": "validation",
+  "adapter_sha256": "707644f12bc30846ab7b2b5c3cf8fd998d83ab2e9e0be1b14b0ed8a6804f834d",
+  "cache_manifest_sha256": "879599a499af0b03c0ebb993c0fca178350d579656e8dc83d258028eb89bb2fb",
+  "base": {
+    "source_repository": "https://github.com/gaoyuezhou/dino_wm",
+    "source_revision": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+    "dino_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "archive_sha256": "425b0d8c2a4194d3ec996b553575f69409aa5714176b063d8401789db9179482",
+    "checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+    "encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "encoder_source_repository": "https://github.com/facebookresearch/dinov2",
+    "encoder_weights_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth",
+    "source_files_sha256": {
+      "models/visual_world_model.py": "931d44c0d541d95be8236f65247de9b40ac3843fe047c1a44d4a2482d1bf636f",
+      "models/vit.py": "60c77bdb03f3b2d565bfdb1695c9c193a802236763d33a03e79ed382b51f0670",
+      "models/proprio.py": "b0f7c761c45a6a889dc51f6d9cf4539480d1a0bd2bd200ad44c4b9373a573c72",
+      "models/vqvae.py": "377005da5c79355da6c7db88eded7a04e432c29ddf4279ea89e5364730ff1461",
+      "models/dino.py": "acd6a5d9c52704fe3cac2afd867104460fa10abda96fbd70c7816bc93c7eaad8",
+      "datasets/img_transforms.py": "973ab63f5ff29ef371bb4ec0a6bff81f903c8a8bea7eaac14d62c9dace477c57",
+      "datasets/pusht_dset.py": "7e630c07f34f83ed06d6ccd558d189679ab7869a4cd817ad0199d151ffe939e7",
+      "env/pusht/pusht_env.py": "1aaac87d49b619eed2370297d5393cd3e22e22f08bbfb2870ee1422e86ef4c3a"
+    },
+    "checkpoint_epoch": 2,
+    "frameskip": 5,
+    "num_hist": 3,
+    "image_size": 224,
+    "device": "mps",
+    "attention_backend": "sdpa",
+    "attention_implementation_sha256": "0f1158c2ef9a2bfee64258dc4eff54ee82bc874cfe5d56cbcd17bf49a4df83da",
+    "total_parameters": 52319499,
+    "predictor_parameters": 20122600
+  },
+  "outcomes": {
+    "fp32": {
+      "true": {
+        "visual_mse": 0.09204845475273785,
+        "proprio_mse": 0.0018525467128962065,
+        "moving_patch_mse": 0.23442419378311727
+      },
+      "shuffled": {
+        "visual_mse": 0.3636291739129429,
+        "proprio_mse": 0.3263128695619124,
+        "moving_patch_mse": 1.3271131721999625
+      },
+      "no_action": {
+        "visual_mse": 0.30722402022942774,
+        "proprio_mse": 0.17152249523772706,
+        "moving_patch_mse": 1.2446268382803376
+      }
+    },
+    "fp16": {
+      "true": {
+        "visual_mse": 0.09204822417814285,
+        "proprio_mse": 0.001856546814279086,
+        "moving_patch_mse": 0.2344250895388039
+      },
+      "shuffled": {
+        "visual_mse": 0.36361660623666026,
+        "proprio_mse": 0.32624100104319576,
+        "moving_patch_mse": 1.3271036031655967
+      },
+      "no_action": {
+        "visual_mse": 0.30721796284317326,
+        "proprio_mse": 0.17149887258735894,
+        "moving_patch_mse": 1.2446165728896599
+      }
+    }
+  },
+  "fp16_over_fp32_true_mse_ratio": 0.999997495073702,
+  "prediction_quality_gate_passed": true,
+  "scope": "Numerical accuracy and action dependence on validation, not closed-loop control quality."
+}

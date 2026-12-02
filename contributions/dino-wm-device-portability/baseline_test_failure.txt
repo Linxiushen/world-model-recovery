@@ -1,0 +1,101 @@
+test_cpu_construction_forward_and_backward (test_attention_device_portability.AttentionDevicePortabilityTests.test_cpu_construction_forward_and_backward) ... FAIL
+test_mask_follows_module_dtype_and_device (test_attention_device_portability.AttentionDevicePortabilityTests.test_mask_follows_module_dtype_and_device) ... FAIL
+test_mask_keeps_frame_level_causality (test_attention_device_portability.AttentionDevicePortabilityTests.test_mask_keeps_frame_level_causality) ... FAIL
+test_nonpersistent_mask_preserves_state_dict_contract (test_attention_device_portability.AttentionDevicePortabilityTests.test_nonpersistent_mask_preserves_state_dict_contract) ... FAIL
+
+======================================================================
+FAIL: test_cpu_construction_forward_and_backward (test_attention_device_portability.AttentionDevicePortabilityTests.test_cpu_construction_forward_and_backward)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKSPACE>/contributions/dino-wm-device-portability/test_attention_device_portability.py", line 22, in test_cpu_construction_forward_and_backward
+    model = self.make_predictor()
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>/contributions/dino-wm-device-portability/test_attention_device_portability.py", line 12, in make_predictor
+    return ViTPredictor(
+           ^^^^^^^^^^^^^
+  File "/private<TEMP_CHECKOUT>/pristine-verification/models/vit.py", line 112, in __init__
+    self.transformer = Transformer(dim, depth, heads, dim_head, mlp_dim, dropout)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<TEMP_CHECKOUT>/pristine-verification/models/vit.py", line 89, in __init__
+    Attention(dim, heads = heads, dim_head = dim_head, dropout = dropout),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<TEMP_CHECKOUT>/pristine-verification/models/vit.py", line 58, in __init__
+    self.bias = generate_mask_matrix(NUM_PATCHES, NUM_FRAMES).to('cuda')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 609, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled
+
+======================================================================
+FAIL: test_mask_follows_module_dtype_and_device (test_attention_device_portability.AttentionDevicePortabilityTests.test_mask_follows_module_dtype_and_device)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKSPACE>/contributions/dino-wm-device-portability/test_attention_device_portability.py", line 51, in test_mask_follows_module_dtype_and_device
+    model = self.make_predictor().to(dtype=torch.float64)
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>/contributions/dino-wm-device-portability/test_attention_device_portability.py", line 12, in make_predictor
+    return ViTPredictor(
+           ^^^^^^^^^^^^^
+  File "/private<TEMP_CHECKOUT>/pristine-verification/models/vit.py", line 112, in __init__
+    self.transformer = Transformer(dim, depth, heads, dim_head, mlp_dim, dropout)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<TEMP_CHECKOUT>/pristine-verification/models/vit.py", line 89, in __init__
+    Attention(dim, heads = heads, dim_head = dim_head, dropout = dropout),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<TEMP_CHECKOUT>/pristine-verification/models/vit.py", line 58, in __init__
+    self.bias = generate_mask_matrix(NUM_PATCHES, NUM_FRAMES).to('cuda')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 609, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled
+
+======================================================================
+FAIL: test_mask_keeps_frame_level_causality (test_attention_device_portability.AttentionDevicePortabilityTests.test_mask_keeps_frame_level_causality)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKSPACE>/contributions/dino-wm-device-portability/test_attention_device_portability.py", line 34, in test_mask_keeps_frame_level_causality
+    model = self.make_predictor().eval()
+            ^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>/contributions/dino-wm-device-portability/test_attention_device_portability.py", line 12, in make_predictor
+    return ViTPredictor(
+           ^^^^^^^^^^^^^
+  File "/private<TEMP_CHECKOUT>/pristine-verification/models/vit.py", line 112, in __init__
+    self.transformer = Transformer(dim, depth, heads, dim_head, mlp_dim, dropout)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<TEMP_CHECKOUT>/pristine-verification/models/vit.py", line 89, in __init__
+    Attention(dim, heads = heads, dim_head = dim_head, dropout = dropout),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<TEMP_CHECKOUT>/pristine-verification/models/vit.py", line 58, in __init__
+    self.bias = generate_mask_matrix(NUM_PATCHES, NUM_FRAMES).to('cuda')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 609, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled
+
+======================================================================
+FAIL: test_nonpersistent_mask_preserves_state_dict_contract (test_attention_device_portability.AttentionDevicePortabilityTests.test_nonpersistent_mask_preserves_state_dict_contract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<WORKSPACE>/contributions/dino-wm-device-portability/test_attention_device_portability.py", line 63, in test_nonpersistent_mask_preserves_state_dict_contract
+    original = self.make_predictor().eval()
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>/contributions/dino-wm-device-portability/test_attention_device_portability.py", line 12, in make_predictor
+    return ViTPredictor(
+           ^^^^^^^^^^^^^
+  File "/private<TEMP_CHECKOUT>/pristine-verification/models/vit.py", line 112, in __init__
+    self.transformer = Transformer(dim, depth, heads, dim_head, mlp_dim, dropout)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<TEMP_CHECKOUT>/pristine-verification/models/vit.py", line 89, in __init__
+    Attention(dim, heads = heads, dim_head = dim_head, dropout = dropout),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private<TEMP_CHECKOUT>/pristine-verification/models/vit.py", line 58, in __init__
+    self.bias = generate_mask_matrix(NUM_PATCHES, NUM_FRAMES).to('cuda')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<WORKSPACE>/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 609, in _lazy_init
+    raise AssertionError("Torch not compiled with CUDA enabled")
+AssertionError: Torch not compiled with CUDA enabled
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.052s
+
+FAILED (failures=4)

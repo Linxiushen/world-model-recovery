@@ -1,0 +1,16 @@
+{
+  "schema": "final_control_figures_v1",
+  "complete": true,
+  "scope": "Presentation of frozen primary outcomes and matched-adapter reset ablation; no new control runs or parameter changes",
+  "inputs": {
+    "results/2026-12-01/final/summary/summary.json": "0b9e9fb21727eb8c5e375d116643a19fb046da54b3c930792a916032b3d973f5",
+    "results/2026-12-01/alarm-ablation/summary.json": "843acc489c11365d8a9fb44d81251b0abc83be0b1c62cacfcb70aa59cb0cfb7e"
+  },
+  "generator_sha256": "eb41e955734580e7bdd5244c3b98ead420eb2233effc55cac88ddaa17be15201",
+  "outputs": {
+    "paired-effects.svg": "1e07e6cdbb4e613fb553173587512616b0fabbbf18aa6dc25057520a6eee0b7b",
+    "paired-effects.png": "2a2b2db18e1fd25b845a3ae269b4228e5fd73b013b807861c0b5d632578abf12",
+    "control-success.png": "fbe465ebd14c642dcd1d02c446ed29ca4149c3757446b13f4015a935f1968106",
+    "control-success.svg": "a17f05525ce149f560eb0f37f3b949273bdf27cc2de5575ce9b0d474a18110e6"
+  }
+}

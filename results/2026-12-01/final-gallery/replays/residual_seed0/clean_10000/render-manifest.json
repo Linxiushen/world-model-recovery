@@ -1,0 +1,53 @@
+{
+  "schema": "recorded_control_demo_v1",
+  "source": {
+    "trace_file": "clean_10000.npz",
+    "trace_sha256": "556dff7aee8cbff3d208d19803912ad7964dc5e4324e72c1f2489a8fdbb32b55",
+    "rows_file": "clean_10000.json",
+    "rows_sha256": "6c0dbc1bab5bcdf68af9d11216227282f3990288d7ff23c85179d8b8ce9a58a0",
+    "config_file": "config.json",
+    "config_sha256": "6a9e7e2b41a0813bfb2740ad4432d3ece3d84cfb8d8af30c7252e3fa77c5780b",
+    "source_run_complete": false
+  },
+  "policy": "residual_mpc",
+  "condition": "clean",
+  "seed": 10000,
+  "capture_view": "policy_rgb",
+  "frames": 4,
+  "renderer_source_sha256": "aa459c7cc836a900d49998dc2a58f5c5f0eb4ec5c00a2ac63f8513c9c85857f1",
+  "episode_success": true,
+  "actual_frame_shape": [
+    224,
+    224,
+    3
+  ],
+  "predicted_frame_shape": [
+    224,
+    224,
+    3
+  ],
+  "control_hz": 10,
+  "model_frameskip": 5,
+  "contact_frame_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "contact_steps": [
+    0,
+    5,
+    10,
+    12
+  ],
+  "contact_selection": "endpoints, first alarm, first intervention response, then evenly spaced records",
+  "temporal_interpolation": false,
+  "planning_latency_in_playback": false,
+  "initial_forecast_hidden": true,
+  "forecast_error_metric": "visual_latent_mse",
+  "forecast_timing": "explicit prediction_step/predicted_steps when present; otherwise previous actual step + 5",
+  "output_sha256": {
+    "contact-sheet.png": "75c77e2e99dab5421137bc910306ed679a86fa7803a1232c680f7c648540e8dd",
+    "index.html": "7ca14baeceea11e21390837497cc9c77e7b26a8df592b619d69321b34b5fc398"
+  }
+}

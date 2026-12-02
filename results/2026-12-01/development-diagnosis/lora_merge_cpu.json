@@ -1,0 +1,14 @@
+{
+  "scope": "CPU SDPA prediction using real validation latent window and trained seed0 adapter; no final-test access",
+  "adapter_sha256": "ae7349f7d73ee071f343c8059df5958eef2b5b0ed0c9f56e9ed768a52bbc5108",
+  "base_checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+  "validation_cache_manifest_sha256": "879599a499af0b03c0ebb993c0fca178350d579656e8dc83d258028eb89bb2fb",
+  "validation_seed": 100,
+  "window_start": 0,
+  "merged_layer_count": 24,
+  "output_max_abs": 8.58306884765625e-06,
+  "atol": 3e-05,
+  "rtol": 0.0003,
+  "adapter_and_base_files_unchanged": true,
+  "all_lora_wrappers_removed": true
+}

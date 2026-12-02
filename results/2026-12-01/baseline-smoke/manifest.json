@@ -1,0 +1,59 @@
+{
+  "schema": "official_dino_wm_development_smoke_v1",
+  "date": "2026-12-01",
+  "split": "development",
+  "prediction_probe_seeds": [
+    41700,
+    41701,
+    41702,
+    41703,
+    41704,
+    41705,
+    41706,
+    41707,
+    41708,
+    41709
+  ],
+  "action_ranking_probe_seeds": [
+    41800,
+    41801,
+    41802
+  ],
+  "prediction_action_rng_seed": 417,
+  "action_ranking_rng_seed_rule": "same as corresponding environment seed",
+  "excluded_from_project_train_validation_calibration_test": true,
+  "upstream_pretraining_seed_overlap": "unknown",
+  "protocol": "nonstandard random actions with 2 macro steps, each containing 5 micro actions",
+  "ranking_protocol": "8 candidates; candidate 0 generates reachable goal, model not given that label",
+  "command": "python -m integrations.dino_wm.smoke --device mps --out .cache/dino_wm/smoke",
+  "model": {
+    "source_repository": "https://github.com/gaoyuezhou/dino_wm",
+    "source_revision": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+    "dino_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "archive_sha256": "425b0d8c2a4194d3ec996b553575f69409aa5714176b063d8401789db9179482",
+    "checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+    "encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "checkpoint_epoch": 2,
+    "frameskip": 5,
+    "num_hist": 3,
+    "image_size": 224,
+    "device": "mps",
+    "total_parameters": 52319499,
+    "predictor_parameters": 20122600
+  },
+  "artifacts": {
+    "report.json": "d6d675bf1eb3c46a0ef5bfda5d526507a48720029ecffe7d7815a30cff1c3432",
+    "initial_actual_predicted_shuffled.png": "9d3bfe037e5ff18e5e827fb88fdade3fe548b0fd698154252f90078fd7765568",
+    "preprocessing-audit.json": "c3f1bee61f266e1732b156a7967cb34fdffecc4f91ba8a130515d02877e166bd",
+    "provenance-audit.json": "5f2d49f3350ff7999febfc661d9ee2a7b0b3cea58397ce5a65306dcbcb0bd0f0",
+    "initial.png": "4f9807b5b26444a54397f698940f8d41de908f8dadbbaf105aeeb33839179689",
+    "actual_future.png": "0cf40716d0aec28b08b1a43a76d341bcf3329501c4201207442c18ba6a962e9f",
+    "predicted_future.png": "629790fbf3ec9e9ea697a1b962ae136e3be4dcd7fa9c4d7d6177f66266677b7f",
+    "shuffled_predicted_future.png": "ac88e611e6121b78bc64a77b9b48eb51d15f68bf39b47eabb4aac2e2dc86a8b9"
+  },
+  "source_files_sha256": {
+    "integrations/dino_wm/adapter.py": "fde216860ecbdfecfae040d47c43600b87e1170ee847ee769fc2033ff8e09fad",
+    "integrations/dino_wm/smoke.py": "20828c23ab0b2a948492cabda02516eceac0bd2167199354f837e1c1ccdda4e3",
+    "integrations/dino_wm/fetch.py": "d8c8ea05d3e306d7fff8822d2ef3799f59e319674ec7ab8d8f21b4624d58781d"
+  }
+}

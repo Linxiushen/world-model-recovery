@@ -1,0 +1,100 @@
+{
+  "schema": "posthoc_first_hit_stability_v1",
+  "complete": true,
+  "label": "development",
+  "inputs_unchanged": true,
+  "diagnostic_unknown_or_mismatch": 0,
+  "run_errors": [],
+  "freeze_sha256": "f86712e802a5f570521ad5016a9f1b096c5501683ce2c4cce5be4e0af1467296",
+  "diagnostic_source_sha256": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773",
+  "groups": [
+    {
+      "run": "artifacts/dev-residual-fp16",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "condition": "block_shift",
+      "assigned": 3,
+      "recorded_primary_successes": 1,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 3,
+      "replay_verified_successes": 1,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 0,
+      "hold_all20_count": 1,
+      "hold_final20_count": 1,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 1,
+        "final20": 1,
+        "assigned": 3
+      },
+      "status_counts": {
+        "hold_measured": 1,
+        "not_primary_success": 2
+      }
+    },
+    {
+      "run": "artifacts/dev-residual-fp16",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "condition": "camera_shift",
+      "assigned": 3,
+      "recorded_primary_successes": 2,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 3,
+      "replay_verified_successes": 2,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 0,
+      "hold_all20_count": 2,
+      "hold_final20_count": 2,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 2,
+        "final20": 2,
+        "assigned": 3
+      },
+      "status_counts": {
+        "hold_measured": 2,
+        "not_primary_success": 1
+      }
+    },
+    {
+      "run": "artifacts/dev-residual-fp16",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "condition": "clean",
+      "assigned": 3,
+      "recorded_primary_successes": 2,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 3,
+      "replay_verified_successes": 2,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 0,
+      "hold_all20_count": 2,
+      "hold_final20_count": 2,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 2,
+        "final20": 2,
+        "assigned": 3
+      },
+      "status_counts": {
+        "hold_measured": 2,
+        "not_primary_success": 1
+      }
+    }
+  ],
+  "limitations": [
+    "Post-hoc descriptive diagnostic; primary first-hit labels and rates are unchanged.",
+    "Ground truth verifies first hit and defines hold start; visual recognition or oracle-free stopping is not tested.",
+    "Zero relative action retargets the current pusher position each microstep through PD control; it is not zero force or a fixed absolute hold.",
+    "Conditional retention uses policy-specific successful subsets and is not a causal policy comparison.",
+    "No original full simulator snapshots were stored; exact saved telemetry and available RGB checks are not full-state checksums.",
+    "The unexecuted CEM chunk and original policy continuation are not evaluated.",
+    "pusher_servo is excluded from recorded-action replay because it did not save action traces.",
+    "Unknown/mismatched cases remain explicit; an observed retained-hit count over assigned cases is not a complete stability rate when unknowns exist."
+  ]
+}

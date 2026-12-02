@@ -1,0 +1,16 @@
+{
+  "schema": "posthoc_provenance_audit_v1",
+  "complete": true,
+  "created_utc": "2026-12-01T16:38:23.349397+00:00",
+  "freeze_sha256": "f86712e802a5f570521ad5016a9f1b096c5501683ce2c4cce5be4e0af1467296",
+  "original_receipt_sha256": "3cdec57fcd69a78b02c64f7d6a1ab5aa3601801551b3d934c59143b738d9a709",
+  "original_diagnostic_source_sha256": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773",
+  "strict_identity_checker_sha256": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773",
+  "collector_source_sha256": "6ab573ec12d1e024a0555c15169fb362100a9a7983736794c27c2111a8629785",
+  "run_config_sha256": "f83b536b4a00c509eec4816d953aebd9348d881a8eb337ea393a9bfa832fc490",
+  "full_frozen_model_adapter_calibration_and_source_identity_verified": true,
+  "original_result_outputs_and_nonanalysis_inputs_unchanged": true,
+  "historical_analysis_source_changes": [],
+  "diagnostic_replayed_again": false,
+  "note": "The original analysis version and every mismatch remain intact. This later audit strengthens provenance checks only."
+}

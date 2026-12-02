@@ -1,0 +1,7 @@
+{
+  "version": "raw_zero_current_action_v2",
+  "true": "recorded executed actions for all history frames",
+  "shuffled": "replace only the current action chunk with a different validation window's chunk",
+  "no_action": "replace only the current raw action chunk with physical zero before normalization",
+  "legacy_pilot_note": "Pilot results produced before v2 labeled dataset-mean raw actions as no_action; those are mean-action controls, not physical zero-action controls."
+}

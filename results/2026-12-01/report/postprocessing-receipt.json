@@ -1,0 +1,85 @@
+{
+  "schema": "world_model_report_postprocessing_v1",
+  "created_utc": "2026-12-01T16:46:46.152159+00:00",
+  "base_html": "base-report.html",
+  "base_html_sha256": "f7233a44b1cd97ac4ea005a2167b280f5700c7aa03f68adeb5b5c76ce95d401b",
+  "base_manifest": "base-report-manifest.json",
+  "base_manifest_sha256": "bb84043f66a7dd40826b9cdd329c5eabf30eee42471d1759fd353034bb62f2f4",
+  "frozen_builder_sha256": "38404cb3f7b1127ae81a4181bd8f9f8a068cb54b2a3207da92477d529f8e1f61",
+  "frozen_sources_modified": false,
+  "input_files": {
+    "RESULTS.md": {
+      "sha256": "2941f6c13c0a75be10adff6b693019be0e1a30b9a544eb7f37be7272b6b14032",
+      "copied_to": "evidence/RESULTS.md"
+    },
+    "results/2026-12-01/final/summary/summary.json": {
+      "sha256": "0b9e9fb21727eb8c5e375d116643a19fb046da54b3c930792a916032b3d973f5",
+      "copied_to": "evidence/primary-summary.json"
+    },
+    "results/2026-12-01/alarm-ablation/summary.json": {
+      "sha256": "843acc489c11365d8a9fb44d81251b0abc83be0b1c62cacfcb70aa59cb0cfb7e",
+      "copied_to": "evidence/alarm-ablation-summary.json"
+    },
+    "results/2026-12-01/alarm-ablation/summary.md": {
+      "sha256": "c943cc603c1dbb808f2850bc3b971712054c11c7bfa7725a05f135622966fa48",
+      "copied_to": "evidence/alarm-ablation-summary.md"
+    },
+    "results/2026-12-01/posthoc-stability/collection-summary.json": {
+      "sha256": "905e5f2a2980d672911096b8ec5faa417d8f34207d9f7619dd21eb29fdcb9d02",
+      "copied_to": "evidence/stability/collection-summary.json"
+    },
+    "results/2026-12-01/posthoc-stability/collection-failures.json": {
+      "sha256": "f5b8b5b5947643e009131c24e7f0c8cf3f2292e1f534591d51c7c1010c109f69",
+      "copied_to": "evidence/stability/collection-failures.json"
+    },
+    "results/2026-12-01/posthoc-stability/collection-episodes.jsonl": {
+      "sha256": "44a5a482f9eee9dffbf9357de71849efadf946d154f55f72905c379abacbda2c",
+      "copied_to": "evidence/stability/collection-episodes.jsonl"
+    },
+    "results/2026-12-01/posthoc-stability/COLLECTION_REPORT.md": {
+      "sha256": "9a3f0c1ecf1fa9b1cac87ad0c776360f09773b3f2a65d53b08783f4c927e57b8",
+      "copied_to": "evidence/stability/COLLECTION_REPORT.md"
+    },
+    "results/2026-12-01/figures/control-success.png": {
+      "sha256": "fbe465ebd14c642dcd1d02c446ed29ca4149c3757446b13f4015a935f1968106",
+      "copied_to": "figures/control-success.png"
+    },
+    "results/2026-12-01/figures/control-success.svg": {
+      "sha256": "a17f05525ce149f560eb0f37f3b949273bdf27cc2de5575ce9b0d474a18110e6",
+      "copied_to": "figures/control-success.svg"
+    },
+    "results/2026-12-01/figures/paired-effects.png": {
+      "sha256": "2a2b2db18e1fd25b845a3ae269b4228e5fd73b013b807861c0b5d632578abf12",
+      "copied_to": "figures/paired-effects.png"
+    },
+    "results/2026-12-01/figures/paired-effects.svg": {
+      "sha256": "1e07e6cdbb4e613fb553173587512616b0fabbbf18aa6dc25057520a6eee0b7b",
+      "copied_to": "figures/paired-effects.svg"
+    },
+    "results/2026-12-01/figures/manifest.json": {
+      "sha256": "2d54fcb54004708c6894f39e04f65965ebc33680eac4de6b1626e7cbe26ee1a5",
+      "copied_to": "figures/manifest.json"
+    }
+  },
+  "operations": [
+    "Added source-grounded conclusion including camera-shift regression signal",
+    "Embedded official figures as PNG data URLs; copied PNG/SVG downloads",
+    "Added 9 direct residual-versus-adapted paired comparisons from alarm-ablation JSON",
+    "Added strict stability tables, 13 unknown cases, and 4 hold failures from recorded diagnostics",
+    "Added root RESULTS link and exact content snapshot",
+    "Added desktop/mobile responsive styles without changing base metrics",
+    "Clarified training epoch labels as validation rounds after 50 optimizer updates",
+    "Added horizontal-table keyboard focus and mobile scroll affordance; original evidence values unchanged"
+  ],
+  "outputs": {
+    "report.html": "3c5062a38b7fbbc1be11a480ef3ba19c18335a3301ca6f5e7981c296b0b4dd80",
+    "report-data.json": "7f2916204ba419fd54026bba71dea89a393595dc9e80bb8848ab65498518a89b"
+  },
+  "base_report_data_unchanged": true,
+  "main_complete": true,
+  "alarm_ablation_complete": true,
+  "stability_collection_complete": true,
+  "strict_stability_unknown_retained": 13,
+  "hold_failures_retained": 4,
+  "interpretation": "Complete evidence collection does not establish positive control benefit."
+}

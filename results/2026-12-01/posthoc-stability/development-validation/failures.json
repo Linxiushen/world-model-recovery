@@ -1,0 +1,38 @@
+{
+  "diagnostic_failures": [],
+  "recorded_primary_failures": [
+    {
+      "run": "artifacts/dev-residual-fp16",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 301,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "artifacts/dev-residual-fp16",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 301,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "artifacts/dev-residual-fp16",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 301,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "artifacts/dev-residual-fp16",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 304,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    }
+  ],
+  "input_mutations": []
+}

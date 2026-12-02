@@ -1,0 +1,33 @@
+{
+  "predictor_precision": "fp16",
+  "goal_patch_weight": 0.0,
+  "goal_patch_count": 32,
+  "candidates": 16,
+  "iterations": 2,
+  "planning_horizon": 2,
+  "batch_size": 8,
+  "proprio_weight": 0.2,
+  "horizon": 75,
+  "development_seeds": [
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309
+  ],
+  "development_conditions": [
+    "clean",
+    "block_shift"
+  ],
+  "fp16_successes": 9,
+  "fp32_successes": 9,
+  "episodes": 20,
+  "validation_visual_mse_ratio": 0.9999632198135262,
+  "quality_gate_passed": true,
+  "interpretation": "No observed degradation on this development panel; not a population-level no-regression guarantee or exact numerical equivalence."
+}

@@ -1,0 +1,636 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模拟世界模型闭环实验</title><style>body{margin:0;background:#edf2f7;color:#16243a;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC",sans-serif}*{box-sizing:border-box}[hidden]{display:none!important}main{max-width:1440px;padding:36px 24px 70px;margin:auto}h1{font-size:clamp(28px,3.6vw,44px);letter-spacing:-.04em;line-height:1.15;margin:14px 0}h2{font-size:22px;margin:0 0 14px}p,li{line-height:1.75}.eyebrow{font-size:12px;letter-spacing:.12em;color:#3262a8;font-weight:700}.status{display:inline-block;background:#e0eee7;color:#22634b;padding:7px 12px;border-radius:6px;font-weight:650;font-size:13px}.status.incomplete{background:#ffe3e7;color:#9d2941}.lede{max-width:1000px;color:#526178}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:24px 0}.card,section{background:#fff;border:1px solid #dce3ee;border-radius:13px}.card{padding:18px}.card span{font-size:12px;color:#5d6b80}.card strong{display:block;font-size:24px;margin-top:7px}section{padding:24px;margin-top:22px}.table-wrap{max-width:100%;overflow:auto;border:1px solid #e1e7ef;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;vertical-align:top;padding:12px 11px;border-bottom:1px solid #e5eaf1;line-height:1.5}th{background:#f1f5fa;color:#4a5b75;white-space:nowrap}tr:last-child td{border:0}td{font-variant-numeric:tabular-nums;min-width:70px}.sub{display:block;font-size:10px;color:#6b778b;margin-top:3px}.muted,.note{font-size:13px;color:#5d6b80}.note{margin:12px 0 18px}.chart svg{max-width:100%;height:auto;display:block}code{font-size:11px;overflow-wrap:anywhere}details{margin-top:18px}summary{cursor:pointer;font-weight:650;margin-bottom:14px}.demo{display:inline-flex;flex-direction:column;gap:6px;text-decoration:none;color:#255fb4;padding:15px;border:1px solid #cbd9ec;border-radius:8px;margin:0 12px 12px 0}.demo span{color:#5d6b80;font-size:12px}.filter{display:flex;align-items:center;gap:12px;margin:14px 0;font-size:13px}select{font:inherit;padding:7px 10px;border-radius:6px;border:1px solid #cbd6e5;background:white}a{color:#255fb4}.fixture{border:3px solid #b0354a;padding:15px;border-radius:8px;background:#fff0f2;font-weight:700;margin:16px 0}footer{font-size:12px;color:#617086;margin-top:22px}@media(max-width:760px){main{padding:25px 12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:17px}.chart{overflow:auto}.chart svg{min-width:650px}h2{font-size:20px}}</style></head><body><main><div class="eyebrow">SIMULATION WORLD-MODEL EXPERIMENT</div><h1>模拟世界模型闭环实验</h1><span class="status ">汇总与训练身份检查通过</span><p class="lede">从官方 DINO-WM 基础模型出发，分别检查 LoRA 的预测变化、固定预算下的真实闭环结果，以及残差告警是否改变结果。以下表格和曲线直接读取训练与评估 JSON，不手填成功率。</p><div class="cards"><div class="card"><span>评估分区</span><strong>final_test</strong></div><div class="card"><span>指定环境 seeds</span><strong>30</strong></div><div class="card"><span>完整训练记录</span><strong>3 / 3</strong></div><div class="card"><span>评估条件</span><strong>3</strong></div></div><section><h2>真实闭环结果</h2><p class="note">主基线：frozen_mpc。成功定义：dino_pose_goal。差值单位为百分点；每行保留独立的训练 seed 和条件。</p><label class="filter">查看条件 <select id="condition-filter"><option value="all">全部条件</option><option value="block_shift">物体位移扰动</option><option value="camera_shift">相机偏移</option><option value="clean">无扰动</option></select></label><div class="table-wrap"><table><thead><tr><th>候选策略</th><th>训练 seed</th><th>条件</th><th>配对 N</th><th>基线成功</th><th>候选成功</th><th>差值 pp</th><th>配对 bootstrap 95%</th><th>保守差值 95%</th><th>赢 / 输</th></tr></thead><tbody><tr data-filter-row="block_shift"><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>0</td><td>物体位移扰动</td><td>30</td><td>4/30 · 13.3%<span class="sub">Wilson 95% [5.3, 29.7]</span></td><td>5/30 · 16.7%<span class="sub">Wilson 95% [7.3, 33.6]</span></td><td>+3.3</td><td>[-10.0, 16.7]</td><td>[-46.3, 52.9]</td><td>3 / 2</td></tr><tr data-filter-row="camera_shift"><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>0</td><td>相机偏移</td><td>30</td><td>22/30 · 73.3%<span class="sub">Wilson 95% [55.6, 85.8]</span></td><td>18/30 · 60.0%<span class="sub">Wilson 95% [42.3, 75.4]</span></td><td>-13.3</td><td>[-26.7, -3.3]</td><td>[-62.9, 36.3]</td><td>0 / 4</td></tr><tr data-filter-row="clean"><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>0</td><td>无扰动</td><td>30</td><td>19/30 · 63.3%<span class="sub">Wilson 95% [45.5, 78.1]</span></td><td>19/30 · 63.3%<span class="sub">Wilson 95% [45.5, 78.1]</span></td><td>+0.0</td><td>[-13.3, 13.3]</td><td>[-49.6, 49.6]</td><td>2 / 2</td></tr><tr data-filter-row="block_shift"><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>1</td><td>物体位移扰动</td><td>30</td><td>4/30 · 13.3%<span class="sub">Wilson 95% [5.3, 29.7]</span></td><td>5/30 · 16.7%<span class="sub">Wilson 95% [7.3, 33.6]</span></td><td>+3.3</td><td>[-10.0, 16.7]</td><td>[-46.3, 52.9]</td><td>3 / 2</td></tr><tr data-filter-row="camera_shift"><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>1</td><td>相机偏移</td><td>30</td><td>22/30 · 73.3%<span class="sub">Wilson 95% [55.6, 85.8]</span></td><td>18/30 · 60.0%<span class="sub">Wilson 95% [42.3, 75.4]</span></td><td>-13.3</td><td>[-26.7, -3.3]</td><td>[-62.9, 36.3]</td><td>0 / 4</td></tr><tr data-filter-row="clean"><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>1</td><td>无扰动</td><td>30</td><td>19/30 · 63.3%<span class="sub">Wilson 95% [45.5, 78.1]</span></td><td>19/30 · 63.3%<span class="sub">Wilson 95% [45.5, 78.1]</span></td><td>+0.0</td><td>[-13.3, 13.3]</td><td>[-49.6, 49.6]</td><td>2 / 2</td></tr><tr data-filter-row="block_shift"><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>2</td><td>物体位移扰动</td><td>30</td><td>4/30 · 13.3%<span class="sub">Wilson 95% [5.3, 29.7]</span></td><td>5/30 · 16.7%<span class="sub">Wilson 95% [7.3, 33.6]</span></td><td>+3.3</td><td>[-10.0, 16.7]</td><td>[-46.3, 52.9]</td><td>3 / 2</td></tr><tr data-filter-row="camera_shift"><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>2</td><td>相机偏移</td><td>30</td><td>22/30 · 73.3%<span class="sub">Wilson 95% [55.6, 85.8]</span></td><td>18/30 · 60.0%<span class="sub">Wilson 95% [42.3, 75.4]</span></td><td>-13.3</td><td>[-26.7, -3.3]</td><td>[-62.9, 36.3]</td><td>0 / 4</td></tr><tr data-filter-row="clean"><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>2</td><td>无扰动</td><td>30</td><td>19/30 · 63.3%<span class="sub">Wilson 95% [45.5, 78.1]</span></td><td>19/30 · 63.3%<span class="sub">Wilson 95% [45.5, 78.1]</span></td><td>+0.0</td><td>[-10.0, 10.0]</td><td>[-49.6, 49.6]</td><td>1 / 1</td></tr><tr data-filter-row="block_shift"><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>0</td><td>物体位移扰动</td><td>30</td><td>4/30 · 13.3%<span class="sub">Wilson 95% [5.3, 29.7]</span></td><td>7/30 · 23.3%<span class="sub">Wilson 95% [11.8, 40.9]</span></td><td>+10.0</td><td>[-3.3, 23.3]</td><td>[-39.6, 59.6]</td><td>4 / 1</td></tr><tr data-filter-row="camera_shift"><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>0</td><td>相机偏移</td><td>30</td><td>22/30 · 73.3%<span class="sub">Wilson 95% [55.6, 85.8]</span></td><td>19/30 · 63.3%<span class="sub">Wilson 95% [45.5, 78.1]</span></td><td>-10.0</td><td>[-23.3, 0.0]</td><td>[-59.6, 39.6]</td><td>0 / 3</td></tr><tr data-filter-row="clean"><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>0</td><td>无扰动</td><td>30</td><td>19/30 · 63.3%<span class="sub">Wilson 95% [45.5, 78.1]</span></td><td>20/30 · 66.7%<span class="sub">Wilson 95% [48.8, 80.8]</span></td><td>+3.3</td><td>[-10.0, 16.7]</td><td>[-46.3, 52.9]</td><td>3 / 2</td></tr><tr data-filter-row="block_shift"><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>1</td><td>物体位移扰动</td><td>30</td><td>4/30 · 13.3%<span class="sub">Wilson 95% [5.3, 29.7]</span></td><td>5/30 · 16.7%<span class="sub">Wilson 95% [7.3, 33.6]</span></td><td>+3.3</td><td>[-6.7, 13.3]</td><td>[-46.3, 52.9]</td><td>2 / 1</td></tr><tr data-filter-row="camera_shift"><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>1</td><td>相机偏移</td><td>30</td><td>22/30 · 73.3%<span class="sub">Wilson 95% [55.6, 85.8]</span></td><td>16/30 · 53.3%<span class="sub">Wilson 95% [36.1, 69.8]</span></td><td>-20.0</td><td>[-36.7, -6.7]</td><td>[-69.6, 29.6]</td><td>0 / 6</td></tr><tr data-filter-row="clean"><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>1</td><td>无扰动</td><td>30</td><td>19/30 · 63.3%<span class="sub">Wilson 95% [45.5, 78.1]</span></td><td>18/30 · 60.0%<span class="sub">Wilson 95% [42.3, 75.4]</span></td><td>-3.3</td><td>[-16.7, 10.0]</td><td>[-52.9, 46.3]</td><td>2 / 3</td></tr><tr data-filter-row="block_shift"><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>2</td><td>物体位移扰动</td><td>30</td><td>4/30 · 13.3%<span class="sub">Wilson 95% [5.3, 29.7]</span></td><td>4/30 · 13.3%<span class="sub">Wilson 95% [5.3, 29.7]</span></td><td>+0.0</td><td>[-13.3, 13.3]</td><td>[-49.6, 49.6]</td><td>2 / 2</td></tr><tr data-filter-row="camera_shift"><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>2</td><td>相机偏移</td><td>30</td><td>22/30 · 73.3%<span class="sub">Wilson 95% [55.6, 85.8]</span></td><td>16/30 · 53.3%<span class="sub">Wilson 95% [36.1, 69.8]</span></td><td>-20.0</td><td>[-33.3, -6.7]</td><td>[-69.6, 29.6]</td><td>0 / 6</td></tr><tr data-filter-row="clean"><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>2</td><td>无扰动</td><td>30</td><td>19/30 · 63.3%<span class="sub">Wilson 95% [45.5, 78.1]</span></td><td>18/30 · 60.0%<span class="sub">Wilson 95% [42.3, 75.4]</span></td><td>-3.3</td><td>[-16.7, 6.7]</td><td>[-52.9, 46.3]</td><td>1 / 2</td></tr></tbody></table></div><p class="note">零宽 bootstrap 区间不是确定性保证。完整 Wilson 区间、配对种子与原始诊断保留在随附 report-data.json。</p></section><section><h2>训练与一步预测</h2><div class="chart"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="792pt" height="252pt" viewBox="0 0 792 252" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>World Model Recovery</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 252 
+L 792 252 
+L 792 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 52.629146 217.998979 
+L 392.04 217.998979 
+L 392.04 18.118365 
+L 52.629146 18.118365 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 68.056912 217.998979 
+L 68.056912 18.118365 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="mfb45b39972" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mfb45b39972" x="68.056912" y="217.998979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="68.056912" y="232.596635" transform="rotate(-0 68.056912 232.596635)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 129.767977 217.998979 
+L 129.767977 18.118365 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mfb45b39972" x="129.767977" y="217.998979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="129.767977" y="232.596635" transform="rotate(-0 129.767977 232.596635)">2</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 191.479041 217.998979 
+L 191.479041 18.118365 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mfb45b39972" x="191.479041" y="217.998979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="191.479041" y="232.596635" transform="rotate(-0 191.479041 232.596635)">4</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 253.190105 217.998979 
+L 253.190105 18.118365 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mfb45b39972" x="253.190105" y="217.998979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="253.190105" y="232.596635" transform="rotate(-0 253.190105 232.596635)">6</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 314.90117 217.998979 
+L 314.90117 18.118365 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mfb45b39972" x="314.90117" y="217.998979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="314.90117" y="232.596635" transform="rotate(-0 314.90117 232.596635)">8</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 376.612234 217.998979 
+L 376.612234 18.118365 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mfb45b39972" x="376.612234" y="217.998979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="376.612234" y="232.596635" transform="rotate(-0 376.612234 232.596635)">10</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="222.334573" y="246.597416" transform="rotate(-0 222.334573 246.597416)">Epoch</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13">
+      <path d="M 52.629146 198.886914 
+L 392.04 198.886914 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <defs>
+       <path id="me6e69632b8" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#me6e69632b8" x="52.629146" y="198.886914" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="45.629146" y="202.685742" transform="rotate(-0 45.629146 202.685742)">0.092</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_15">
+      <path d="M 52.629146 169.101694 
+L 392.04 169.101694 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#me6e69632b8" x="52.629146" y="169.101694" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="45.629146" y="172.900522" transform="rotate(-0 45.629146 172.900522)">0.093</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_17">
+      <path d="M 52.629146 139.316474 
+L 392.04 139.316474 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#me6e69632b8" x="52.629146" y="139.316474" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="45.629146" y="143.115302" transform="rotate(-0 45.629146 143.115302)">0.094</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_19">
+      <path d="M 52.629146 109.531254 
+L 392.04 109.531254 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#me6e69632b8" x="52.629146" y="109.531254" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="45.629146" y="113.330082" transform="rotate(-0 45.629146 113.330082)">0.095</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_21">
+      <path d="M 52.629146 79.746034 
+L 392.04 79.746034 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#me6e69632b8" x="52.629146" y="79.746034" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="45.629146" y="83.544862" transform="rotate(-0 45.629146 83.544862)">0.096</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_23">
+      <path d="M 52.629146 49.960814 
+L 392.04 49.960814 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_24">
+      <g>
+       <use xlink:href="#me6e69632b8" x="52.629146" y="49.960814" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="45.629146" y="53.759643" transform="rotate(-0 45.629146 53.759643)">0.097</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_25">
+      <path d="M 52.629146 20.175594 
+L 392.04 20.175594 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_26">
+      <g>
+       <use xlink:href="#me6e69632b8" x="52.629146" y="20.175594" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="45.629146" y="23.974423" transform="rotate(-0 45.629146 23.974423)">0.098</text>
+     </g>
+    </g>
+    <g id="text_15">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="10.598678" y="118.058672" transform="rotate(-90 10.598678 118.058672)">Visual latent MSE</text>
+    </g>
+   </g>
+   <g id="line2d_27">
+    <path d="M 68.056912 27.203847 
+L 98.912444 87.698453 
+L 129.767977 124.544554 
+L 160.623509 143.851536 
+L 191.479041 154.545896 
+L 222.334573 162.754814 
+L 253.190105 173.570288 
+L 284.045637 187.073982 
+L 314.90117 195.330527 
+L 345.756702 205.285986 
+L 376.612234 208.913496 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #2463bd; stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_28">
+    <path d="M 68.056912 27.203847 
+L 98.912444 88.628131 
+L 129.767977 123.330061 
+L 160.623509 135.332708 
+L 191.479041 152.84548 
+L 222.334573 167.786524 
+L 253.190105 177.159087 
+L 284.045637 188.662839 
+L 314.90117 187.893112 
+L 345.756702 184.077123 
+L 376.612234 208.001395 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #187d69; stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_29">
+    <path d="M 68.056912 27.203847 
+L 98.912444 87.207743 
+L 129.767977 122.344806 
+L 160.623509 132.648937 
+L 191.479041 140.338056 
+L 222.334573 164.892965 
+L 253.190105 164.190143 
+L 284.045637 177.672267 
+L 314.90117 183.917374 
+L 345.756702 186.027839 
+L 376.612234 197.443664 
+" clip-path="url(#p9a5484818c)" style="fill: none; stroke: #c97b21; stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 52.629146 217.998979 
+L 52.629146 18.118365 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 52.629146 217.998979 
+L 392.04 217.998979 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="222.334573" y="12.118365" transform="rotate(-0 222.334573 12.118365)">Validation visual MSE</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m3a51840bd0" d="M -0 4.242641 
+L 4.242641 0 
+L 0 -4.242641 
+L -4.242641 -0 
+z
+" style="stroke: #2463bd"/>
+    </defs>
+    <g clip-path="url(#p9a5484818c)">
+     <use xlink:href="#m3a51840bd0" x="376.612234" y="208.913496" style="fill: #2463bd; stroke: #2463bd"/>
+    </g>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="m7bd24345fb" d="M -0 4.242641 
+L 4.242641 0 
+L 0 -4.242641 
+L -4.242641 -0 
+z
+" style="stroke: #187d69"/>
+    </defs>
+    <g clip-path="url(#p9a5484818c)">
+     <use xlink:href="#m7bd24345fb" x="376.612234" y="208.001395" style="fill: #187d69; stroke: #187d69"/>
+    </g>
+   </g>
+   <g id="PathCollection_3">
+    <defs>
+     <path id="m565e4b342c" d="M -0 4.242641 
+L 4.242641 0 
+L 0 -4.242641 
+L -4.242641 -0 
+z
+" style="stroke: #c97b21"/>
+    </defs>
+    <g clip-path="url(#p9a5484818c)">
+     <use xlink:href="#m565e4b342c" x="376.612234" y="197.443664" style="fill: #c97b21; stroke: #c97b21"/>
+    </g>
+   </g>
+   <g id="legend_1">
+    <g id="line2d_30">
+     <path d="M 320.49625 31.216802 
+L 330.49625 31.216802 
+L 340.49625 31.216802 
+" style="fill: none; stroke: #2463bd; stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="text_17">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="348.49625" y="34.716802" transform="rotate(-0 348.49625 34.716802)">Seed 0</text>
+    </g>
+    <g id="line2d_31">
+     <path d="M 320.49625 46.217584 
+L 330.49625 46.217584 
+L 340.49625 46.217584 
+" style="fill: none; stroke: #187d69; stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="text_18">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="348.49625" y="49.717584" transform="rotate(-0 348.49625 49.717584)">Seed 1</text>
+    </g>
+    <g id="line2d_32">
+     <path d="M 320.49625 61.218365 
+L 330.49625 61.218365 
+L 340.49625 61.218365 
+" style="fill: none; stroke: #c97b21; stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="text_19">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="348.49625" y="64.718365" transform="rotate(-0 348.49625 64.718365)">Seed 2</text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_5">
+    <path d="M 449.588906 217.998979 
+L 788.99976 217.998979 
+L 788.99976 18.118365 
+L 449.588906 18.118365 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_7">
+     <g id="line2d_33">
+      <path d="M 499.300597 217.998979 
+L 499.300597 18.118365 
+" clip-path="url(#pface3d9a30)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_34">
+      <g>
+       <use xlink:href="#mfb45b39972" x="499.300597" y="217.998979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="499.300597" y="232.596635" transform="rotate(-0 499.300597 232.596635)">2</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_35">
+      <path d="M 567.868446 217.998979 
+L 567.868446 18.118365 
+" clip-path="url(#pface3d9a30)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_36">
+      <g>
+       <use xlink:href="#mfb45b39972" x="567.868446" y="217.998979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_21">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="567.868446" y="232.596635" transform="rotate(-0 567.868446 232.596635)">4</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_37">
+      <path d="M 636.436295 217.998979 
+L 636.436295 18.118365 
+" clip-path="url(#pface3d9a30)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_38">
+      <g>
+       <use xlink:href="#mfb45b39972" x="636.436295" y="217.998979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="636.436295" y="232.596635" transform="rotate(-0 636.436295 232.596635)">6</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_39">
+      <path d="M 705.004145 217.998979 
+L 705.004145 18.118365 
+" clip-path="url(#pface3d9a30)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_40">
+      <g>
+       <use xlink:href="#mfb45b39972" x="705.004145" y="217.998979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="705.004145" y="232.596635" transform="rotate(-0 705.004145 232.596635)">8</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_41">
+      <path d="M 773.571994 217.998979 
+L 773.571994 18.118365 
+" clip-path="url(#pface3d9a30)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_42">
+      <g>
+       <use xlink:href="#mfb45b39972" x="773.571994" y="217.998979" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="773.571994" y="232.596635" transform="rotate(-0 773.571994 232.596635)">10</text>
+     </g>
+    </g>
+    <g id="text_25">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="619.294333" y="246.597416" transform="rotate(-0 619.294333 246.597416)">Epoch</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_8">
+     <g id="line2d_43">
+      <path d="M 449.588906 217.493956 
+L 788.99976 217.493956 
+" clip-path="url(#pface3d9a30)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_44">
+      <g>
+       <use xlink:href="#me6e69632b8" x="449.588906" y="217.493956" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_26">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="442.588906" y="221.292784" transform="rotate(-0 442.588906 221.292784)">0.080</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_45">
+      <path d="M 449.588906 175.802631 
+L 788.99976 175.802631 
+" clip-path="url(#pface3d9a30)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_46">
+      <g>
+       <use xlink:href="#me6e69632b8" x="449.588906" y="175.802631" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_27">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="442.588906" y="179.601459" transform="rotate(-0 442.588906 179.601459)">0.085</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_47">
+      <path d="M 449.588906 134.111306 
+L 788.99976 134.111306 
+" clip-path="url(#pface3d9a30)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_48">
+      <g>
+       <use xlink:href="#me6e69632b8" x="449.588906" y="134.111306" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_28">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="442.588906" y="137.910134" transform="rotate(-0 442.588906 137.910134)">0.090</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_49">
+      <path d="M 449.588906 92.419981 
+L 788.99976 92.419981 
+" clip-path="url(#pface3d9a30)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_50">
+      <g>
+       <use xlink:href="#me6e69632b8" x="449.588906" y="92.419981" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_29">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="442.588906" y="96.218809" transform="rotate(-0 442.588906 96.218809)">0.095</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_51">
+      <path d="M 449.588906 50.728656 
+L 788.99976 50.728656 
+" clip-path="url(#pface3d9a30)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_52">
+      <g>
+       <use xlink:href="#me6e69632b8" x="449.588906" y="50.728656" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_30">
+      <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end" x="442.588906" y="54.527484" transform="rotate(-0 442.588906 54.527484)">0.100</text>
+     </g>
+    </g>
+    <g id="text_31">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="407.558438" y="118.058672" transform="rotate(-90 407.558438 118.058672)">Weighted loss</text>
+    </g>
+   </g>
+   <g id="line2d_53">
+    <path d="M 465.016672 27.203847 
+L 499.300597 151.810278 
+L 533.584522 122.328071 
+L 567.868446 155.416503 
+L 602.152371 163.518526 
+L 636.436295 191.723086 
+L 670.72022 126.097816 
+L 705.004145 131.715046 
+L 739.288069 208.913496 
+L 773.571994 104.922285 
+" clip-path="url(#pface3d9a30)" style="fill: none; stroke: #2463bd; stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_54">
+    <path d="M 465.016672 99.754828 
+L 499.300597 65.321431 
+L 533.584522 150.702294 
+L 567.868446 134.294214 
+L 602.152371 119.016694 
+L 636.436295 106.134904 
+L 670.72022 128.623876 
+L 705.004145 189.595694 
+L 739.288069 110.631006 
+L 773.571994 93.571498 
+" clip-path="url(#pface3d9a30)" style="fill: none; stroke: #187d69; stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_55">
+    <path d="M 465.016672 87.139245 
+L 499.300597 148.468811 
+L 533.584522 165.886748 
+L 567.868446 150.840094 
+L 602.152371 80.891656 
+L 636.436295 41.383894 
+L 670.72022 112.424658 
+L 705.004145 141.710245 
+L 739.288069 91.60799 
+L 773.571994 73.578914 
+" clip-path="url(#pface3d9a30)" style="fill: none; stroke: #c97b21; stroke-width: 1.8; stroke-linecap: square"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 449.588906 217.998979 
+L 449.588906 18.118365 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 449.588906 217.998979 
+L 788.99976 217.998979 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: middle" x="619.294333" y="12.118365" transform="rotate(-0 619.294333 12.118365)">Training weighted loss</text>
+   </g>
+   <g id="legend_2">
+    <g id="line2d_56">
+     <path d="M 717.45601 31.216802 
+L 727.45601 31.216802 
+L 737.45601 31.216802 
+" style="fill: none; stroke: #2463bd; stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="text_33">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="745.45601" y="34.716802" transform="rotate(-0 745.45601 34.716802)">Seed 0</text>
+    </g>
+    <g id="line2d_57">
+     <path d="M 717.45601 46.217584 
+L 727.45601 46.217584 
+L 737.45601 46.217584 
+" style="fill: none; stroke: #187d69; stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="text_34">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="745.45601" y="49.717584" transform="rotate(-0 745.45601 49.717584)">Seed 1</text>
+    </g>
+    <g id="line2d_58">
+     <path d="M 717.45601 61.218365 
+L 727.45601 61.218365 
+L 737.45601 61.218365 
+" style="fill: none; stroke: #c97b21; stroke-width: 1.8; stroke-linecap: square"/>
+    </g>
+    <g id="text_35">
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: start" x="745.45601" y="64.718365" transform="rotate(-0 745.45601 64.718365)">Seed 2</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9a5484818c">
+   <rect x="52.629146" y="18.118365" width="339.410854" height="199.880614"/>
+  </clipPath>
+  <clipPath id="pface3d9a30">
+   <rect x="449.588906" y="18.118365" width="339.410854" height="199.880614"/>
+  </clipPath>
+ </defs>
+</svg>
+</div><p class="note">菱形表示按验证目标选中的 epoch。左图是 visual latent MSE，右图是 visual + (10/384) × proprio 的训练损失，二者不是同一量。三个训练 seed 共享同一官方基础 checkpoint。</p><div class="table-wrap"><table><thead><tr><th>训练 seed</th><th>记录状态</th><th>选中 epoch</th><th>初始 visual MSE</th><th>选中 visual MSE</th><th>相对下降</th><th>打乱动作 MSE</th><th>物理零动作 MSE</th></tr></thead><tbody><tr><td>0</td><td>完整</td><td>10</td><td>0.097764</td><td>0.091663</td><td>+6.2%</td><td>0.363004</td><td>0.306858</td></tr><tr><td>1</td><td>完整</td><td>10</td><td>0.097764</td><td>0.091694</td><td>+6.2%</td><td>0.362104</td><td>0.307297</td></tr><tr><td>2</td><td>完整</td><td>10</td><td>0.097764</td><td>0.092048</td><td>+5.8%</td><td>0.363629</td><td>0.307224</td></tr></tbody></table></div></section><section><h2>真实轨迹</h2><p class="note">三栏分别显示 RGB 目标、潜在世界模型预测的解码图像与实际观测。模型在物理仿真中执行闭环控制，网页是该记录的回放；播放速度只便于查看，不代表模型规划延迟或机器人实时速度。演示案例不替代全量统计，开发轨迹不作为最终评测或适配收益。</p><a class="demo" href="demos/demo-1/index.html"><strong>final-gallery</strong><span>final_test · frozen_mpc / adapted_seed0 / residual_seed0 · 打开真实记录</span></a></section><section><h2>计算成本与失败</h2><details><summary>规划资源与测量延时</summary><div class="table-wrap"><table><thead><tr><th>策略</th><th>对应训练 seed</th><th>条件</th><th>总耗时中位数 s</th><th>规划耗时中位数 s</th><th>平均 imagined rollouts</th><th>平均模型调用</th><th>平均历史重置</th></tr></thead><tbody><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>0</td><td>物体位移扰动</td><td>14.425</td><td>13.687</td><td>442.7</td><td>110.7</td><td>0.00</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>0</td><td>物体位移扰动</td><td>10.331</td><td>9.797</td><td>425.6</td><td>106.4</td><td>0.00</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>0</td><td>相机偏移</td><td>6.840</td><td>6.525</td><td>248.5</td><td>62.1</td><td>0.00</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>0</td><td>相机偏移</td><td>5.302</td><td>4.996</td><td>290.1</td><td>72.5</td><td>0.00</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>0</td><td>无扰动</td><td>6.828</td><td>6.288</td><td>276.3</td><td>69.1</td><td>0.00</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>0</td><td>无扰动</td><td>4.358</td><td>4.118</td><td>269.9</td><td>67.5</td><td>0.00</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>1</td><td>物体位移扰动</td><td>14.425</td><td>13.687</td><td>442.7</td><td>110.7</td><td>0.00</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>1</td><td>物体位移扰动</td><td>9.258</td><td>8.648</td><td>421.3</td><td>105.3</td><td>0.00</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>1</td><td>相机偏移</td><td>6.840</td><td>6.525</td><td>248.5</td><td>62.1</td><td>0.00</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>1</td><td>相机偏移</td><td>3.785</td><td>3.540</td><td>279.5</td><td>69.9</td><td>0.00</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>1</td><td>无扰动</td><td>6.828</td><td>6.288</td><td>276.3</td><td>69.1</td><td>0.00</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>1</td><td>无扰动</td><td>4.029</td><td>3.620</td><td>268.8</td><td>67.2</td><td>0.00</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>2</td><td>物体位移扰动</td><td>14.425</td><td>13.687</td><td>442.7</td><td>110.7</td><td>0.00</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>2</td><td>物体位移扰动</td><td>8.967</td><td>8.400</td><td>421.3</td><td>105.3</td><td>0.00</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>2</td><td>相机偏移</td><td>6.840</td><td>6.525</td><td>248.5</td><td>62.1</td><td>0.00</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>2</td><td>相机偏移</td><td>4.589</td><td>4.364</td><td>288.0</td><td>72.0</td><td>0.00</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>2</td><td>无扰动</td><td>6.828</td><td>6.288</td><td>276.3</td><td>69.1</td><td>0.00</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>2</td><td>无扰动</td><td>3.727</td><td>3.549</td><td>276.3</td><td>69.1</td><td>0.00</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>0</td><td>物体位移扰动</td><td>14.425</td><td>13.687</td><td>442.7</td><td>110.7</td><td>0.00</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>0</td><td>物体位移扰动</td><td>9.012</td><td>8.442</td><td>418.1</td><td>104.5</td><td>1.17</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>0</td><td>相机偏移</td><td>6.840</td><td>6.525</td><td>248.5</td><td>62.1</td><td>0.00</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>0</td><td>相机偏移</td><td>3.991</td><td>3.708</td><td>289.1</td><td>72.3</td><td>2.93</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>0</td><td>无扰动</td><td>6.828</td><td>6.288</td><td>276.3</td><td>69.1</td><td>0.00</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>0</td><td>无扰动</td><td>3.431</td><td>3.247</td><td>270.9</td><td>67.7</td><td>0.57</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>1</td><td>物体位移扰动</td><td>14.425</td><td>13.687</td><td>442.7</td><td>110.7</td><td>0.00</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>1</td><td>物体位移扰动</td><td>8.634</td><td>7.952</td><td>437.3</td><td>109.3</td><td>1.17</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>1</td><td>相机偏移</td><td>6.840</td><td>6.525</td><td>248.5</td><td>62.1</td><td>0.00</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>1</td><td>相机偏移</td><td>5.678</td><td>5.084</td><td>310.4</td><td>77.6</td><td>3.20</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>1</td><td>无扰动</td><td>6.828</td><td>6.288</td><td>276.3</td><td>69.1</td><td>0.00</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>1</td><td>无扰动</td><td>3.653</td><td>3.416</td><td>279.5</td><td>69.9</td><td>0.50</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>2</td><td>物体位移扰动</td><td>14.425</td><td>13.687</td><td>442.7</td><td>110.7</td><td>0.00</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>2</td><td>物体位移扰动</td><td>8.138</td><td>7.644</td><td>439.5</td><td>109.9</td><td>1.13</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>2</td><td>相机偏移</td><td>6.840</td><td>6.525</td><td>248.5</td><td>62.1</td><td>0.00</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>2</td><td>相机偏移</td><td>4.045</td><td>3.718</td><td>300.8</td><td>75.2</td><td>3.10</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>2</td><td>无扰动</td><td>6.828</td><td>6.288</td><td>276.3</td><td>69.1</td><td>0.00</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>2</td><td>无扰动</td><td>3.320</td><td>3.128</td><td>281.6</td><td>70.4</td><td>0.47</td></tr></tbody></table></div><p class="note">同一 pretrained baseline 的资源记录可能在多个配对表中重复展示；不能相加当作独立运行。</p></details><details><summary>失败任务与容差</summary><div class="table-wrap"><table><thead><tr><th>策略</th><th>对应训练 seed</th><th>条件</th><th>失败 seeds</th><th>已记录失败标准</th></tr></thead><tbody><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>0</td><td>物体位移扰动</td><td>10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009, 10010, 10012, 10013, 10015, 10016, 10017, 10018, 10019, 10020, 10021, 10022, 10023, 10024, 10026, 10027, 10028, 10029</td><td>位置与角度均未达标: 13；位置未达标: 13</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>0</td><td>物体位移扰动</td><td>10001, 10002, 10003, 10004, 10005, 10006, 10008, 10009, 10010, 10011, 10012, 10013, 10015, 10016, 10017, 10019, 10020, 10021, 10023, 10024, 10025, 10026, 10027, 10028, 10029</td><td>位置与角度均未达标: 10；位置未达标: 14；角度未达标: 1</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>0</td><td>相机偏移</td><td>10001, 10006, 10009, 10017, 10020, 10021, 10023, 10026</td><td>位置与角度均未达标: 4；位置未达标: 4</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>0</td><td>相机偏移</td><td>10001, 10006, 10009, 10011, 10017, 10018, 10020, 10021, 10023, 10024, 10026, 10028</td><td>位置与角度均未达标: 4；位置未达标: 8</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>0</td><td>无扰动</td><td>10001, 10006, 10009, 10015, 10016, 10017, 10020, 10021, 10023, 10024, 10026</td><td>位置与角度均未达标: 3；位置未达标: 8</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>0</td><td>无扰动</td><td>10001, 10006, 10009, 10011, 10017, 10018, 10020, 10021, 10023, 10024, 10026</td><td>位置与角度均未达标: 5；位置未达标: 6</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>1</td><td>物体位移扰动</td><td>10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009, 10010, 10012, 10013, 10015, 10016, 10017, 10018, 10019, 10020, 10021, 10022, 10023, 10024, 10026, 10027, 10028, 10029</td><td>位置与角度均未达标: 13；位置未达标: 13</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>1</td><td>物体位移扰动</td><td>10001, 10002, 10003, 10004, 10005, 10006, 10008, 10009, 10010, 10011, 10012, 10013, 10015, 10016, 10017, 10019, 10020, 10021, 10023, 10024, 10025, 10026, 10027, 10028, 10029</td><td>位置与角度均未达标: 10；位置未达标: 14；角度未达标: 1</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>1</td><td>相机偏移</td><td>10001, 10006, 10009, 10017, 10020, 10021, 10023, 10026</td><td>位置与角度均未达标: 4；位置未达标: 4</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>1</td><td>相机偏移</td><td>10001, 10004, 10005, 10006, 10009, 10011, 10017, 10020, 10021, 10023, 10024, 10026</td><td>位置与角度均未达标: 4；位置未达标: 8</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>1</td><td>无扰动</td><td>10001, 10006, 10009, 10015, 10016, 10017, 10020, 10021, 10023, 10024, 10026</td><td>位置与角度均未达标: 3；位置未达标: 8</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>1</td><td>无扰动</td><td>10001, 10006, 10009, 10011, 10017, 10018, 10020, 10021, 10023, 10024, 10026</td><td>位置与角度均未达标: 4；位置未达标: 6；角度未达标: 1</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>2</td><td>物体位移扰动</td><td>10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009, 10010, 10012, 10013, 10015, 10016, 10017, 10018, 10019, 10020, 10021, 10022, 10023, 10024, 10026, 10027, 10028, 10029</td><td>位置与角度均未达标: 13；位置未达标: 13</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>2</td><td>物体位移扰动</td><td>10001, 10002, 10003, 10004, 10005, 10006, 10008, 10009, 10010, 10011, 10012, 10013, 10015, 10016, 10017, 10019, 10020, 10021, 10023, 10024, 10025, 10026, 10027, 10028, 10029</td><td>位置与角度均未达标: 9；位置未达标: 15；角度未达标: 1</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>2</td><td>相机偏移</td><td>10001, 10006, 10009, 10017, 10020, 10021, 10023, 10026</td><td>位置与角度均未达标: 4；位置未达标: 4</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>2</td><td>相机偏移</td><td>10001, 10004, 10006, 10009, 10011, 10017, 10020, 10021, 10023, 10024, 10026, 10029</td><td>位置与角度均未达标: 5；位置未达标: 7</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>2</td><td>无扰动</td><td>10001, 10006, 10009, 10015, 10016, 10017, 10020, 10021, 10023, 10024, 10026</td><td>位置与角度均未达标: 3；位置未达标: 8</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>2</td><td>无扰动</td><td>10001, 10006, 10009, 10011, 10015, 10017, 10020, 10021, 10023, 10024, 10026</td><td>位置与角度均未达标: 3；位置未达标: 8</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>0</td><td>物体位移扰动</td><td>10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009, 10010, 10012, 10013, 10015, 10016, 10017, 10018, 10019, 10020, 10021, 10022, 10023, 10024, 10026, 10027, 10028, 10029</td><td>位置与角度均未达标: 13；位置未达标: 13</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>0</td><td>物体位移扰动</td><td>10001, 10002, 10003, 10004, 10005, 10006, 10008, 10009, 10010, 10013, 10015, 10016, 10017, 10018, 10019, 10020, 10023, 10024, 10025, 10026, 10027, 10028, 10029</td><td>位置未达标: 16；位置与角度均未达标: 6；角度未达标: 1</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>0</td><td>相机偏移</td><td>10001, 10006, 10009, 10017, 10020, 10021, 10023, 10026</td><td>位置与角度均未达标: 4；位置未达标: 4</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>0</td><td>相机偏移</td><td>10001, 10006, 10009, 10011, 10017, 10020, 10021, 10023, 10024, 10026, 10028</td><td>位置与角度均未达标: 6；位置未达标: 4；角度未达标: 1</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>0</td><td>无扰动</td><td>10001, 10006, 10009, 10015, 10016, 10017, 10020, 10021, 10023, 10024, 10026</td><td>位置与角度均未达标: 3；位置未达标: 8</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>0</td><td>无扰动</td><td>10001, 10006, 10009, 10011, 10017, 10018, 10020, 10021, 10023, 10024</td><td>位置与角度均未达标: 5；位置未达标: 5</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>1</td><td>物体位移扰动</td><td>10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009, 10010, 10012, 10013, 10015, 10016, 10017, 10018, 10019, 10020, 10021, 10022, 10023, 10024, 10026, 10027, 10028, 10029</td><td>位置与角度均未达标: 13；位置未达标: 13</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>1</td><td>物体位移扰动</td><td>10001, 10002, 10003, 10004, 10005, 10006, 10008, 10009, 10010, 10011, 10012, 10013, 10015, 10016, 10017, 10018, 10019, 10020, 10021, 10023, 10024, 10026, 10027, 10028, 10029</td><td>位置与角度均未达标: 11；位置未达标: 14</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>1</td><td>相机偏移</td><td>10001, 10006, 10009, 10017, 10020, 10021, 10023, 10026</td><td>位置与角度均未达标: 4；位置未达标: 4</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>1</td><td>相机偏移</td><td>10001, 10004, 10006, 10009, 10010, 10011, 10017, 10020, 10021, 10023, 10024, 10025, 10026, 10028</td><td>位置与角度均未达标: 5；位置未达标: 9</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>1</td><td>无扰动</td><td>10001, 10006, 10009, 10015, 10016, 10017, 10020, 10021, 10023, 10024, 10026</td><td>位置与角度均未达标: 3；位置未达标: 8</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>1</td><td>无扰动</td><td>10001, 10006, 10009, 10011, 10017, 10018, 10020, 10021, 10023, 10024, 10026, 10029</td><td>位置与角度均未达标: 4；位置未达标: 7；角度未达标: 1</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>2</td><td>物体位移扰动</td><td>10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009, 10010, 10012, 10013, 10015, 10016, 10017, 10018, 10019, 10020, 10021, 10022, 10023, 10024, 10026, 10027, 10028, 10029</td><td>位置与角度均未达标: 13；位置未达标: 13</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>2</td><td>物体位移扰动</td><td>10001, 10002, 10003, 10004, 10005, 10006, 10008, 10009, 10010, 10011, 10012, 10013, 10015, 10016, 10017, 10018, 10019, 10020, 10021, 10023, 10024, 10025, 10026, 10027, 10028, 10029</td><td>位置未达标: 17；位置与角度均未达标: 8；角度未达标: 1</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>2</td><td>相机偏移</td><td>10001, 10006, 10009, 10017, 10020, 10021, 10023, 10026</td><td>位置与角度均未达标: 4；位置未达标: 4</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>2</td><td>相机偏移</td><td>10001, 10004, 10006, 10009, 10011, 10013, 10016, 10017, 10020, 10021, 10023, 10025, 10026, 10028</td><td>位置与角度均未达标: 6；位置未达标: 7；角度未达标: 1</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>2</td><td>无扰动</td><td>10001, 10006, 10009, 10015, 10016, 10017, 10020, 10021, 10023, 10024, 10026</td><td>位置与角度均未达标: 3；位置未达标: 8</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>2</td><td>无扰动</td><td>10001, 10006, 10009, 10011, 10015, 10017, 10018, 10020, 10021, 10023, 10024, 10026</td><td>位置与角度均未达标: 5；位置未达标: 6；角度未达标: 1</td></tr></tbody></table></div></details><details><summary>物理扰动实际强度</summary><div class="table-wrap"><table><thead><tr><th>策略</th><th>对应训练 seed</th><th>指定任务数</th><th>位移 min / median / max px</th><th>至少 30px / 指定数</th><th>强度未知</th></tr></thead><tbody><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>0</td><td>30</td><td>2.100 / 35.000 / 35.000</td><td>29 / 30</td><td>0</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>0</td><td>30</td><td>2.100 / 35.000 / 35.000</td><td>29 / 30</td><td>0</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>1</td><td>30</td><td>2.100 / 35.000 / 35.000</td><td>29 / 30</td><td>0</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>1</td><td>30</td><td>2.100 / 35.000 / 35.000</td><td>29 / 30</td><td>0</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>2</td><td>30</td><td>2.100 / 35.000 / 35.000</td><td>29 / 30</td><td>0</td></tr><tr><td>LoRA 适配<span class="sub">adapted_mpc</span></td><td>2</td><td>30</td><td>2.100 / 35.000 / 35.000</td><td>29 / 30</td><td>0</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>0</td><td>30</td><td>2.100 / 35.000 / 35.000</td><td>29 / 30</td><td>0</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>0</td><td>30</td><td>2.100 / 35.000 / 35.000</td><td>29 / 30</td><td>0</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>1</td><td>30</td><td>2.100 / 35.000 / 35.000</td><td>29 / 30</td><td>0</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>1</td><td>30</td><td>2.100 / 35.000 / 35.000</td><td>29 / 30</td><td>0</td></tr><tr><td>冻结预训练模型<span class="sub">frozen_mpc</span></td><td>2</td><td>30</td><td>2.100 / 35.000 / 35.000</td><td>29 / 30</td><td>0</td></tr><tr><td>LoRA + 残差告警<span class="sub">residual_mpc</span></td><td>2</td><td>30</td><td>2.100 / 35.000 / 35.000</td><td>29 / 30</td><td>0</td></tr></tbody></table></div><p class="note">30px 阈值只用于强度描述。弱扰动与未知强度样本没有从主结果分母删除；相机像素偏移不混入物理位移。</p></details></section><section><h2>无模型参考</h2><p class="note">推杆参考只描述同任务下的低成本表现；其输入和计算量与 CEM 不匹配，不能作为等算力的因果对照。</p><div class="table-wrap"><table><thead><tr><th>参考策略</th><th>条件</th><th>成功</th><th>Wilson 95%</th><th>总耗时中位数 s</th></tr></thead><tbody><tr><td>无模型推杆参考<span class="sub">pusher_servo</span></td><td>物体位移扰动</td><td>2/30 · 6.7%</td><td>[1.8, 21.3]</td><td>0.491</td></tr><tr><td>无模型推杆参考<span class="sub">pusher_servo</span></td><td>相机偏移</td><td>7/30 · 23.3%</td><td>[11.8, 40.9]</td><td>0.478</td></tr><tr><td>无模型推杆参考<span class="sub">pusher_servo</span></td><td>无扰动</td><td>7/30 · 23.3%</td><td>[11.8, 40.9]</td><td>0.499</td></tr></tbody></table></div></section><section><h2>结论的适用范围</h2><ul><li>这是二维仿真中的图像目标推动实验；未验证真机迁移、三维操作或语言理解能力。</li><li>验证集预测损失下降不等于闭环控制收益；动作控制组与实际任务结果分别报告。</li><li>每个训练 seed、每个扰动条件分别配对。共享的预训练 baseline 被重复引用，不构成额外独立样本；这里不汇总成虚增样本量的总成功率。</li><li>Bootstrap 区间是探索性、未经多重比较校正的区间。小样本全成或全败可能产生零宽区间，不能解释为确定性；同时保留 Wilson 成功率区间与保守配对差值区间。</li><li>总耗时包含运行和捕获开销；设备、实现与预算变化不能直接解释为算法加速。成功提前停止的实际调用总数可以更低。</li><li>物体位移扰动以实际记录的位移强度描述；弱扰动与强度未知任务仍保留在指定 seeds 的成功率分母中。</li><li>绿色固定参考的 coverage 是诊断值。任务是否成功依照目标图像的 pose criterion，不能替换为绿色目标重叠率。</li><li>本地分区互斥不证明与官方基础模型的未知预训练数据完全无重叠。告警残差也不是任务成功概率。</li></ul><details><summary>汇总器原始限制说明</summary><ul><li>Bootstrap resamples paired environment seeds within one condition and trained model seed; nominal intervals are exploratory and not multiplicity-adjusted.</li><li>A shared pretrained baseline is reused, not counted as independent trained replicates. Across-training-seed results are descriptive.</li><li>Small or constant panels can produce degenerate bootstrap intervals; Wilson and conservative bounded intervals remain available.</li><li>Recorded task identities and local adaptation splits do not establish absence of overlap with unknown official pretraining data.</li><li>Canonical fixed-target coverage is diagnostic and can be unrelated to sampled image-goal success.</li><li>Block shifts may be clipped by walls. Report actual displacement and the predeclared &gt;=30 px descriptive count; weak/unknown events are not removed from assigned-seed success rates.</li><li>Results with integrity diagnostics are incomplete evidence and must not be presented as a valid complete paired comparison.</li></ul></details></section><section><h2>可核验来源</h2><p class="note">报告已缩短本机绝对路径。数值未更改，原始输入 hash 保留；下方来源 hash 不是公开下载地址。</p><details><summary>完整性诊断</summary><p class="muted">当前输入未提供这一项数据。</p></details><details><summary>固定预算</summary><div class="table-wrap"><table><thead><tr><th>参数</th><th>实际值</th></tr></thead><tbody><tr><td>horizon</td><td>75</td></tr><tr><td>planning_horizon</td><td>2</td></tr><tr><td>candidates</td><td>16</td></tr><tr><td>iterations</td><td>2</td></tr><tr><td>batch_size</td><td>8</td></tr><tr><td>proprio_weight</td><td>0.2</td></tr><tr><td>goal_patch_weight</td><td>0.0</td></tr><tr><td>goal_patch_count</td><td>32</td></tr><tr><td>predictor_precision</td><td>fp16</td></tr><tr><td>frameskip</td><td>5</td></tr><tr><td>num_hist</td><td>3</td></tr><tr><td>rollouts_per_planning_call</td><td>32</td></tr><tr><td>model_calls_per_planning_call</td><td>8</td></tr></tbody></table></div></details><details><summary>输入文件 SHA256</summary><div class="table-wrap"><table><thead><tr><th>文件</th><th>SHA256</th></tr></thead><tbody><tr><td>summary.json</td><td><code>0b9e9fb21727eb8c5e375d116643a19fb046da54b3c930792a916032b3d973f5</code></td></tr><tr><td>seed0/training.json</td><td><code>bc5013756cecdb9ceeb6b7d3d51366a793d6cdc48560426214fc6a2ec6f2f202</code></td></tr><tr><td>seed0/validation_controls.json</td><td><code>40b4761e059307a9e7360e85587c2dceeb03f43eee868555475f4ce3e920b16e</code></td></tr><tr><td>seed0/validation_control_metadata.json</td><td><code>d8327aac22156f2a4da52f46a9f902addd5df68f3695f6138415fcae11358f09</code></td></tr><tr><td>seed0/adapter.pt</td><td><code>ae7349f7d73ee071f343c8059df5958eef2b5b0ed0c9f56e9ed768a52bbc5108</code></td></tr><tr><td>seed1/training.json</td><td><code>23633eaa16b3d3eb28fc4aa4357c8d394db2b2b765fceb031f874f1d50c8aed8</code></td></tr><tr><td>seed1/validation_controls.json</td><td><code>c0966d3b13ecc38e0f5bb9399eca52df60c505caa246e7a6c3f5bf6ea2e60fcc</code></td></tr><tr><td>seed1/validation_control_metadata.json</td><td><code>d8327aac22156f2a4da52f46a9f902addd5df68f3695f6138415fcae11358f09</code></td></tr><tr><td>seed1/adapter.pt</td><td><code>0ca5a47f9b90cd92547df5e467bbc56f5ae664cdfb72e980f25956482622272a</code></td></tr><tr><td>seed2/training.json</td><td><code>d0f4edb0ac9dbed88d9cec59cb2c9a9d23da9c4d472a459a17bfa0d8743cd264</code></td></tr><tr><td>seed2/validation_controls.json</td><td><code>9627614a8a3f7acb26972873e54ff57f09d37b702d93bd6ffc5bdfb9dc01e57d</code></td></tr><tr><td>seed2/validation_control_metadata.json</td><td><code>d8327aac22156f2a4da52f46a9f902addd5df68f3695f6138415fcae11358f09</code></td></tr><tr><td>seed2/adapter.pt</td><td><code>707644f12bc30846ab7b2b5c3cf8fd998d83ab2e9e0be1b14b0ed8a6804f834d</code></td></tr></tbody></table></div></details><p><a href="report-data.json">查看报告数据 JSON</a> · <a href="report-manifest.json">查看生成来源清单</a></p></section><footer>生成于 2026-12-01T16:39:57+00:00。无外部字体、图片或脚本依赖；图表以内嵌 SVG 提供。研究证据不等同于外部采用、合作或录用结果。</footer></main><script>document.getElementById("condition-filter").addEventListener("change",event=>{document.querySelectorAll("[data-filter-row]").forEach(row=>{row.hidden=event.target.value!=="all"&&row.dataset.filterRow!==event.target.value;});});</script></body></html>

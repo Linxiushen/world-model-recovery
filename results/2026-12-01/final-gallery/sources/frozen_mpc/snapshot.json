@@ -1,0 +1,18 @@
+{
+  "source_directory": "results/2026-12-01/final/frozen_mpc",
+  "snapshot_utc": "2026-12-01T15:39:49.876376+00:00",
+  "source_run_complete_at_snapshot": false,
+  "selected_seeds": [
+    10000,
+    10001,
+    10002
+  ],
+  "selected_conditions": [
+    "clean",
+    "block_shift",
+    "camera_shift"
+  ],
+  "recorded_episode_count_at_snapshot": 79,
+  "selected_trace_count": 9,
+  "selection": "predeclared first three tasks in all three conditions; independent of outcome"
+}

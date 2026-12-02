@@ -1,0 +1,25 @@
+{
+  "schema": "simulation_world_model_report_receipt_v1",
+  "complete": true,
+  "fixture_only": false,
+  "source_summary_sha256": "0b9e9fb21727eb8c5e375d116643a19fb046da54b3c930792a916032b3d973f5",
+  "renderer_source_sha256": "38404cb3f7b1127ae81a4181bd8f9f8a068cb54b2a3207da92477d529f8e1f61",
+  "demos": [
+    {
+      "label": "final-gallery",
+      "href": "demos/demo-1/index.html",
+      "split": "final_test",
+      "policy": "frozen_mpc / adapted_seed0 / residual_seed0",
+      "source_manifest_sha256": "19654f4efa7118f42a79503233a2333cfb643859d760f7be5860ca7826aa8da9"
+    }
+  ],
+  "outputs": {
+    "report.html": "f7233a44b1cd97ac4ea005a2167b280f5700c7aa03f68adeb5b5c76ce95d401b",
+    "report-data.json": "7f2916204ba419fd54026bba71dea89a393595dc9e80bb8848ab65498518a89b"
+  },
+  "transformations": [
+    "local path strings shortened for public display",
+    "metrics preserved",
+    "SVG plots rendered from training epoch JSON"
+  ]
+}

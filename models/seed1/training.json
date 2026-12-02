@@ -1,0 +1,244 @@
+{
+  "metadata": {
+    "base_checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+    "base_encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "base_identity": {
+      "checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+      "encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+      "source_revision": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+      "dino_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+      "frameskip": 5,
+      "num_hist": 3,
+      "image_size": 224
+    },
+    "attention_backend": "sdpa",
+    "train_cache_manifest_sha256": "3a06c6304e06ed0a728b95f5a15a43ef93a0777225e13052defb02ab0a080bae",
+    "validation_cache_manifest_sha256": "879599a499af0b03c0ebb993c0fca178350d579656e8dc83d258028eb89bb2fb",
+    "model_seed": 1,
+    "train_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "validation_seeds": [
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107
+    ],
+    "rank": 4,
+    "trainable_parameters": 235392,
+    "adapted_layers": [
+      "transformer.layers.0.0.to_qkv",
+      "transformer.layers.0.0.to_out.0",
+      "transformer.layers.0.1.net.1",
+      "transformer.layers.0.1.net.4",
+      "transformer.layers.1.0.to_qkv",
+      "transformer.layers.1.0.to_out.0",
+      "transformer.layers.1.1.net.1",
+      "transformer.layers.1.1.net.4",
+      "transformer.layers.2.0.to_qkv",
+      "transformer.layers.2.0.to_out.0",
+      "transformer.layers.2.1.net.1",
+      "transformer.layers.2.1.net.4",
+      "transformer.layers.3.0.to_qkv",
+      "transformer.layers.3.0.to_out.0",
+      "transformer.layers.3.1.net.1",
+      "transformer.layers.3.1.net.4",
+      "transformer.layers.4.0.to_qkv",
+      "transformer.layers.4.0.to_out.0",
+      "transformer.layers.4.1.net.1",
+      "transformer.layers.4.1.net.4",
+      "transformer.layers.5.0.to_qkv",
+      "transformer.layers.5.0.to_out.0",
+      "transformer.layers.5.1.net.1",
+      "transformer.layers.5.1.net.4"
+    ],
+    "training_windows": 2320,
+    "validation_windows": 464,
+    "excluded_exogenous_transitions": true,
+    "action_control_definitions": {
+      "version": "raw_zero_current_action_v2",
+      "true": "recorded executed actions for all history frames",
+      "shuffled": "replace only the current action chunk with a different validation window's chunk",
+      "no_action": "replace only the current raw action chunk with physical zero before normalization",
+      "legacy_pilot_note": "Pilot results produced before v2 labeled dataset-mean raw actions as no_action; those are mean-action controls, not physical zero-action controls."
+    },
+    "config": {
+      "train": "artifacts/cache/train",
+      "validation": "artifacts/cache/validation",
+      "out": "artifacts/adapter-seed1",
+      "seed": 1,
+      "epochs": 10,
+      "steps_per_epoch": 50,
+      "batch_size": 4,
+      "lr": 0.0002,
+      "rank": 4,
+      "device": "mps",
+      "attention_backend": "sdpa"
+    },
+    "selected_epoch": 10
+  },
+  "epochs": [
+    {
+      "epoch": 0,
+      "validation": {
+        "visual_mse": 0.09776403555036361,
+        "proprio_mse": 0.002443959017941309,
+        "moving_patch_mse": 0.24485618617096594
+      },
+      "elapsed_s": 9.765816458966583
+    },
+    {
+      "epoch": 1,
+      "train_loss": 0.09412033893167973,
+      "validation": {
+        "visual_mse": 0.09570179515164988,
+        "proprio_mse": 0.0019528839035862393,
+        "moving_patch_mse": 0.24277002944065065
+      },
+      "selected_epoch": 1,
+      "elapsed_s": 37.54088683379814
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.09824990272521973,
+      "validation": {
+        "visual_mse": 0.09453672302308781,
+        "proprio_mse": 0.0018796672301316997,
+        "moving_patch_mse": 0.24111737298040553
+      },
+      "selected_epoch": 2,
+      "elapsed_s": 79.32205920899287
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0880102589726448,
+      "validation": {
+        "visual_mse": 0.09413374978486963,
+        "proprio_mse": 0.0017976194376231056,
+        "moving_patch_mse": 0.23972983913624596
+      },
+      "selected_epoch": 3,
+      "elapsed_s": 132.85023637488484
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.08997806400060654,
+      "validation": {
+        "visual_mse": 0.0935457812317101,
+        "proprio_mse": 0.0018392291267289316,
+        "moving_patch_mse": 0.23866743595210899
+      },
+      "selected_epoch": 4,
+      "elapsed_s": 179.24647220876068
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.09181028209626675,
+      "validation": {
+        "visual_mse": 0.09304415512075327,
+        "proprio_mse": 0.0018211514299513636,
+        "moving_patch_mse": 0.23722171414932558
+      },
+      "selected_epoch": 5,
+      "elapsed_s": 224.23192499997094
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.09335518263280392,
+      "validation": {
+        "visual_mse": 0.09272948353840359,
+        "proprio_mse": 0.0017694568055676113,
+        "moving_patch_mse": 0.23667298974308731
+      },
+      "selected_epoch": 6,
+      "elapsed_s": 270.12501429161057
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.09065810211002827,
+      "validation": {
+        "visual_mse": 0.09234326002027454,
+        "proprio_mse": 0.001804058242786878,
+        "moving_patch_mse": 0.23579447643413884
+      },
+      "selected_epoch": 7,
+      "elapsed_s": 314.60032999981195
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.08334581144154071,
+      "validation": {
+        "visual_mse": 0.09236910262000586,
+        "proprio_mse": 0.001775144414860451,
+        "moving_patch_mse": 0.23501661207109434
+      },
+      "selected_epoch": 7,
+      "elapsed_s": 358.0916495840065
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.09281596951186658,
+      "validation": {
+        "visual_mse": 0.09249721947607809,
+        "proprio_mse": 0.0017773073453664155,
+        "moving_patch_mse": 0.23529652082200708
+      },
+      "selected_epoch": 7,
+      "elapsed_s": 403.3068305416964
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.09486189968883992,
+      "validation": {
+        "visual_mse": 0.09169399316808016,
+        "proprio_mse": 0.0018672613246210326,
+        "moving_patch_mse": 0.2339338898128862
+      },
+      "selected_epoch": 10,
+      "elapsed_s": 450.4130467916839
+    }
+  ]
+}

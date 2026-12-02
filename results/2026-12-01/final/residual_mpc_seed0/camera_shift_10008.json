@@ -1,0 +1,98 @@
+[
+  {
+    "step": 5,
+    "prediction_step": 5,
+    "predicted_goal_cost": 0.14091917872428894,
+    "prediction_error": 1.018300175666809,
+    "alarm": true,
+    "planning_s": 0.3487038337625563,
+    "success": false,
+    "applied_actions": [
+      [
+        0.11963111907243729,
+        0.023653380572795868
+      ],
+      [
+        0.0806577131152153,
+        0.05678359419107437
+      ],
+      [
+        0.1272989958524704,
+        0.06269242614507675
+      ],
+      [
+        0.0860680565237999,
+        0.11418690532445908
+      ],
+      [
+        0.12385817617177963,
+        0.0568624809384346
+      ]
+    ],
+    "disturbance_event": {
+      "kind": "camera_shift",
+      "step": 265,
+      "offset": [
+        4.0,
+        0.0
+      ]
+    },
+    "position_error": 84.05023956298828,
+    "angle_error": 0.36258625984191895,
+    "coverage": 0.0
+  },
+  {
+    "step": 10,
+    "prediction_step": 10,
+    "predicted_goal_cost": 0.24535676836967468,
+    "prediction_error": 0.6570585370063782,
+    "alarm": false,
+    "planning_s": 0.2520052082836628,
+    "success": false,
+    "applied_actions": [
+      [
+        0.25282713770866394,
+        0.08641187101602554
+      ],
+      [
+        0.29681986570358276,
+        0.12436966598033905
+      ],
+      [
+        0.2675773501396179,
+        0.12834155559539795
+      ],
+      [
+        0.322799414396286,
+        0.06948529183864594
+      ],
+      [
+        0.2865298092365265,
+        0.08076465129852295
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 26.313114166259766,
+    "angle_error": 0.03135848045349121,
+    "coverage": 0.0
+  },
+  {
+    "step": 11,
+    "prediction_step": 15,
+    "predicted_goal_cost": 0.26176807284355164,
+    "prediction_error": null,
+    "alarm": false,
+    "planning_s": 0.644730624742806,
+    "success": true,
+    "applied_actions": [
+      [
+        0.1811496615409851,
+        0.051086895167827606
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 17.132099151611328,
+    "angle_error": 0.00781702995300293,
+    "coverage": 0.0
+  }
+]

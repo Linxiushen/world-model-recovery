@@ -1,0 +1,479 @@
+{
+  "diagnostic_failures": [
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10009,
+      "condition": "clean",
+      "split": "final_test",
+      "assigned": true,
+      "recorded_primary_success": false,
+      "recorded_primary_steps": 75,
+      "replay_verified": false,
+      "hold": null,
+      "mismatches": [
+        {
+          "field": "row[5].coverage",
+          "expected": 0.2993752356745797,
+          "actual": 0.29937523567457974
+        },
+        {
+          "field": "row[6].coverage",
+          "expected": 0.3000594861090483,
+          "actual": 0.30005948610904837
+        }
+      ],
+      "status": "replay_mismatch",
+      "first_hit_step": null,
+      "capture_available": false,
+      "original_full_state_checksum_available": false,
+      "checks": 326,
+      "rgb_frames_checked": 0
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10013,
+      "condition": "block_shift",
+      "split": "final_test",
+      "assigned": true,
+      "recorded_primary_success": false,
+      "recorded_primary_steps": 75,
+      "replay_verified": false,
+      "hold": null,
+      "mismatches": [
+        {
+          "field": "row[0].coverage",
+          "expected": 0.37397188123235114,
+          "actual": 0.37397188123235103
+        }
+      ],
+      "status": "replay_mismatch",
+      "first_hit_step": null,
+      "capture_available": false,
+      "original_full_state_checksum_available": false,
+      "checks": 326,
+      "rgb_frames_checked": 0
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10015,
+      "condition": "clean",
+      "split": "final_test",
+      "assigned": true,
+      "recorded_primary_success": true,
+      "recorded_primary_steps": 12,
+      "replay_verified": false,
+      "hold": null,
+      "mismatches": [
+        {
+          "field": "row[2].coverage",
+          "expected": 0.09131327724697666,
+          "actual": 0.09131327724697665
+        },
+        {
+          "field": "episode.final_coverage",
+          "expected": 0.09131327724697666,
+          "actual": 0.09131327724697665
+        },
+        {
+          "field": "episode.max_coverage",
+          "expected": 0.09131327724697666,
+          "actual": 0.09131327724697665
+        }
+      ],
+      "status": "replay_mismatch",
+      "first_hit_step": 12,
+      "capture_available": false,
+      "original_full_state_checksum_available": false,
+      "checks": 65,
+      "rgb_frames_checked": 0
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10016,
+      "condition": "camera_shift",
+      "split": "final_test",
+      "assigned": true,
+      "recorded_primary_success": true,
+      "recorded_primary_steps": 45,
+      "replay_verified": false,
+      "hold": null,
+      "mismatches": [
+        {
+          "field": "row[1].coverage",
+          "expected": 0.10717765296901158,
+          "actual": 0.10717765296901159
+        }
+      ],
+      "status": "replay_mismatch",
+      "first_hit_step": 45,
+      "capture_available": false,
+      "original_full_state_checksum_available": false,
+      "checks": 200,
+      "rgb_frames_checked": 0
+    }
+  ],
+  "recorded_primary_failures": [
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10001,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10001,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10001,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10002,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10003,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10004,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10005,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10006,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10006,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10006,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10008,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10009,
+      "condition": "clean",
+      "status": "replay_mismatch"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10009,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10009,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10010,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10011,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10011,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10013,
+      "condition": "block_shift",
+      "status": "replay_mismatch"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10015,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10016,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10017,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10017,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10017,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10018,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10018,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10019,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10020,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10020,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10020,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10021,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10021,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10023,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10023,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10023,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10024,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10024,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10024,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10025,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10026,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10026,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10027,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10028,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10028,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "seed": 10029,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    }
+  ],
+  "input_mutations": [],
+  "run_errors": []
+}

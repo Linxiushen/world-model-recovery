@@ -1,0 +1,9 @@
+{
+  "lora_rank": 2,
+  "lora_output_max_abs": 1.6987323760986328e-05,
+  "input_gradient_max_abs": 1.2951204553246498e-09,
+  "lora_gradient_max_abs": 7.130438461899757e-10,
+  "future_frame_influence_on_first_frame_max_abs": 0.0,
+  "training_with_nonzero_dropout_gradients_finite": true,
+  "training_dropout_note": "SDPA preserves probability and train/eval semantics, not identical RNG masks to the unfused implementation"
+}

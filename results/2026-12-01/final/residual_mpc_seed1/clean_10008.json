@@ -1,0 +1,91 @@
+[
+  {
+    "step": 5,
+    "prediction_step": 5,
+    "predicted_goal_cost": 0.17692378163337708,
+    "prediction_error": 0.040977295488119125,
+    "alarm": false,
+    "planning_s": 0.39092504186555743,
+    "success": false,
+    "applied_actions": [
+      [
+        0.11963111907243729,
+        0.023653380572795868
+      ],
+      [
+        0.0806577131152153,
+        0.05678359419107437
+      ],
+      [
+        0.1272989958524704,
+        0.06269242614507675
+      ],
+      [
+        0.0860680565237999,
+        0.11418690532445908
+      ],
+      [
+        0.12385817617177963,
+        0.0568624809384346
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 84.05023956298828,
+    "angle_error": 0.36258625984191895,
+    "coverage": 0.0
+  },
+  {
+    "step": 10,
+    "prediction_step": 10,
+    "predicted_goal_cost": 0.12245278060436249,
+    "prediction_error": 0.05794191733002663,
+    "alarm": false,
+    "planning_s": 0.7381414170376956,
+    "success": false,
+    "applied_actions": [
+      [
+        0.33228108286857605,
+        0.1044250875711441
+      ],
+      [
+        0.32103869318962097,
+        0.11879826337099075
+      ],
+      [
+        0.281249463558197,
+        0.0970107764005661
+      ],
+      [
+        0.26705339550971985,
+        0.11851576715707779
+      ],
+      [
+        0.2898337244987488,
+        0.15015318989753723
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 21.121397018432617,
+    "angle_error": 0.01836252212524414,
+    "coverage": 0.0
+  },
+  {
+    "step": 11,
+    "prediction_step": 15,
+    "predicted_goal_cost": 0.0710073933005333,
+    "prediction_error": null,
+    "alarm": false,
+    "planning_s": 0.6534691662527621,
+    "success": true,
+    "applied_actions": [
+      [
+        0.07533983141183853,
+        -0.07867027074098587
+      ]
+    ],
+    "disturbance_event": null,
+    "position_error": 16.93998908996582,
+    "angle_error": 0.006867170333862305,
+    "coverage": 0.0
+  }
+]

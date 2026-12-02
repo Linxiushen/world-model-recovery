@@ -1,0 +1,79 @@
+{
+  "schema": "world_model_final_report_qa_v1",
+  "complete": true,
+  "checked_utc": "2026-12-01T16:49:56.720141+00:00",
+  "report_html_sha256": "3c5062a38b7fbbc1be11a480ef3ba19c18335a3301ca6f5e7981c296b0b4dd80",
+  "base_builder_exit_code": 0,
+  "base_builder_complete": true,
+  "base_builder_diagnostics": 0,
+  "base_report_data_unchanged": true,
+  "base_html_and_manifest_preserved": true,
+  "frozen_build_report_and_render_demo_unchanged": true,
+  "results_snapshot_matches_root": true,
+  "desktop": {
+    "viewport": [
+      1230,
+      788
+    ],
+    "body_scroll_width": 1230,
+    "headings_and_conclusion_readable": true,
+    "formal_figures_loaded": 2,
+    "figure_natural_widths": [
+      2340,
+      2340
+    ],
+    "stability_appendix_visually_checked": true,
+    "camera_filter_visible_comparison_rows": 6
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "body_scroll_width": 390,
+    "gallery_scroll_width": 390,
+    "no_document_horizontal_overflow": true,
+    "table_view_width": 328,
+    "table_content_width": 680,
+    "keyboard_horizontal_scroll_reached_px": 120,
+    "scroll_hint_added": true,
+    "gallery_selection_checked": "residual_seed0/camera_shift_10002",
+    "gallery_partial_endpoint": "Forecast t=20 / Actual t=18; no comparable residual",
+    "temporary_viewport_reset": true
+  },
+  "links_and_downloads": {
+    "http_receipt": "http-link-download-qa.json",
+    "unique_http_downloads": 182,
+    "all_http_status_200": true,
+    "downloaded_bytes_match_local_sha256": true,
+    "fixed_replay_pages": 27,
+    "all_gallery_sources_and_outputs_reachable": true,
+    "browser_download_helper": "Timed out; no browser Save As receipt claimed. Actual HTTP GET downloads were independently verified."
+  },
+  "statistics_display": {
+    "alarm_direct_comparisons": 9,
+    "all_alarm_bootstrap_intervals_include_zero": true,
+    "camera_regression_disclosed": true,
+    "strict_replay_unknown_count": 13,
+    "strict_replay_max_abs_difference": 2.220446049250313e-16,
+    "hold_measured": 291,
+    "hold_failures": 4,
+    "distinct_hold_failure_environment_seeds": 2,
+    "primary_labels_unchanged": true
+  },
+  "screenshots": {
+    "captured_and_visually_reviewed": true,
+    "standalone_files_saved": false,
+    "views": [
+      "desktop lead",
+      "desktop official figure",
+      "desktop stability",
+      "mobile lead",
+      "mobile alarm table",
+      "mobile gallery",
+      "mobile partial endpoint"
+    ]
+  },
+  "browser_console_observation": "Browser logged Access to storage is not allowed from this context. Report/gallery scripts contain no localStorage, sessionStorage or indexedDB calls; tested rendering and controls worked. The browser-context message is retained without claiming an empty console.",
+  "limit": "UI and evidence-delivery QA; not a new model-quality experiment or evidence of external adoption."
+}

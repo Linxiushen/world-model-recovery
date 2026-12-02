@@ -1,0 +1,72 @@
+{
+  "schema": "publication_path_normalization_v1",
+  "complete": true,
+  "source_commit": "8445adefa135e662efbdd97d432ece667d05d277",
+  "scope": "Public distribution derivatives only. Original local review archive remains unchanged. Control source, freeze, task/model/calibration files and original per-episode results are unchanged.",
+  "changed_summaries": [
+    {
+      "file": "results/2026-12-01/final/summary/summary.json",
+      "original_sha256": "0b9e9fb21727eb8c5e375d116643a19fb046da54b3c930792a916032b3d973f5",
+      "public_sha256": "3f9dab7d4b61accc42b18bdc2c2e302e43fafce54b509d147188346d0cbf9c26",
+      "changed_json_fields": [
+        "/runs/0/directory",
+        "/runs/1/directory",
+        "/runs/2/directory",
+        "/runs/3/directory",
+        "/runs/4/directory",
+        "/runs/5/directory",
+        "/runs/6/directory",
+        "/runs/7/directory"
+      ],
+      "change": "Run-directory metadata converted to project-relative paths; every other JSON value unchanged."
+    },
+    {
+      "file": "results/2026-12-01/alarm-ablation/summary.json",
+      "original_sha256": "843acc489c11365d8a9fb44d81251b0abc83be0b1c62cacfcb70aa59cb0cfb7e",
+      "public_sha256": "06e2e52700d8a23bb92d25761dd6ef432ed8f5ef1beb5404487dd8c9efd870d9",
+      "changed_json_fields": [
+        "/runs/0/directory",
+        "/runs/1/directory",
+        "/runs/2/directory",
+        "/runs/3/directory",
+        "/runs/4/directory",
+        "/runs/5/directory"
+      ],
+      "change": "Run-directory metadata converted to project-relative paths; every other JSON value unchanged."
+    },
+    {
+      "file": "results/2026-12-01/report/evidence/primary-summary.json",
+      "original_sha256": "0b9e9fb21727eb8c5e375d116643a19fb046da54b3c930792a916032b3d973f5",
+      "public_sha256": "3f9dab7d4b61accc42b18bdc2c2e302e43fafce54b509d147188346d0cbf9c26",
+      "changed_json_fields": [
+        "/runs/0/directory",
+        "/runs/1/directory",
+        "/runs/2/directory",
+        "/runs/3/directory",
+        "/runs/4/directory",
+        "/runs/5/directory",
+        "/runs/6/directory",
+        "/runs/7/directory"
+      ],
+      "change": "Run-directory metadata converted to project-relative paths; every other JSON value unchanged."
+    },
+    {
+      "file": "results/2026-12-01/report/evidence/alarm-ablation-summary.json",
+      "original_sha256": "843acc489c11365d8a9fb44d81251b0abc83be0b1c62cacfcb70aa59cb0cfb7e",
+      "public_sha256": "06e2e52700d8a23bb92d25761dd6ef432ed8f5ef1beb5404487dd8c9efd870d9",
+      "changed_json_fields": [
+        "/runs/0/directory",
+        "/runs/1/directory",
+        "/runs/2/directory",
+        "/runs/3/directory",
+        "/runs/4/directory",
+        "/runs/5/directory"
+      ],
+      "change": "Run-directory metadata converted to project-relative paths; every other JSON value unchanged."
+    }
+  ],
+  "original_report_html_sha256": "3c5062a38b7fbbc1be11a480ef3ba19c18335a3301ca6f5e7981c296b0b4dd80",
+  "original_report_manifest_sha256": "93c36db7df6daf36ec4d25ef8c91daa6cb12426804a92f9692c6a3b07c230ade",
+  "qa_scope": "Original interaction/layout/download QA retained; this subsequent artifact-only change normalizes summary directory metadata and adds an explanatory footer and README note.",
+  "original_input_hash_interpretation": "Base-builder and original QA receipts preserve the hashes of the inputs actually checked. The mapping above explains the corresponding public summary bytes; package/report output manifests bind current distributed bytes."
+}

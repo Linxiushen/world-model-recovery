@@ -1,0 +1,9 @@
+test_cpu_construction_forward_and_backward (test_attention_device_portability.AttentionDevicePortabilityTests.test_cpu_construction_forward_and_backward) ... ok
+test_mask_follows_module_dtype_and_device (test_attention_device_portability.AttentionDevicePortabilityTests.test_mask_follows_module_dtype_and_device) ... ok
+test_mask_keeps_frame_level_causality (test_attention_device_portability.AttentionDevicePortabilityTests.test_mask_keeps_frame_level_causality) ... ok
+test_nonpersistent_mask_preserves_state_dict_contract (test_attention_device_portability.AttentionDevicePortabilityTests.test_nonpersistent_mask_preserves_state_dict_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.053s
+
+OK

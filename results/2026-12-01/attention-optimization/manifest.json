@@ -1,0 +1,26 @@
+{
+  "schema": "sdpa_equivalence_and_timing_v1",
+  "date": "2026-12-01",
+  "hardware": "Apple M5",
+  "scope": "real official PushT predictor; random latent inputs; numerical and local throughput checks, not task quality",
+  "commands": {
+    "cpu": "python -m integrations.dino_wm.attention_probe --device cpu --out output.json",
+    "mps": "python -m integrations.dino_wm.attention_probe --device mps --out output.json"
+  },
+  "probe_rng_seeds": {
+    "gradient": 91,
+    "throughput": 19
+  },
+  "files_sha256": {
+    "initial_cpu_mps_probe.json": "b03ed9712185995fc01ada1875a13ae5eb2a72115f7e987a44221a062609266b",
+    "initial_gradient_probe.json": "641632e49a292c3ee641a62f819b0bb11a1d95d70f5d085e37a7d46f1ee79ac1",
+    "reproduced_cpu_probe.json": "370b62b877af264ea1f3fe2f221968ee3d98fc819c88b9bfe7bde7ce624cc956"
+  },
+  "implementation_sha256": "0f1158c2ef9a2bfee64258dc4eff54ee82bc874cfe5d56cbcd17bf49a4df83da",
+  "reproduction_script_sha256": "c64676a6ccb0e5ee52cd93474acbc221f97bf81ecc37a9ea72483b4578975a6b",
+  "limitations": [
+    "dropout RNG masks may differ between fused and explicit implementations",
+    "microbenchmark order was upstream then SDPA; no thermal-performance guarantee",
+    "no claim of improved task success from the numerical implementation change"
+  ]
+}

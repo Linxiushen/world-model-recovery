@@ -1,0 +1,645 @@
+{
+  "schema": "posthoc_first_hit_stability_collection_v1",
+  "label": "final",
+  "complete": true,
+  "final_integrity_verified": true,
+  "created_utc": "2026-12-01T16:38:23.559316+00:00",
+  "freeze_sha256": "f86712e802a5f570521ad5016a9f1b096c5501683ce2c4cce5be4e0af1467296",
+  "expected_assigned": 630,
+  "processed_assigned": 630,
+  "pending_runs": [],
+  "processing_error": null,
+  "diagnostic_unknown_or_mismatch": 13,
+  "run_errors": [],
+  "inputs_unchanged": true,
+  "groups": [
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed0",
+      "policy": "adapted_mpc",
+      "model_seed": 0,
+      "condition": "block_shift",
+      "assigned": 30,
+      "recorded_primary_successes": 5,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 28,
+      "replay_verified_successes": 5,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 2,
+      "hold_all20_count": 5,
+      "hold_final20_count": 5,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 5,
+        "final20": 5,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 5,
+        "not_primary_success": 23,
+        "replay_mismatch": 2
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed0",
+      "policy": "adapted_mpc",
+      "model_seed": 0,
+      "condition": "camera_shift",
+      "assigned": 30,
+      "recorded_primary_successes": 18,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 29,
+      "replay_verified_successes": 18,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 1,
+      "hold_all20_count": 17,
+      "hold_final20_count": 17,
+      "conditional_all20_retention": 0.9444444444444444,
+      "conditional_final20_retention": 0.9444444444444444,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 17,
+        "final20": 17,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 18,
+        "not_primary_success": 11,
+        "replay_mismatch": 1
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed0",
+      "policy": "adapted_mpc",
+      "model_seed": 0,
+      "condition": "clean",
+      "assigned": 30,
+      "recorded_primary_successes": 19,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 29,
+      "replay_verified_successes": 18,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 1,
+      "hold_all20_count": 18,
+      "hold_final20_count": 18,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 18,
+        "final20": 18,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 18,
+        "not_primary_success": 11,
+        "replay_mismatch": 1
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "condition": "block_shift",
+      "assigned": 30,
+      "recorded_primary_successes": 5,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 28,
+      "replay_verified_successes": 5,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 2,
+      "hold_all20_count": 4,
+      "hold_final20_count": 4,
+      "conditional_all20_retention": 0.8,
+      "conditional_final20_retention": 0.8,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 4,
+        "final20": 4,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 5,
+        "not_primary_success": 23,
+        "replay_mismatch": 2
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "condition": "camera_shift",
+      "assigned": 30,
+      "recorded_primary_successes": 18,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 30,
+      "replay_verified_successes": 18,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 0,
+      "hold_all20_count": 17,
+      "hold_final20_count": 17,
+      "conditional_all20_retention": 0.9444444444444444,
+      "conditional_final20_retention": 0.9444444444444444,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 17,
+        "final20": 17,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 18,
+        "not_primary_success": 12
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "condition": "clean",
+      "assigned": 30,
+      "recorded_primary_successes": 19,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 30,
+      "replay_verified_successes": 19,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 0,
+      "hold_all20_count": 19,
+      "hold_final20_count": 19,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 19,
+        "final20": 19,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 19,
+        "not_primary_success": 11
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed2",
+      "policy": "adapted_mpc",
+      "model_seed": 2,
+      "condition": "block_shift",
+      "assigned": 30,
+      "recorded_primary_successes": 5,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 30,
+      "replay_verified_successes": 5,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 0,
+      "hold_all20_count": 4,
+      "hold_final20_count": 4,
+      "conditional_all20_retention": 0.8,
+      "conditional_final20_retention": 0.8,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 4,
+        "final20": 4,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 5,
+        "not_primary_success": 25
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed2",
+      "policy": "adapted_mpc",
+      "model_seed": 2,
+      "condition": "camera_shift",
+      "assigned": 30,
+      "recorded_primary_successes": 18,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 30,
+      "replay_verified_successes": 18,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 0,
+      "hold_all20_count": 18,
+      "hold_final20_count": 18,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 18,
+        "final20": 18,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 18,
+        "not_primary_success": 12
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed2",
+      "policy": "adapted_mpc",
+      "model_seed": 2,
+      "condition": "clean",
+      "assigned": 30,
+      "recorded_primary_successes": 19,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 30,
+      "replay_verified_successes": 19,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 0,
+      "hold_all20_count": 19,
+      "hold_final20_count": 19,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 19,
+        "final20": 19,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 19,
+        "not_primary_success": 11
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/frozen_mpc",
+      "policy": "frozen_mpc",
+      "model_seed": null,
+      "condition": "block_shift",
+      "assigned": 30,
+      "recorded_primary_successes": 4,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 29,
+      "replay_verified_successes": 4,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 1,
+      "hold_all20_count": 4,
+      "hold_final20_count": 4,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 4,
+        "final20": 4,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 4,
+        "not_primary_success": 25,
+        "replay_mismatch": 1
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/frozen_mpc",
+      "policy": "frozen_mpc",
+      "model_seed": null,
+      "condition": "camera_shift",
+      "assigned": 30,
+      "recorded_primary_successes": 22,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 30,
+      "replay_verified_successes": 22,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 0,
+      "hold_all20_count": 22,
+      "hold_final20_count": 22,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 22,
+        "final20": 22,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 22,
+        "not_primary_success": 8
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/frozen_mpc",
+      "policy": "frozen_mpc",
+      "model_seed": null,
+      "condition": "clean",
+      "assigned": 30,
+      "recorded_primary_successes": 19,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 30,
+      "replay_verified_successes": 19,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 0,
+      "hold_all20_count": 19,
+      "hold_final20_count": 19,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 19,
+        "final20": 19,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 19,
+        "not_primary_success": 11
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "condition": "block_shift",
+      "assigned": 30,
+      "recorded_primary_successes": 7,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 29,
+      "replay_verified_successes": 7,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 1,
+      "hold_all20_count": 7,
+      "hold_final20_count": 7,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 7,
+        "final20": 7,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 7,
+        "not_primary_success": 22,
+        "replay_mismatch": 1
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "condition": "camera_shift",
+      "assigned": 30,
+      "recorded_primary_successes": 19,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 29,
+      "replay_verified_successes": 18,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 1,
+      "hold_all20_count": 18,
+      "hold_final20_count": 18,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 18,
+        "final20": 18,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 18,
+        "not_primary_success": 11,
+        "replay_mismatch": 1
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed0",
+      "policy": "residual_mpc",
+      "model_seed": 0,
+      "condition": "clean",
+      "assigned": 30,
+      "recorded_primary_successes": 20,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 28,
+      "replay_verified_successes": 19,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 2,
+      "hold_all20_count": 19,
+      "hold_final20_count": 19,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 19,
+        "final20": 19,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 19,
+        "not_primary_success": 9,
+        "replay_mismatch": 2
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed1",
+      "policy": "residual_mpc",
+      "model_seed": 1,
+      "condition": "block_shift",
+      "assigned": 30,
+      "recorded_primary_successes": 5,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 29,
+      "replay_verified_successes": 5,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 1,
+      "hold_all20_count": 5,
+      "hold_final20_count": 5,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 5,
+        "final20": 5,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 5,
+        "not_primary_success": 24,
+        "replay_mismatch": 1
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed1",
+      "policy": "residual_mpc",
+      "model_seed": 1,
+      "condition": "camera_shift",
+      "assigned": 30,
+      "recorded_primary_successes": 16,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 30,
+      "replay_verified_successes": 16,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 0,
+      "hold_all20_count": 16,
+      "hold_final20_count": 16,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 16,
+        "final20": 16,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 16,
+        "not_primary_success": 14
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed1",
+      "policy": "residual_mpc",
+      "model_seed": 1,
+      "condition": "clean",
+      "assigned": 30,
+      "recorded_primary_successes": 18,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 30,
+      "replay_verified_successes": 18,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 0,
+      "hold_all20_count": 18,
+      "hold_final20_count": 18,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 18,
+        "final20": 18,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 18,
+        "not_primary_success": 12
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed2",
+      "policy": "residual_mpc",
+      "model_seed": 2,
+      "condition": "block_shift",
+      "assigned": 30,
+      "recorded_primary_successes": 4,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 29,
+      "replay_verified_successes": 4,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 1,
+      "hold_all20_count": 4,
+      "hold_final20_count": 4,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 4,
+        "final20": 4,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 4,
+        "not_primary_success": 25,
+        "replay_mismatch": 1
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed2",
+      "policy": "residual_mpc",
+      "model_seed": 2,
+      "condition": "camera_shift",
+      "assigned": 30,
+      "recorded_primary_successes": 16,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 30,
+      "replay_verified_successes": 16,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 0,
+      "hold_all20_count": 16,
+      "hold_final20_count": 16,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 16,
+        "final20": 16,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 16,
+        "not_primary_success": 14
+      }
+    },
+    {
+      "run": "results/2026-12-01/final/residual_mpc_seed2",
+      "policy": "residual_mpc",
+      "model_seed": 2,
+      "condition": "clean",
+      "assigned": 30,
+      "recorded_primary_successes": 18,
+      "recorded_primary_unknown": 0,
+      "replay_verified_episodes": 30,
+      "replay_verified_successes": 18,
+      "excluded_no_action_trace": 0,
+      "diagnostic_unknown_or_mismatch": 0,
+      "hold_all20_count": 18,
+      "hold_final20_count": 18,
+      "conditional_all20_retention": 1.0,
+      "conditional_final20_retention": 1.0,
+      "observed_retained_first_hits_over_assigned": {
+        "all20": 18,
+        "final20": 18,
+        "assigned": 30
+      },
+      "status_counts": {
+        "hold_measured": 18,
+        "not_primary_success": 12
+      }
+    }
+  ],
+  "diagnostic_versions": [
+    {
+      "run": "adapted_mpc_seed0",
+      "diagnostic_output": "results/2026-12-01/posthoc-stability/adapted_mpc_seed0",
+      "diagnostic_source_sha256": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773",
+      "receipt_sha256": "05fc9de02ada2e4f2b28c5442008c25fc04eebc5c41407978842237d7a3e2614",
+      "provenance_audit_sha256": "3b4a80bd22c682583168cc8637aa92ff29e3c33cda7d9e27e550a7c5ce4198ca"
+    },
+    {
+      "run": "adapted_mpc_seed1",
+      "diagnostic_output": "results/2026-12-01/posthoc-stability/adapted_mpc_seed1",
+      "diagnostic_source_sha256": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773",
+      "receipt_sha256": "073af8841f204220e3ee0412a78eb078cceaf7e23c69f9e11c2535f8432780fd",
+      "provenance_audit_sha256": "4c23700fe50db112c75702077a02130d3480b3bd903cf6c3113ef0d34e0161db"
+    },
+    {
+      "run": "adapted_mpc_seed2",
+      "diagnostic_output": "results/2026-12-01/posthoc-stability/adapted_mpc_seed2",
+      "diagnostic_source_sha256": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773",
+      "receipt_sha256": "1c7c3bc324c6090100d85f8999a423662037002f542f7d551267ef0173c07274",
+      "provenance_audit_sha256": "95e256b4db3352de7d6bd36edd650de1337637ea87c6c7e956d8de4b041858f5"
+    },
+    {
+      "run": "frozen_mpc",
+      "diagnostic_output": "results/2026-12-01/posthoc-stability/frozen_mpc",
+      "diagnostic_source_sha256": "116103c8ad1812ee0772efd29dba0b6efd94420c4ac0f5910fe89e1f145eb5a2",
+      "receipt_sha256": "39cea258bb3fa3e21f3f19186e880227b55f1149b5bc6b30502f7d1842a57a0a",
+      "provenance_audit_sha256": "5ad411184ba827e3060bd635429d56d8b7057eec5394119742189ad889e5325b"
+    },
+    {
+      "run": "residual_mpc_seed0",
+      "diagnostic_output": "results/2026-12-01/posthoc-stability/residual_mpc_seed0",
+      "diagnostic_source_sha256": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773",
+      "receipt_sha256": "e28d3d51242ce9e7ef29512751e2ebf97a610e220586d58718751923a5f9f7f5",
+      "provenance_audit_sha256": "dd14c99aa3e4c7d2215ca9fda1058a450d863aedb59f7eb79ed1b099e846df3a"
+    },
+    {
+      "run": "residual_mpc_seed1",
+      "diagnostic_output": "results/2026-12-01/posthoc-stability/residual_mpc_seed1",
+      "diagnostic_source_sha256": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773",
+      "receipt_sha256": "da7b4e9b601747b83c916eb9deb3dd7edd2140f666852f83d5dd083860a8b1e1",
+      "provenance_audit_sha256": "e2fe6c55d2d6960d6069c8739ebdfcdf7c80e9007613780ecdd48e0270e83dd2"
+    },
+    {
+      "run": "residual_mpc_seed2",
+      "diagnostic_output": "results/2026-12-01/posthoc-stability/residual_mpc_seed2",
+      "diagnostic_source_sha256": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773",
+      "receipt_sha256": "3cdec57fcd69a78b02c64f7d6a1ab5aa3601801551b3d934c59143b738d9a709",
+      "provenance_audit_sha256": "fea3a5530fa3827afb3a2b16138ac119ccf3816a70b79da7ab6beac4345fb637"
+    }
+  ],
+  "limitations": [
+    "Post-hoc descriptive diagnostic; primary first-hit labels and rates are unchanged.",
+    "Ground truth verifies first hit and defines hold start; visual recognition or oracle-free stopping is not tested.",
+    "Zero relative action retargets the current pusher position each microstep through PD control; it is not zero force or a fixed absolute hold.",
+    "Conditional retention uses policy-specific successful subsets and is not a causal policy comparison.",
+    "No original full simulator snapshots were stored; exact saved telemetry and available RGB checks are not full-state checksums.",
+    "The unexecuted CEM chunk and original policy continuation are not evaluated.",
+    "pusher_servo is excluded from recorded-action replay because it did not save action traces.",
+    "Unknown/mismatched cases remain explicit; an observed retained-hit count over assigned cases is not a complete stability rate when unknowns exist."
+  ],
+  "version_note": "The first frozen_mpc analysis used the archived initial implementation; later versions strengthened identity/JSONL audit only. Existing episodes were not rerun or relabeled and their strict mismatches are retained.",
+  "excluded_policy": {
+    "policy": "pusher_servo",
+    "reason": "no saved action traces",
+    "not_in_learned_assigned_count": true
+  },
+  "collection_output_hashes": {
+    "collection-episodes.jsonl": "44a5a482f9eee9dffbf9357de71849efadf946d154f55f72905c379abacbda2c",
+    "collection-failures.json": "f5b8b5b5947643e009131c24e7f0c8cf3f2292e1f534591d51c7c1010c109f69",
+    "COLLECTION_REPORT.md": "9a3f0c1ecf1fa9b1cac87ad0c776360f09773b3f2a65d53b08783f4c927e57b8"
+  }
+}

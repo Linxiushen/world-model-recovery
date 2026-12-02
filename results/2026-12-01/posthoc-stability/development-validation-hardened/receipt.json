@@ -1,0 +1,408 @@
+{
+  "schema": "posthoc_first_hit_stability_v1",
+  "complete": true,
+  "label": "development",
+  "created_utc": "2026-12-01T15:55:08.903150+00:00",
+  "freeze_sha256": "f86712e802a5f570521ad5016a9f1b096c5501683ce2c4cce5be4e0af1467296",
+  "analysis_written_after_freeze": true,
+  "diagnostic_source_sha256": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773",
+  "diagnostic_source_hashes": {
+    "contributions/posthoc-stability/collect.py": "7491cc2da92736298bf158c52a1c4f045259a8497095703dc1ba71b52183bb4e",
+    "contributions/posthoc-stability/diagnose.py": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773",
+    "contributions/posthoc-stability/test_collect.py": "702676e5d78168760ab4ead7fd39eb8d2de3b743a1d8f35db826dadec5f328fe",
+    "contributions/posthoc-stability/test_diagnose.py": "d76025c5b217b931ef333d99805ed7848a896dc718739ea11fcf91ee8e8bce7a"
+  },
+  "device": "cpu",
+  "models_loaded": false,
+  "hold_steps": 20,
+  "equality": "exact_saved_scalar_and_available_rgb",
+  "runs": [
+    {
+      "path": "artifacts/dev-residual-fp16",
+      "config_freeze_sha256": null,
+      "assigned": 9
+    }
+  ],
+  "runtime": {
+    "python": "3.12.14 (main, Sep  1 2026, 14:09:38) [Clang 22.1.3 ]",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "packages": {
+      "numpy": "2.5.5",
+      "pymunk": "6.8.0",
+      "pygame": "2.6.1",
+      "shapely": "2.2.0",
+      "opencv-python-headless": "4.14.0.94",
+      "gym": "0.26.2",
+      "torch": "2.15.0",
+      "scikit-image": "0.26.0"
+    }
+  },
+  "limitations": [
+    "Post-hoc descriptive diagnostic; primary first-hit labels and rates are unchanged.",
+    "Ground truth verifies first hit and defines hold start; visual recognition or oracle-free stopping is not tested.",
+    "Zero relative action retargets the current pusher position each microstep through PD control; it is not zero force or a fixed absolute hold.",
+    "Conditional retention uses policy-specific successful subsets and is not a causal policy comparison.",
+    "No original full simulator snapshots were stored; exact saved telemetry and available RGB checks are not full-state checksums.",
+    "The unexecuted CEM chunk and original policy continuation are not evaluated.",
+    "pusher_servo is excluded from recorded-action replay because it did not save action traces.",
+    "Unknown/mismatched cases remain explicit; an observed retained-hit count over assigned cases is not a complete stability rate when unknowns exist."
+  ],
+  "input_hashes": {
+    "results/2026-12-01/experiment-freeze.json": {
+      "exists": true,
+      "sha256": "f86712e802a5f570521ad5016a9f1b096c5501683ce2c4cce5be4e0af1467296",
+      "bytes": 27136
+    },
+    ".cache/dino_wm/datasets/img_transforms.py": {
+      "exists": true,
+      "sha256": "973ab63f5ff29ef371bb4ec0a6bff81f903c8a8bea7eaac14d62c9dace477c57",
+      "bytes": 282
+    },
+    ".cache/dino_wm/datasets/pusht_dset.py": {
+      "exists": true,
+      "sha256": "7e630c07f34f83ed06d6ccd558d189679ab7869a4cd817ad0199d151ffe939e7",
+      "bytes": 6375
+    },
+    ".cache/dino_wm/env/pusht/pusht_env.py": {
+      "exists": true,
+      "sha256": "1aaac87d49b619eed2370297d5393cd3e22e22f08bbfb2870ee1422e86ef4c3a",
+      "bytes": 43907
+    },
+    ".cache/dino_wm/models/dino.py": {
+      "exists": true,
+      "sha256": "acd6a5d9c52704fe3cac2afd867104460fa10abda96fbd70c7816bc93c7eaad8",
+      "bytes": 883
+    },
+    ".cache/dino_wm/models/proprio.py": {
+      "exists": true,
+      "sha256": "b0f7c761c45a6a889dc51f6d9cf4539480d1a0bd2bd200ad44c4b9373a573c72",
+      "bytes": 2131
+    },
+    ".cache/dino_wm/models/visual_world_model.py": {
+      "exists": true,
+      "sha256": "931d44c0d541d95be8236f65247de9b40ac3843fe047c1a44d4a2482d1bf636f",
+      "bytes": 13050
+    },
+    ".cache/dino_wm/models/vit.py": {
+      "exists": true,
+      "sha256": "60c77bdb03f3b2d565bfdb1695c9c193a802236763d33a03e79ed382b51f0670",
+      "bytes": 3936
+    },
+    ".cache/dino_wm/models/vqvae.py": {
+      "exists": true,
+      "sha256": "377005da5c79355da6c7db88eded7a04e432c29ddf4279ea89e5364730ff1461",
+      "bytes": 7425
+    },
+    "integrations/dino_wm/__init__.py": {
+      "exists": true,
+      "sha256": "d946e41a7a5a429cf54f5ea4b0934e33e43bae9dbf90b8221cba7c38302a1d35",
+      "bytes": 122
+    },
+    "integrations/dino_wm/adapter.py": {
+      "exists": true,
+      "sha256": "d13a5ac4d890bb95a7331c01520226fd9510b297982be3e345a137fbb6bcb87b",
+      "bytes": 14792
+    },
+    "integrations/dino_wm/attention.py": {
+      "exists": true,
+      "sha256": "0f1158c2ef9a2bfee64258dc4eff54ee82bc874cfe5d56cbcd17bf49a4df83da",
+      "bytes": 1150
+    },
+    "integrations/dino_wm/attention_probe.py": {
+      "exists": true,
+      "sha256": "c64676a6ccb0e5ee52cd93474acbc221f97bf81ecc37a9ea72483b4578975a6b",
+      "bytes": 4831
+    },
+    "integrations/dino_wm/fetch.py": {
+      "exists": true,
+      "sha256": "d8c8ea05d3e306d7fff8822d2ef3799f59e319674ec7ab8d8f21b4624d58781d",
+      "bytes": 2693
+    },
+    "integrations/dino_wm/planner_probe.py": {
+      "exists": true,
+      "sha256": "6ea056019cc45bd6f719cfdff759683f67ba66116b13359cc4e8e71c5256b4e9",
+      "bytes": 18949
+    },
+    "integrations/dino_wm/smoke.py": {
+      "exists": true,
+      "sha256": "31e4eb8af3d415dff3f03e2649b004eddf4e17d170b86f611839bb05a5b8af85",
+      "bytes": 8009
+    },
+    "pyproject.toml": {
+      "exists": true,
+      "sha256": "b7aafaad6d129f26b25559f713dc89a32ab0cf3d1b4d0951ba47502a4d499d6a",
+      "bytes": 777
+    },
+    "scripts/build_report.py": {
+      "exists": true,
+      "sha256": "38404cb3f7b1127ae81a4181bd8f9f8a068cb54b2a3207da92477d529f8e1f61",
+      "bytes": 31630
+    },
+    "scripts/build_tasks.py": {
+      "exists": true,
+      "sha256": "b13c2933278d4bfec4762d8556881e332b7828a7b9c4c549d38e24f6e6a6ca1f",
+      "bytes": 10956
+    },
+    "scripts/cache_latents.py": {
+      "exists": true,
+      "sha256": "50e99313d68ef19a4b73380dced4bcfb4929500f68949982188b212286ee8aaf",
+      "bytes": 13485
+    },
+    "scripts/calibrate_alarm.py": {
+      "exists": true,
+      "sha256": "e83a1a756f0a9577496f2ceaac456d6e0a79fbc131b7fc866f61b658832941ad",
+      "bytes": 7130
+    },
+    "scripts/check_predictor_precision.py": {
+      "exists": true,
+      "sha256": "7d4c7391208c2393145eaa4116806ed71fae1c4bb44f19c43c7f0952dfa4d11d",
+      "bytes": 2295
+    },
+    "scripts/collect_data.py": {
+      "exists": true,
+      "sha256": "faf805bed30ca7e68e4605c661a16e7e08fa7de5c6ccb02b562ef3483c1b7314",
+      "bytes": 9490
+    },
+    "scripts/evaluate_control.py": {
+      "exists": true,
+      "sha256": "49061933865df0c9e1d02792662ee739d5f40cd117ebec60b64044a752384b4f",
+      "bytes": 15810
+    },
+    "scripts/evaluate_servo.py": {
+      "exists": true,
+      "sha256": "fd881918afa2c548579d952d53f910de83b16ab55cf145eb0022a0a46e83c077",
+      "bytes": 4841
+    },
+    "scripts/freeze_experiment.py": {
+      "exists": true,
+      "sha256": "acdb564391a9cd467b2bc6c0e11984c9a4e125804388bb83c53d4b9cf233e24a",
+      "bytes": 6180
+    },
+    "scripts/package_release.py": {
+      "exists": true,
+      "sha256": "def0eaffd4036804c9e6f7f42736a563c75a916d14c0a8d28f3c01cf99c3852d",
+      "bytes": 1757
+    },
+    "scripts/plot_training.py": {
+      "exists": true,
+      "sha256": "b5e248c02ebb2931082d83cbd167b80ab920b806ca49c56a86de84957ed8002d",
+      "bytes": 3199
+    },
+    "scripts/render_demo.py": {
+      "exists": true,
+      "sha256": "aa459c7cc836a900d49998dc2a58f5c5f0eb4ec5c00a2ac63f8513c9c85857f1",
+      "bytes": 26186
+    },
+    "scripts/run_frozen_evaluation.py": {
+      "exists": true,
+      "sha256": "0bd93c588387fbd23ac64b2d6764cb113a7f3ea330af9c13462bd58789ca8d4a",
+      "bytes": 8493
+    },
+    "scripts/summarize_results.py": {
+      "exists": true,
+      "sha256": "66260bf991307991c4fc2538d425ec4ef26baf5d63b10622cca1ca3699f9c022",
+      "bytes": 36437
+    },
+    "scripts/train_adapter.py": {
+      "exists": true,
+      "sha256": "1609cbf33aaf27dadba2a87185f67ca562807bc511921c5d6a2191bb8320dc2d",
+      "bytes": 10619
+    },
+    "uv.lock": {
+      "exists": true,
+      "sha256": "0b763fd93184aec1c1c3653cafc0167bc4857ff17443cabccf865ea762817e5f",
+      "bytes": 349053
+    },
+    "wm_recovery/__init__.py": {
+      "exists": true,
+      "sha256": "1c55a8735a9c3dc97087e9ba8a4587e910ba6a8ff2a81a6ef4419a3d96ff243e",
+      "bytes": 78
+    },
+    "wm_recovery/adaptation.py": {
+      "exists": true,
+      "sha256": "6d3b36fa0f5f9ba6562af2b2fffd0f11b2e4d8bda6dd59ab39a9996c45cf0ee2",
+      "bytes": 5196
+    },
+    "wm_recovery/analysis.py": {
+      "exists": true,
+      "sha256": "efda7476a03bbcdf6e514d81bd11e2b6f7af884a503223dc25884463cd19cb0c",
+      "bytes": 26102
+    },
+    "wm_recovery/environment.py": {
+      "exists": true,
+      "sha256": "962d154ad69a70e6559ee4cadbc6ca56e3d262d55baef5261dab19822e5a1b1e",
+      "bytes": 14653
+    },
+    "wm_recovery/planning.py": {
+      "exists": true,
+      "sha256": "f13e1fa8808aa1df776546886bc4d530ca9866b060cbc468b3b86c7255b81272",
+      "bytes": 6711
+    },
+    "wm_recovery/precision.py": {
+      "exists": true,
+      "sha256": "08e010d5184d4deea0121aa7adb796c594181020a7c12ae5e9753fc63e33f918",
+      "bytes": 1159
+    },
+    "wm_recovery/provenance.py": {
+      "exists": true,
+      "sha256": "131d1f7350b2503adf3751d7036813e9dbcaa7c6859feec9489107e6014cd77c",
+      "bytes": 16746
+    },
+    "wm_recovery/tasks.py": {
+      "exists": true,
+      "sha256": "ef379a79f432b29dde45778f5c53563e21855b8abbc08bdb4be56dad21232ba2",
+      "bytes": 8591
+    },
+    "contributions/posthoc-stability/collect.py": {
+      "exists": true,
+      "sha256": "7491cc2da92736298bf158c52a1c4f045259a8497095703dc1ba71b52183bb4e",
+      "bytes": 12926
+    },
+    "contributions/posthoc-stability/diagnose.py": {
+      "exists": true,
+      "sha256": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773",
+      "bytes": 36336
+    },
+    "contributions/posthoc-stability/test_collect.py": {
+      "exists": true,
+      "sha256": "702676e5d78168760ab4ead7fd39eb8d2de3b743a1d8f35db826dadec5f328fe",
+      "bytes": 2308
+    },
+    "contributions/posthoc-stability/test_diagnose.py": {
+      "exists": true,
+      "sha256": "d76025c5b217b931ef333d99805ed7848a896dc718739ea11fcf91ee8e8bce7a",
+      "bytes": 9302
+    },
+    "artifacts/dev-residual-fp16/config.json": {
+      "exists": true,
+      "sha256": "5f740ca0ca8a2d43cc3f4842c06d9a7bb2d9c417c669db6ab9140ba28bdfff84",
+      "bytes": 10486
+    },
+    "artifacts/tasks-development/manifest.json": {
+      "exists": true,
+      "sha256": "7bfe729d6ca665e934a5e4d536bd2f1de2378c68acf9ae802f8837250b398cc0",
+      "bytes": 22478
+    },
+    "artifacts/tasks-development/task_000300.npz": {
+      "exists": true,
+      "sha256": "7c89b5d1fa41e319cdf1e4ab1a1c57350d3c7097283296f497c29d1d07a20fa7",
+      "bytes": 23674
+    },
+    "artifacts/tasks-development/task_000301.npz": {
+      "exists": true,
+      "sha256": "77e71e14020377b817c540487e792892d8eb1f36bd2859928d9a13f5636b948d",
+      "bytes": 21466
+    },
+    "artifacts/tasks-development/task_000304.npz": {
+      "exists": true,
+      "sha256": "46db2932e7e3c1bd30f9da1573a32e63cf8ce129de118d0e7deec0e151136acc",
+      "bytes": 21656
+    },
+    "artifacts/dev-residual-fp16/episodes.jsonl": {
+      "exists": true,
+      "sha256": "3847cdcb175c61a5183e8c977bbaf828109a32ad43ea19b38be94e5c1c41d52b",
+      "bytes": 7769
+    },
+    "artifacts/dev-residual-fp16/clean_300.json": {
+      "exists": true,
+      "sha256": "d614be82751138d5cd18094e009e7c10f440a6716c9cc88bbb18d9bba5c2249c",
+      "bytes": 2168
+    },
+    "artifacts/dev-residual-fp16/clean_300.npz": {
+      "exists": true,
+      "sha256": "415fd0cbdfd0c6adb35c95b1215f2752ad227f59a3a8c0e547dadfe864823cc1",
+      "bytes": 38280
+    },
+    "artifacts/dev-residual-fp16/block_shift_300.json": {
+      "exists": true,
+      "sha256": "8a2092c6f4b51d47a170624e911c0417a974e78caf8dc5a47f1c8e6ccdca1521",
+      "bytes": 3986
+    },
+    "artifacts/dev-residual-fp16/block_shift_300.npz": {
+      "exists": true,
+      "sha256": "f7612708fee4f17b1fc1dfc0ae4b00acb384257413fffc57ffc9565fdc8e0637",
+      "bytes": 57033
+    },
+    "artifacts/dev-residual-fp16/camera_shift_300.json": {
+      "exists": true,
+      "sha256": "8f75d587fabc6a45108bfdc2010731db524dac59d6f78c62e745cab113afa157",
+      "bytes": 2265
+    },
+    "artifacts/dev-residual-fp16/camera_shift_300.npz": {
+      "exists": true,
+      "sha256": "b827fb7a261258d6f1cb55c348f5b37847505b47ea6a1e653b03c85e5a37572e",
+      "bytes": 38256
+    },
+    "artifacts/dev-residual-fp16/clean_301.json": {
+      "exists": true,
+      "sha256": "f33050de42276d1f16ae8b7e46bbde2a727ddb64f959351d7cd886ebe076643b",
+      "bytes": 11325
+    },
+    "artifacts/dev-residual-fp16/clean_301.npz": {
+      "exists": false,
+      "sha256": null,
+      "bytes": null
+    },
+    "artifacts/dev-residual-fp16/block_shift_301.json": {
+      "exists": true,
+      "sha256": "d3bab0a36af8a3c2bff9b25c9e1503279fef8fb22a1ba1f3544ffb674bbb8034",
+      "bytes": 12089
+    },
+    "artifacts/dev-residual-fp16/block_shift_301.npz": {
+      "exists": false,
+      "sha256": null,
+      "bytes": null
+    },
+    "artifacts/dev-residual-fp16/camera_shift_301.json": {
+      "exists": true,
+      "sha256": "0e07baa2ffb4183d31dad672b4330e04bf06b50c0dfedf561320f2ed5d819cbe",
+      "bytes": 11591
+    },
+    "artifacts/dev-residual-fp16/camera_shift_301.npz": {
+      "exists": false,
+      "sha256": null,
+      "bytes": null
+    },
+    "artifacts/dev-residual-fp16/clean_304.json": {
+      "exists": true,
+      "sha256": "0f0dadf65b75650053b1ff1d0da109533105fc46a03ae237f9993196b7e8bed1",
+      "bytes": 3498
+    },
+    "artifacts/dev-residual-fp16/clean_304.npz": {
+      "exists": true,
+      "sha256": "2e8f4f071d785d748fae6953d4291c83c3679efbdccb49ddc48b5918c3609aec",
+      "bytes": 58641
+    },
+    "artifacts/dev-residual-fp16/block_shift_304.json": {
+      "exists": true,
+      "sha256": "ccde1f1350df9ea328bc9754fb7f94b0207da72b7e504f551f4673384d631749",
+      "bytes": 11803
+    },
+    "artifacts/dev-residual-fp16/block_shift_304.npz": {
+      "exists": true,
+      "sha256": "11e106bb3e839eb6a58029310c8ff80008e91f545292db25bab7e57ec6602c61",
+      "bytes": 158785
+    },
+    "artifacts/dev-residual-fp16/camera_shift_304.json": {
+      "exists": true,
+      "sha256": "a854cc94842495cc19bcc85dd496fca93b6529d89afb76f0dc6fbaec7e1db563",
+      "bytes": 2893
+    },
+    "artifacts/dev-residual-fp16/camera_shift_304.npz": {
+      "exists": true,
+      "sha256": "cd6765e39af41449fe1e96c720c109ea07d41aff289696d1667077e4f4590938",
+      "bytes": 48524
+    }
+  },
+  "inputs_unchanged": true,
+  "input_mutations": [],
+  "elapsed_seconds": 4.967196417041123,
+  "output_hashes": {
+    "episodes.jsonl": "fcd2b23da1a98f4fa24a317baedaaeffd835b83d8f29664679a3f0cf954f75eb",
+    "failures.json": "27c696705b4608a7f1d85401712c94d424e0fbddf6cce13625ffa665f0424b9b",
+    "summary.json": "52c2d750ca9f0d236acb58eb9fea114960a73c57d3f2113010305e2126c3eeef",
+    "REPORT.md": "ab7ed40883311f3b814a9ed40c26d589b5d9cb1103bc4f9aef5db20d7639ec40",
+    "diagnostic-source.py": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773"
+  }
+}

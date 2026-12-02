@@ -1,0 +1,43 @@
+{
+  "schema": "posthoc_provenance_audit_v1",
+  "complete": true,
+  "created_utc": "2026-12-01T15:58:52.908688+00:00",
+  "freeze_sha256": "f86712e802a5f570521ad5016a9f1b096c5501683ce2c4cce5be4e0af1467296",
+  "original_receipt_sha256": "05fc9de02ada2e4f2b28c5442008c25fc04eebc5c41407978842237d7a3e2614",
+  "original_diagnostic_source_sha256": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773",
+  "strict_identity_checker_sha256": "80b044447f92181c61cf2aa9bd02f7339a3aa5318742cf8a31dba564f3f60773",
+  "collector_source_sha256": "6ab573ec12d1e024a0555c15169fb362100a9a7983736794c27c2111a8629785",
+  "run_config_sha256": "ddd3ab3bd2f3f6b831e0b243bca3ee958dd3e3a520d32a2b1a6c5cbca7cc78ff",
+  "full_frozen_model_adapter_calibration_and_source_identity_verified": true,
+  "original_result_outputs_and_nonanalysis_inputs_unchanged": true,
+  "historical_analysis_source_changes": [
+    {
+      "path": "contributions/posthoc-stability/collect.py",
+      "recorded": {
+        "exists": true,
+        "sha256": "7491cc2da92736298bf158c52a1c4f045259a8497095703dc1ba71b52183bb4e",
+        "bytes": 12926
+      },
+      "current": {
+        "exists": true,
+        "sha256": "6ab573ec12d1e024a0555c15169fb362100a9a7983736794c27c2111a8629785",
+        "bytes": 14134
+      }
+    },
+    {
+      "path": "contributions/posthoc-stability/test_collect.py",
+      "recorded": {
+        "exists": true,
+        "sha256": "702676e5d78168760ab4ead7fd39eb8d2de3b743a1d8f35db826dadec5f328fe",
+        "bytes": 2308
+      },
+      "current": {
+        "exists": true,
+        "sha256": "b3fae6d1827ba46fccc1b034911f43b7516b630868fc0a59f6bf417f1dabdba1",
+        "bytes": 3504
+      }
+    }
+  ],
+  "diagnostic_replayed_again": false,
+  "note": "The original analysis version and every mismatch remain intact. This later audit strengthens provenance checks only."
+}

@@ -1,0 +1,84 @@
+{
+  "models": [
+    {
+      "adaptation_seed": 0,
+      "initial_visual_mse": 0.09776403555036361,
+      "selected_visual_mse": 0.09166337055523463,
+      "relative_reduction": 0.062401935034547495,
+      "selected_round": 10,
+      "optimizer_updates": 500,
+      "adapter_sha256": "ae7349f7d73ee071f343c8059df5958eef2b5b0ed0c9f56e9ed768a52bbc5108",
+      "controls": {
+        "true": {
+          "visual_mse": 0.09166337055523463,
+          "proprio_mse": 0.0017262630151200374,
+          "moving_patch_mse": 0.2335780056932106
+        },
+        "shuffled": {
+          "visual_mse": 0.3630036720444031,
+          "proprio_mse": 0.3291012134828508,
+          "moving_patch_mse": 1.3280012791269813
+        },
+        "no_action": {
+          "visual_mse": 0.30685806984547526,
+          "proprio_mse": 0.17205418274019832,
+          "moving_patch_mse": 1.2439559538174292
+        }
+      }
+    },
+    {
+      "adaptation_seed": 1,
+      "initial_visual_mse": 0.09776403555036361,
+      "selected_visual_mse": 0.09169399316808016,
+      "relative_reduction": 0.062088705198308225,
+      "selected_round": 10,
+      "optimizer_updates": 500,
+      "adapter_sha256": "0ca5a47f9b90cd92547df5e467bbc56f5ae664cdfb72e980f25956482622272a",
+      "controls": {
+        "true": {
+          "visual_mse": 0.09169399316808016,
+          "proprio_mse": 0.0018672613246210326,
+          "moving_patch_mse": 0.2339338898128862
+        },
+        "shuffled": {
+          "visual_mse": 0.3621043512308649,
+          "proprio_mse": 0.3273814593041356,
+          "moving_patch_mse": 1.3256734341126064
+        },
+        "no_action": {
+          "visual_mse": 0.3072967945983441,
+          "proprio_mse": 0.17166912227297998,
+          "moving_patch_mse": 1.2456628236325522
+        }
+      }
+    },
+    {
+      "adaptation_seed": 2,
+      "initial_visual_mse": 0.09776403555036361,
+      "selected_visual_mse": 0.09204845524248506,
+      "relative_reduction": 0.05846301531746967,
+      "selected_round": 10,
+      "optimizer_updates": 500,
+      "adapter_sha256": "707644f12bc30846ab7b2b5c3cf8fd998d83ab2e9e0be1b14b0ed8a6804f834d",
+      "controls": {
+        "true": {
+          "visual_mse": 0.09204845524248506,
+          "proprio_mse": 0.0018525476636945125,
+          "moving_patch_mse": 0.23442419661722821
+        },
+        "shuffled": {
+          "visual_mse": 0.36362917373631276,
+          "proprio_mse": 0.32631286655167313,
+          "moving_patch_mse": 1.3271131709635515
+        },
+        "no_action": {
+          "visual_mse": 0.30722401964735113,
+          "proprio_mse": 0.1715224941932508,
+          "moving_patch_mse": 1.244626832515772
+        }
+      }
+    }
+  ],
+  "scope": "Validation prediction results; do not imply a closed-loop success improvement.",
+  "round_definition": "Each recorded epoch is 50 sampled optimizer updates, not a complete dataset pass."
+}

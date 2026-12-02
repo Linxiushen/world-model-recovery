@@ -1,0 +1,9 @@
+{
+  "schema": "world_model_publication_paths_v1",
+  "source_commit": "e34fd388363afd8923143eb4a33dfdc6c4fd04d1",
+  "changed_files": [],
+  "interpretation": "Historical receipts and frozen development config hashes identify original measured bytes. This mapping binds the public path-normalized copies. Scientific source, models, task manifests, episode records and numerical metrics are unchanged.",
+  "omitted_local_links": [
+    ".cache"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "input_shape": [
+    2,
+    3,
+    224,
+    224,
+    3
+  ],
+  "image_preprocessing_vs_upstream_max_abs": 0.0,
+  "proprio_normalization_vs_published_max_abs": 0.0,
+  "scope": "published square PushT image preprocessing, independent of model rollout parity"
+}

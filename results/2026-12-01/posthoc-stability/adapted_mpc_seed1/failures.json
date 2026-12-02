@@ -1,0 +1,459 @@
+{
+  "diagnostic_failures": [
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10009,
+      "condition": "block_shift",
+      "split": "final_test",
+      "assigned": true,
+      "recorded_primary_success": false,
+      "recorded_primary_steps": 75,
+      "replay_verified": false,
+      "hold": null,
+      "mismatches": [
+        {
+          "field": "row[1].coverage",
+          "expected": 0.33711174868714394,
+          "actual": 0.3371117486871439
+        },
+        {
+          "field": "row[2].coverage",
+          "expected": 0.33937450348640463,
+          "actual": 0.3393745034864046
+        },
+        {
+          "field": "episode.max_coverage",
+          "expected": 0.45824342954810304,
+          "actual": 0.45824342954810315
+        }
+      ],
+      "status": "replay_mismatch",
+      "first_hit_step": null,
+      "capture_available": false,
+      "original_full_state_checksum_available": false,
+      "checks": 326,
+      "rgb_frames_checked": 0
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10013,
+      "condition": "block_shift",
+      "split": "final_test",
+      "assigned": true,
+      "recorded_primary_success": false,
+      "recorded_primary_steps": 75,
+      "replay_verified": false,
+      "hold": null,
+      "mismatches": [
+        {
+          "field": "row[0].coverage",
+          "expected": 0.37397188123235114,
+          "actual": 0.37397188123235103
+        },
+        {
+          "field": "episode.max_coverage",
+          "expected": 0.37397188123235114,
+          "actual": 0.37397188123235103
+        }
+      ],
+      "status": "replay_mismatch",
+      "first_hit_step": null,
+      "capture_available": false,
+      "original_full_state_checksum_available": false,
+      "checks": 326,
+      "rgb_frames_checked": 0
+    }
+  ],
+  "recorded_primary_failures": [
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10001,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10001,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10001,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10002,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10003,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10004,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10004,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10005,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10005,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10006,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10006,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10006,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10008,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10009,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10009,
+      "condition": "block_shift",
+      "status": "replay_mismatch"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10009,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10010,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10011,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10011,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10011,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10012,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10013,
+      "condition": "block_shift",
+      "status": "replay_mismatch"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10015,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10016,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10017,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10017,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10017,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10018,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10019,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10020,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10020,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10020,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10021,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10021,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10021,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10023,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10023,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10023,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10024,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10024,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10024,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10025,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10026,
+      "condition": "clean",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10026,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10026,
+      "condition": "camera_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10027,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10028,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    },
+    {
+      "run": "results/2026-12-01/final/adapted_mpc_seed1",
+      "policy": "adapted_mpc",
+      "model_seed": 1,
+      "seed": 10029,
+      "condition": "block_shift",
+      "status": "not_primary_success"
+    }
+  ],
+  "input_mutations": [],
+  "run_errors": []
+}

@@ -1,0 +1,17 @@
+{
+  "true": {
+    "visual_mse": 0.09169399316808016,
+    "proprio_mse": 0.0018672613246210326,
+    "moving_patch_mse": 0.2339338898128862
+  },
+  "shuffled": {
+    "visual_mse": 0.3621043512308649,
+    "proprio_mse": 0.3273814593041356,
+    "moving_patch_mse": 1.3256734341126064
+  },
+  "no_action": {
+    "visual_mse": 0.3072967945983441,
+    "proprio_mse": 0.17166912227297998,
+    "moving_patch_mse": 1.2456628236325522
+  }
+}

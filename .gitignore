@@ -1,0 +1,12 @@
+.venv/
+.cache/
+artifacts/
+!contributions/posthoc-stability/fixtures/artifacts/
+!contributions/posthoc-stability/fixtures/artifacts/**
+__pycache__/
+*.py[cod]
+*.egg-info/
+.DS_Store
+
+dist/
+results/**/*.log

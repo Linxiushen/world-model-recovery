@@ -1,0 +1,56 @@
+{
+  "created_utc": "2026-12-01T15:02:30.632103+00:00",
+  "split": "development",
+  "goal_patch_weight": 0.0,
+  "goal_patch_selection": "Uniform and focused each achieved 9/20 development successes; retain uniform because the extra weighting showed no total success gain.",
+  "precision_selection": {
+    "candidate": "predictor-only fp16 autocast, encoder remains fp32",
+    "requirements": [
+      "At least 9/20 successes on the same development 300\u2013309 clean and block_shift panel",
+      "Validation true-action visual MSE at most 1.02 times matched fp32 merged inference",
+      "Matched actions retain lower validation MSE than shuffled and physical-zero actions"
+    ],
+    "otherwise": "retain fp32",
+    "not_a_numerical_equivalence_claim": true
+  },
+  "fixed_planning": {
+    "candidates": 16,
+    "iterations": 2,
+    "planning_horizon": 2,
+    "batch_size": 8,
+    "proprio_weight": 0.2,
+    "horizon": 75
+  },
+  "final_seeds_unaccessed": [
+    10000,
+    10001,
+    10002,
+    10003,
+    10004,
+    10005,
+    10006,
+    10007,
+    10008,
+    10009,
+    10010,
+    10011,
+    10012,
+    10013,
+    10014,
+    10015,
+    10016,
+    10017,
+    10018,
+    10019,
+    10020,
+    10021,
+    10022,
+    10023,
+    10024,
+    10025,
+    10026,
+    10027,
+    10028,
+    10029
+  ]
+}

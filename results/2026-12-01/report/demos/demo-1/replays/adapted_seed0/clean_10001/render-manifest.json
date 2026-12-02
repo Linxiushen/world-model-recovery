@@ -1,0 +1,57 @@
+{
+  "schema": "recorded_control_demo_v1",
+  "source": {
+    "trace_file": "clean_10001.npz",
+    "trace_sha256": "b78e16c7b31441e15c9144f076c2f8e6adc5a5b3f814c470466775fadaba312c",
+    "rows_file": "clean_10001.json",
+    "rows_sha256": "172810ca6d1e8751d01ae57e57df35860919afc7da161d642950206475fd9424",
+    "config_file": "config.json",
+    "config_sha256": "ddd3ab3bd2f3f6b831e0b243bca3ee958dd3e3a520d32a2b1a6c5cbca7cc78ff",
+    "source_run_complete": true
+  },
+  "policy": "adapted_mpc",
+  "condition": "clean",
+  "seed": 10001,
+  "capture_view": "policy_rgb",
+  "frames": 16,
+  "renderer_source_sha256": "aa459c7cc836a900d49998dc2a58f5c5f0eb4ec5c00a2ac63f8513c9c85857f1",
+  "episode_success": false,
+  "actual_frame_shape": [
+    224,
+    224,
+    3
+  ],
+  "predicted_frame_shape": [
+    224,
+    224,
+    3
+  ],
+  "control_hz": 10,
+  "model_frameskip": 5,
+  "contact_frame_indices": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    15
+  ],
+  "contact_steps": [
+    0,
+    15,
+    30,
+    45,
+    60,
+    75
+  ],
+  "contact_selection": "endpoints, first alarm, first intervention response, then evenly spaced records",
+  "temporal_interpolation": false,
+  "planning_latency_in_playback": false,
+  "initial_forecast_hidden": true,
+  "forecast_error_metric": "visual_latent_mse",
+  "forecast_timing": "explicit prediction_step/predicted_steps when present; otherwise previous actual step + 5",
+  "output_sha256": {
+    "contact-sheet.png": "f1539c9841241c4aceed9afd1ab32ff64ca36dfb07b8a50635c30589315773d3",
+    "index.html": "f7c3d43c5d0e04c2b947d4e5893a1e7aad4add198411bfdfbc404a7fed82fe9e"
+  }
+}

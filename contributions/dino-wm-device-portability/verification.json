@@ -1,0 +1,31 @@
+{
+  "status": "local_review_package_only",
+  "network_requests": false,
+  "upstream_pr_created": false,
+  "source_repository": "https://github.com/gaoyuezhou/dino_wm",
+  "source_revision": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+  "verified_at_utc": "2026-12-01T14:34:48.561199+00:00",
+  "source_models_vit_sha256_before": "60c77bdb03f3b2d565bfdb1695c9c193a802236763d33a03e79ed382b51f0670",
+  "source_models_vit_sha256_after": "60c77bdb03f3b2d565bfdb1695c9c193a802236763d33a03e79ed382b51f0670",
+  "patch_sha256": "e9528d2b48ecf157e4de660d76f8fdccfd17f621058788c18ff15f678a9ac416",
+  "baseline_test_exit_code": 1,
+  "baseline_failure_reason": "Attention constructor unconditionally attempts CUDA allocation",
+  "git_apply_check_exit_code": 0,
+  "git_diff_check_exit_code": 0,
+  "reverse_apply_check_exit_code": 0,
+  "patched_test_exit_code": 0,
+  "patched_cpu_tests_passed": 4,
+  "weights_downloaded": false,
+  "accelerator_used": false,
+  "software": {
+    "python": "3.12.14",
+    "torch": "2.15.0",
+    "einops": "0.8.2"
+  },
+  "temporary_checkouts_removed_on_completion": true,
+  "limitations": [
+    "pinned-source verification only, not an uninspected upstream latest revision",
+    "legacy full-module pickle checkpoints are not migrated by the constructor fix",
+    "meta-device transfer tests buffer movement without executing on CUDA or MPS"
+  ]
+}

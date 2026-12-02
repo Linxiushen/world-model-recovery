@@ -1,0 +1,2631 @@
+{
+  "schema": "development_planner_batch_probe_v1",
+  "complete": true,
+  "task": {
+    "split": "development",
+    "seed": 300,
+    "task_sha256": "7c89b5d1fa41e319cdf1e4ab1a1c57350d3c7097283296f497c29d1d07a20fa7",
+    "manifest_sha256": "7bfe729d6ca665e934a5e4d536bd2f1de2378c68acf9ae802f8837250b398cc0"
+  },
+  "model": {
+    "source_repository": "https://github.com/gaoyuezhou/dino_wm",
+    "source_revision": "0a9492fa12044b852ae9e001cc74604b79c8bb0c",
+    "dino_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+    "archive_sha256": "425b0d8c2a4194d3ec996b553575f69409aa5714176b063d8401789db9179482",
+    "checkpoint_sha256": "e909f0cec958fc0b49a79f2e85730ae6b5f83dee61a224705f91883eb3bb74c5",
+    "encoder_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+    "encoder_source_repository": "https://github.com/facebookresearch/dinov2",
+    "encoder_weights_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth",
+    "source_files_sha256": {
+      "models/visual_world_model.py": "931d44c0d541d95be8236f65247de9b40ac3843fe047c1a44d4a2482d1bf636f",
+      "models/vit.py": "60c77bdb03f3b2d565bfdb1695c9c193a802236763d33a03e79ed382b51f0670",
+      "models/proprio.py": "b0f7c761c45a6a889dc51f6d9cf4539480d1a0bd2bd200ad44c4b9373a573c72",
+      "models/vqvae.py": "377005da5c79355da6c7db88eded7a04e432c29ddf4279ea89e5364730ff1461",
+      "models/dino.py": "acd6a5d9c52704fe3cac2afd867104460fa10abda96fbd70c7816bc93c7eaad8",
+      "datasets/img_transforms.py": "973ab63f5ff29ef371bb4ec0a6bff81f903c8a8bea7eaac14d62c9dace477c57",
+      "datasets/pusht_dset.py": "7e630c07f34f83ed06d6ccd558d189679ab7869a4cd817ad0199d151ffe939e7",
+      "env/pusht/pusht_env.py": "1aaac87d49b619eed2370297d5393cd3e22e22f08bbfb2870ee1422e86ef4c3a"
+    },
+    "checkpoint_epoch": 2,
+    "frameskip": 5,
+    "num_hist": 3,
+    "image_size": 224,
+    "device": "mps",
+    "attention_backend": "sdpa",
+    "attention_implementation_sha256": "0f1158c2ef9a2bfee64258dc4eff54ee82bc874cfe5d56cbcd17bf49a4df83da",
+    "total_parameters": 52319499,
+    "predictor_parameters": 20122600
+  },
+  "adapter_sha256": "ae7349f7d73ee071f343c8059df5958eef2b5b0ed0c9f56e9ed768a52bbc5108",
+  "adapter_merged_for_inference": true,
+  "merged_lora_layers": [
+    "transformer.layers.0.0.to_qkv",
+    "transformer.layers.0.0.to_out.0",
+    "transformer.layers.0.1.net.1",
+    "transformer.layers.0.1.net.4",
+    "transformer.layers.1.0.to_qkv",
+    "transformer.layers.1.0.to_out.0",
+    "transformer.layers.1.1.net.1",
+    "transformer.layers.1.1.net.4",
+    "transformer.layers.2.0.to_qkv",
+    "transformer.layers.2.0.to_out.0",
+    "transformer.layers.2.1.net.1",
+    "transformer.layers.2.1.net.4",
+    "transformer.layers.3.0.to_qkv",
+    "transformer.layers.3.0.to_out.0",
+    "transformer.layers.3.1.net.1",
+    "transformer.layers.3.1.net.4",
+    "transformer.layers.4.0.to_qkv",
+    "transformer.layers.4.0.to_out.0",
+    "transformer.layers.4.1.net.1",
+    "transformer.layers.4.1.net.4",
+    "transformer.layers.5.0.to_qkv",
+    "transformer.layers.5.0.to_out.0",
+    "transformer.layers.5.1.net.1",
+    "transformer.layers.5.1.net.4"
+  ],
+  "planner_config_except_batch_size": {
+    "horizon": 2,
+    "candidates": 16,
+    "iterations": 2,
+    "elites": 5,
+    "seed": 1237,
+    "action_limit": 0.45,
+    "proprio_weight": 0.2,
+    "goal_patch_weight": 0.0,
+    "goal_patch_count": 32
+  },
+  "input_array_sha256": {
+    "history_rgb": "94ef658170badd893737245eaab39a2c13ba4c30e44040e97da4de5feeecfc34",
+    "history_proprio": "4442f5b7dcc15061bb545b90327d6cc7cb4022b07d910892f3d8df66580f8c4f",
+    "history_actions": "056a1e6ef46709e51561c07ec42f7552836fcd9500b3ac24c1bc931acc1e83a1",
+    "goal_rgb": "c252a3cb0ba72af26ef3d9848c654ebcee48fde7ef9d0d79d6828478da0b6805",
+    "goal_proprio": "b5707713e1d974ff0250a543f0c984e38a0da8df3152b3089559efbec58d6b0b"
+  },
+  "source_files_sha256": {
+    "wm_recovery/planning.py": "f13e1fa8808aa1df776546886bc4d530ca9866b060cbc468b3b86c7255b81272",
+    "wm_recovery/adaptation.py": "6d3b36fa0f5f9ba6562af2b2fffd0f11b2e4d8bda6dd59ab39a9996c45cf0ee2",
+    "wm_recovery/precision.py": "08e010d5184d4deea0121aa7adb796c594181020a7c12ae5e9753fc63e33f918",
+    "integrations/dino_wm/adapter.py": "d13a5ac4d890bb95a7331c01520226fd9510b297982be3e345a137fbb6bcb87b",
+    "integrations/dino_wm/attention.py": "0f1158c2ef9a2bfee64258dc4eff54ee82bc874cfe5d56cbcd17bf49a4df83da",
+    "integrations/dino_wm/planner_probe.py": "6ea056019cc45bd6f719cfdff759683f67ba66116b13359cc4e8e71c5256b4e9"
+  },
+  "batch_sizes": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "precisions": [
+    "fp32",
+    "fp16"
+  ],
+  "repeats": 2,
+  "precision_scope": "explicit predictor_precision scopes autocast to planner prediction/cost; shared observation and goal features are cached once in fp32; training remains fp32",
+  "warmup_plans_per_trial": 1,
+  "runs": [
+    {
+      "repeat": 0,
+      "batch_size": 1,
+      "precision": "fp32",
+      "plan_seconds": 2.7023245422169566,
+      "outer_plan_seconds": 2.7023910828866065,
+      "selected_goal_cost": 0.15821300446987152,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 64,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 312032768,
+        "sampled_peak_driver_bytes": 363577344,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 363560960,
+        "sample_count": 405,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 0.0,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.0,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 0.0,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.0,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010224938392639,
+            0.9010224938392639,
+            1.3572850227355957,
+            0.8533650636672974,
+            0.9113795757293701,
+            0.6794584393501282,
+            1.0636308193206787,
+            0.762701153755188,
+            1.201433777809143,
+            0.5532739758491516,
+            1.3834571838378906,
+            1.4917110204696655,
+            1.5127640962600708,
+            0.6923001408576965,
+            1.3077789545059204,
+            1.423010230064392
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5004196166992188,
+            0.9010224938392639,
+            1.3572850227355957,
+            0.3341142237186432,
+            0.697023332118988,
+            0.33271047472953796,
+            0.6565021276473999,
+            0.9240573048591614,
+            0.6363328695297241,
+            0.38649067282676697,
+            0.98453289270401,
+            0.7185779213905334,
+            1.1295579671859741,
+            0.32542362809181213,
+            0.5248427391052246,
+            0.15821300446987152
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "batch_size": 2,
+      "precision": "fp32",
+      "plan_seconds": 3.1673052082769573,
+      "outer_plan_seconds": 3.1673500002361834,
+      "selected_goal_cost": 0.15821298956871033,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 32,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 309116672,
+        "sampled_peak_driver_bytes": 1334558720,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 1334542336,
+        "sample_count": 472,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 1.1920928955078125e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 3.814697265625e-06,
+        "selected_goal_cost_abs_diff": 1.4901161193847656e-08,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 1.1920928955078125e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 3.814697265625e-06,
+        "selected_goal_cost_abs_diff": 1.4901161193847656e-08,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010224342346191,
+            0.9010224342346191,
+            1.3572851419448853,
+            0.8533650636672974,
+            0.9113795161247253,
+            0.6794583797454834,
+            1.0636307001113892,
+            0.762701153755188,
+            1.201433777809143,
+            0.5532739162445068,
+            1.3834573030471802,
+            1.491711139678955,
+            1.5127639770507812,
+            0.6923002004623413,
+            1.3077789545059204,
+            1.4230101108551025
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5004196166992188,
+            0.9010224342346191,
+            1.3572851419448853,
+            0.3341142237186432,
+            0.6970232725143433,
+            0.33271050453186035,
+            0.6565022468566895,
+            0.9240572452545166,
+            0.6363328695297241,
+            0.3864906132221222,
+            0.9845328330993652,
+            0.7185779809951782,
+            1.1295580863952637,
+            0.3254237174987793,
+            0.5248427987098694,
+            0.15821298956871033
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "batch_size": 4,
+      "precision": "fp32",
+      "plan_seconds": 2.510761875193566,
+      "outer_plan_seconds": 2.510823791846633,
+      "selected_goal_cost": 0.15821298956871033,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 16,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 318652416,
+        "sampled_peak_driver_bytes": 1335607296,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 1335590912,
+        "sample_count": 380,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 1.1920928955078125e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 3.814697265625e-06,
+        "selected_goal_cost_abs_diff": 1.4901161193847656e-08,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 1.1920928955078125e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 3.814697265625e-06,
+        "selected_goal_cost_abs_diff": 1.4901161193847656e-08,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010224342346191,
+            0.9010224342346191,
+            1.3572851419448853,
+            0.8533650636672974,
+            0.9113795161247253,
+            0.6794583797454834,
+            1.0636307001113892,
+            0.762701153755188,
+            1.201433777809143,
+            0.5532739162445068,
+            1.3834573030471802,
+            1.491711139678955,
+            1.5127639770507812,
+            0.6923002004623413,
+            1.3077789545059204,
+            1.4230101108551025
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5004196166992188,
+            0.9010224342346191,
+            1.3572851419448853,
+            0.3341142237186432,
+            0.6970232725143433,
+            0.33271050453186035,
+            0.6565022468566895,
+            0.9240572452545166,
+            0.6363328695297241,
+            0.3864906132221222,
+            0.9845328330993652,
+            0.7185779809951782,
+            1.1295580863952637,
+            0.3254237174987793,
+            0.5248427987098694,
+            0.15821298956871033
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "batch_size": 8,
+      "precision": "fp32",
+      "plan_seconds": 2.4585830830037594,
+      "outer_plan_seconds": 2.45861120801419,
+      "selected_goal_cost": 0.15821300446987152,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 8,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 325024256,
+        "sampled_peak_driver_bytes": 1369161728,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 1369145344,
+        "sample_count": 358,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 1.1920928955078125e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 3.814697265625e-06,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 1.1920928955078125e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 3.814697265625e-06,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010224342346191,
+            0.9010224342346191,
+            1.3572851419448853,
+            0.8533650636672974,
+            0.9113795757293701,
+            0.6794583797454834,
+            1.0636307001113892,
+            0.762701153755188,
+            1.201433777809143,
+            0.5532739162445068,
+            1.3834573030471802,
+            1.491711139678955,
+            1.5127639770507812,
+            0.6923002004623413,
+            1.3077789545059204,
+            1.4230101108551025
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5004196166992188,
+            0.9010224342346191,
+            1.3572851419448853,
+            0.3341141939163208,
+            0.697023332118988,
+            0.33271050453186035,
+            0.6565022468566895,
+            0.9240573048591614,
+            0.6363328695297241,
+            0.3864906430244446,
+            0.9845328330993652,
+            0.7185779809951782,
+            1.1295580863952637,
+            0.3254237174987793,
+            0.5248427987098694,
+            0.15821300446987152
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "batch_size": 1,
+      "precision": "fp16",
+      "plan_seconds": 1.7137259999290109,
+      "outer_plan_seconds": 1.713785415980965,
+      "selected_goal_cost": 0.1582695096731186,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 64,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 299256064,
+        "sampled_peak_driver_bytes": 328990720,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 328974336,
+        "sample_count": 257,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 0.0,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.0,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 0.0006701946258544922,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.01593923568725586,
+        "selected_goal_cost_abs_diff": 5.650520324707031e-05,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": false
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010279178619385,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.8532649278640747,
+            0.9112861156463623,
+            0.6793901920318604,
+            1.0636062622070312,
+            0.7626857161521912,
+            1.201290249824524,
+            0.5530977249145508,
+            1.383302927017212,
+            1.4916319847106934,
+            1.5126416683197021,
+            0.6922378540039062,
+            1.307756781578064,
+            1.4225847721099854
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5002589225769043,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.3340495526790619,
+            0.6969457268714905,
+            0.33255743980407715,
+            0.6564154624938965,
+            0.9239827394485474,
+            0.636480987071991,
+            0.38628220558166504,
+            0.9838626980781555,
+            0.7184959650039673,
+            1.129123568534851,
+            0.32515522837638855,
+            0.5250884890556335,
+            0.1582695096731186
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "batch_size": 2,
+      "precision": "fp16",
+      "plan_seconds": 1.1327086249366403,
+      "outer_plan_seconds": 1.1327347089536488,
+      "selected_goal_cost": 0.1582695096731186,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 32,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 298238208,
+        "sampled_peak_driver_bytes": 362545152,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 362528768,
+        "sample_count": 167,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 2.384185791015625e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.0,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 0.0006701946258544922,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.01593923568725586,
+        "selected_goal_cost_abs_diff": 5.650520324707031e-05,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": false
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010279178619385,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.8532649278640747,
+            0.9112861156463623,
+            0.6793901920318604,
+            1.0636063814163208,
+            0.7626856565475464,
+            1.2012903690338135,
+            0.5530977845191956,
+            1.383302927017212,
+            1.4916319847106934,
+            1.5126415491104126,
+            0.6922378540039062,
+            1.307757019996643,
+            1.422584891319275
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5002589225769043,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.3340495526790619,
+            0.6969457268714905,
+            0.33255743980407715,
+            0.6564154624938965,
+            0.9239827394485474,
+            0.6364810466766357,
+            0.38628214597702026,
+            0.9838626980781555,
+            0.7184960246086121,
+            1.129123568534851,
+            0.32515519857406616,
+            0.5250884890556335,
+            0.1582695096731186
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "batch_size": 4,
+      "precision": "fp16",
+      "plan_seconds": 1.2010340420529246,
+      "outer_plan_seconds": 1.2010539593175054,
+      "selected_goal_cost": 0.1582695096731186,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 16,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 321077760,
+        "sampled_peak_driver_bytes": 396099584,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 396083200,
+        "sample_count": 179,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 2.384185791015625e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.0,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 0.0006701946258544922,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.01593923568725586,
+        "selected_goal_cost_abs_diff": 5.650520324707031e-05,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": false
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010279178619385,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.8532649278640747,
+            0.9112861156463623,
+            0.6793901920318604,
+            1.0636063814163208,
+            0.7626856565475464,
+            1.2012903690338135,
+            0.5530977845191956,
+            1.383302927017212,
+            1.4916319847106934,
+            1.5126415491104126,
+            0.6922378540039062,
+            1.307757019996643,
+            1.422584891319275
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5002589225769043,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.3340495526790619,
+            0.6969457268714905,
+            0.33255743980407715,
+            0.6564154624938965,
+            0.9239827394485474,
+            0.6364810466766357,
+            0.38628214597702026,
+            0.9838626980781555,
+            0.7184960246086121,
+            1.129123568534851,
+            0.32515519857406616,
+            0.5250884890556335,
+            0.1582695096731186
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "batch_size": 8,
+      "precision": "fp16",
+      "plan_seconds": 0.9935795832425356,
+      "outer_plan_seconds": 0.9936212077736855,
+      "selected_goal_cost": 0.1582695096731186,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 8,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 325838592,
+        "sampled_peak_driver_bytes": 1369178112,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 1369161728,
+        "sample_count": 150,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 2.384185791015625e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.0,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 0.0006701946258544922,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.01593923568725586,
+        "selected_goal_cost_abs_diff": 5.650520324707031e-05,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": false
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010279178619385,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.8532649278640747,
+            0.9112860560417175,
+            0.6793901920318604,
+            1.0636063814163208,
+            0.7626857161521912,
+            1.2012903690338135,
+            0.5530977845191956,
+            1.383303165435791,
+            1.4916319847106934,
+            1.512641429901123,
+            0.692237913608551,
+            1.307757019996643,
+            1.4225850105285645
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5002589225769043,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.3340495526790619,
+            0.6969457268714905,
+            0.33255743980407715,
+            0.6564154624938965,
+            0.9239827394485474,
+            0.6364810466766357,
+            0.38628214597702026,
+            0.9838626980781555,
+            0.7184960246086121,
+            1.1291234493255615,
+            0.32515522837638855,
+            0.5250884890556335,
+            0.1582695096731186
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "batch_size": 8,
+      "precision": "fp16",
+      "plan_seconds": 1.2993480418808758,
+      "outer_plan_seconds": 1.2993816253729165,
+      "selected_goal_cost": 0.1582695096731186,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 8,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 341108480,
+        "sampled_peak_driver_bytes": 1369178112,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 1369161728,
+        "sample_count": 193,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 2.384185791015625e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.0,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 0.0006701946258544922,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.01593923568725586,
+        "selected_goal_cost_abs_diff": 5.650520324707031e-05,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": false
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010279178619385,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.8532649278640747,
+            0.9112860560417175,
+            0.6793901920318604,
+            1.0636063814163208,
+            0.7626857161521912,
+            1.2012903690338135,
+            0.5530977845191956,
+            1.383303165435791,
+            1.4916319847106934,
+            1.512641429901123,
+            0.692237913608551,
+            1.307757019996643,
+            1.4225850105285645
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5002589225769043,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.3340495526790619,
+            0.6969457268714905,
+            0.33255743980407715,
+            0.6564154624938965,
+            0.9239827394485474,
+            0.6364810466766357,
+            0.38628214597702026,
+            0.9838626980781555,
+            0.7184960246086121,
+            1.1291234493255615,
+            0.32515522837638855,
+            0.5250884890556335,
+            0.1582695096731186
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "batch_size": 4,
+      "precision": "fp16",
+      "plan_seconds": 1.2656075842678547,
+      "outer_plan_seconds": 1.265662958379835,
+      "selected_goal_cost": 0.1582695096731186,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 16,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 309328640,
+        "sampled_peak_driver_bytes": 1335623680,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 1335607296,
+        "sample_count": 187,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 2.384185791015625e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.0,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 0.0006701946258544922,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.01593923568725586,
+        "selected_goal_cost_abs_diff": 5.650520324707031e-05,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": false
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010279178619385,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.8532649278640747,
+            0.9112861156463623,
+            0.6793901920318604,
+            1.0636063814163208,
+            0.7626856565475464,
+            1.2012903690338135,
+            0.5530977845191956,
+            1.383302927017212,
+            1.4916319847106934,
+            1.5126415491104126,
+            0.6922378540039062,
+            1.307757019996643,
+            1.422584891319275
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5002589225769043,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.3340495526790619,
+            0.6969457268714905,
+            0.33255743980407715,
+            0.6564154624938965,
+            0.9239827394485474,
+            0.6364810466766357,
+            0.38628214597702026,
+            0.9838626980781555,
+            0.7184960246086121,
+            1.129123568534851,
+            0.32515519857406616,
+            0.5250884890556335,
+            0.1582695096731186
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "batch_size": 2,
+      "precision": "fp16",
+      "plan_seconds": 1.220641708932817,
+      "outer_plan_seconds": 1.2206637910567224,
+      "selected_goal_cost": 0.1582695096731186,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 32,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 298116352,
+        "sampled_peak_driver_bytes": 362545152,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 362528768,
+        "sample_count": 180,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 2.384185791015625e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.0,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 0.0006701946258544922,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.01593923568725586,
+        "selected_goal_cost_abs_diff": 5.650520324707031e-05,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": false
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010279178619385,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.8532649278640747,
+            0.9112861156463623,
+            0.6793901920318604,
+            1.0636063814163208,
+            0.7626856565475464,
+            1.2012903690338135,
+            0.5530977845191956,
+            1.383302927017212,
+            1.4916319847106934,
+            1.5126415491104126,
+            0.6922378540039062,
+            1.307757019996643,
+            1.422584891319275
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5002589225769043,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.3340495526790619,
+            0.6969457268714905,
+            0.33255743980407715,
+            0.6564154624938965,
+            0.9239827394485474,
+            0.6364810466766357,
+            0.38628214597702026,
+            0.9838626980781555,
+            0.7184960246086121,
+            1.129123568534851,
+            0.32515519857406616,
+            0.5250884890556335,
+            0.1582695096731186
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "batch_size": 1,
+      "precision": "fp16",
+      "plan_seconds": 1.448421707842499,
+      "outer_plan_seconds": 1.4484557081013918,
+      "selected_goal_cost": 0.1582695096731186,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 64,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 307558656,
+        "sampled_peak_driver_bytes": 362545152,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 362528768,
+        "sample_count": 211,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 0.0,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.0,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 0.0006701946258544922,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.01593923568725586,
+        "selected_goal_cost_abs_diff": 5.650520324707031e-05,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": false
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010279178619385,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.8532649278640747,
+            0.9112861156463623,
+            0.6793901920318604,
+            1.0636062622070312,
+            0.7626857161521912,
+            1.201290249824524,
+            0.5530977249145508,
+            1.383302927017212,
+            1.4916319847106934,
+            1.5126416683197021,
+            0.6922378540039062,
+            1.307756781578064,
+            1.4225847721099854
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5002589225769043,
+            0.9010279178619385,
+            1.3571492433547974,
+            0.3340495526790619,
+            0.6969457268714905,
+            0.33255743980407715,
+            0.6564154624938965,
+            0.9239827394485474,
+            0.636480987071991,
+            0.38628220558166504,
+            0.9838626980781555,
+            0.7184959650039673,
+            1.129123568534851,
+            0.32515522837638855,
+            0.5250884890556335,
+            0.1582695096731186
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "batch_size": 8,
+      "precision": "fp32",
+      "plan_seconds": 2.4107210831716657,
+      "outer_plan_seconds": 2.410759708378464,
+      "selected_goal_cost": 0.15821300446987152,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 8,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 379044096,
+        "sampled_peak_driver_bytes": 1369161728,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 1369145344,
+        "sample_count": 359,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 1.1920928955078125e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 3.814697265625e-06,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 1.1920928955078125e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 3.814697265625e-06,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010224342346191,
+            0.9010224342346191,
+            1.3572851419448853,
+            0.8533650636672974,
+            0.9113795757293701,
+            0.6794583797454834,
+            1.0636307001113892,
+            0.762701153755188,
+            1.201433777809143,
+            0.5532739162445068,
+            1.3834573030471802,
+            1.491711139678955,
+            1.5127639770507812,
+            0.6923002004623413,
+            1.3077789545059204,
+            1.4230101108551025
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5004196166992188,
+            0.9010224342346191,
+            1.3572851419448853,
+            0.3341141939163208,
+            0.697023332118988,
+            0.33271050453186035,
+            0.6565022468566895,
+            0.9240573048591614,
+            0.6363328695297241,
+            0.3864906430244446,
+            0.9845328330993652,
+            0.7185779809951782,
+            1.1295580863952637,
+            0.3254237174987793,
+            0.5248427987098694,
+            0.15821300446987152
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "batch_size": 4,
+      "precision": "fp32",
+      "plan_seconds": 3.1715602916665375,
+      "outer_plan_seconds": 3.1715823337435722,
+      "selected_goal_cost": 0.15821298956871033,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 16,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 338477056,
+        "sampled_peak_driver_bytes": 1335607296,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 1335590912,
+        "sample_count": 466,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 1.1920928955078125e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 3.814697265625e-06,
+        "selected_goal_cost_abs_diff": 1.4901161193847656e-08,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 1.1920928955078125e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 3.814697265625e-06,
+        "selected_goal_cost_abs_diff": 1.4901161193847656e-08,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010224342346191,
+            0.9010224342346191,
+            1.3572851419448853,
+            0.8533650636672974,
+            0.9113795161247253,
+            0.6794583797454834,
+            1.0636307001113892,
+            0.762701153755188,
+            1.201433777809143,
+            0.5532739162445068,
+            1.3834573030471802,
+            1.491711139678955,
+            1.5127639770507812,
+            0.6923002004623413,
+            1.3077789545059204,
+            1.4230101108551025
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5004196166992188,
+            0.9010224342346191,
+            1.3572851419448853,
+            0.3341142237186432,
+            0.6970232725143433,
+            0.33271050453186035,
+            0.6565022468566895,
+            0.9240572452545166,
+            0.6363328695297241,
+            0.3864906132221222,
+            0.9845328330993652,
+            0.7185779809951782,
+            1.1295580863952637,
+            0.3254237174987793,
+            0.5248427987098694,
+            0.15821298956871033
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "batch_size": 2,
+      "precision": "fp32",
+      "plan_seconds": 3.039035082794726,
+      "outer_plan_seconds": 3.0390921658836305,
+      "selected_goal_cost": 0.15821298956871033,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 32,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 307052288,
+        "sampled_peak_driver_bytes": 1335607296,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 1335590912,
+        "sample_count": 449,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 1.1920928955078125e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 3.814697265625e-06,
+        "selected_goal_cost_abs_diff": 1.4901161193847656e-08,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 1.1920928955078125e-07,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 3.814697265625e-06,
+        "selected_goal_cost_abs_diff": 1.4901161193847656e-08,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010224342346191,
+            0.9010224342346191,
+            1.3572851419448853,
+            0.8533650636672974,
+            0.9113795161247253,
+            0.6794583797454834,
+            1.0636307001113892,
+            0.762701153755188,
+            1.201433777809143,
+            0.5532739162445068,
+            1.3834573030471802,
+            1.491711139678955,
+            1.5127639770507812,
+            0.6923002004623413,
+            1.3077789545059204,
+            1.4230101108551025
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5004196166992188,
+            0.9010224342346191,
+            1.3572851419448853,
+            0.3341142237186432,
+            0.6970232725143433,
+            0.33271050453186035,
+            0.6565022468566895,
+            0.9240572452545166,
+            0.6363328695297241,
+            0.3864906132221222,
+            0.9845328330993652,
+            0.7185779809951782,
+            1.1295580863952637,
+            0.3254237174987793,
+            0.5248427987098694,
+            0.15821298956871033
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "batch_size": 1,
+      "precision": "fp32",
+      "plan_seconds": 3.4544725003652275,
+      "outer_plan_seconds": 3.454510583076626,
+      "selected_goal_cost": 0.15821300446987152,
+      "selected_actions": [
+        [
+          [
+            0.44999998807907104,
+            -0.039738722145557404
+          ],
+          [
+            0.44999998807907104,
+            -0.008691249415278435
+          ],
+          [
+            0.44999998807907104,
+            -0.017688347026705742
+          ],
+          [
+            0.44999998807907104,
+            -0.021856365725398064
+          ],
+          [
+            0.44999998807907104,
+            -0.0594288595020771
+          ]
+        ],
+        [
+          [
+            0.3112473487854004,
+            0.11362379044294357
+          ],
+          [
+            0.31126266717910767,
+            0.12036126106977463
+          ],
+          [
+            0.25113117694854736,
+            0.10385442525148392
+          ],
+          [
+            0.26422610878944397,
+            0.08505743741989136
+          ],
+          [
+            0.270997017621994,
+            0.13750389218330383
+          ]
+        ]
+      ],
+      "model_rollouts": 32,
+      "model_calls": 64,
+      "mps_memory": {
+        "sampled_peak_allocated_bytes": 306148864,
+        "sampled_peak_driver_bytes": 362528768,
+        "allocated_at_start_bytes": 227701760,
+        "driver_at_start_bytes": 362512384,
+        "sample_count": 506,
+        "sampling_interval_s": 0.005,
+        "sampler_error": null,
+        "measurement": "sampled per-process maxima, a lower bound on instantaneous peak; driver includes allocator caches and MPSGraph memory"
+      },
+      "comparison_to_precision_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 0.0,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.0,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "comparison_to_fp32_reference": {
+        "candidate_banks_exactly_equal": true,
+        "candidate_actions_max_abs_diff": 0.0,
+        "candidate_scores_max_abs_diff": 0.0,
+        "selected_actions_exactly_equal": true,
+        "selected_actions_max_abs_diff": 0.0,
+        "selected_forecast_max_abs_diff": 0.0,
+        "selected_goal_cost_abs_diff": 0.0,
+        "atol": 5e-05,
+        "rtol": 0.0003,
+        "grouping_only_confirmed": true
+      },
+      "iterations": [
+        {
+          "candidate_bank_sha256": "50647f51178535f3684b63241dda52e8eee11b9f82cc16e5e73e81323f838d24",
+          "scores": [
+            0.9010224938392639,
+            0.9010224938392639,
+            1.3572850227355957,
+            0.8533650636672974,
+            0.9113795757293701,
+            0.6794584393501282,
+            1.0636308193206787,
+            0.762701153755188,
+            1.201433777809143,
+            0.5532739758491516,
+            1.3834571838378906,
+            1.4917110204696655,
+            1.5127640962600708,
+            0.6923001408576965,
+            1.3077789545059204,
+            1.423010230064392
+          ],
+          "winner": 9,
+          "elites": [
+            9,
+            5,
+            13,
+            7,
+            3
+          ]
+        },
+        {
+          "candidate_bank_sha256": "44798a36331b8ff23ae70acf467cc1c1f2492af9fa5a778a6dff2e80208eb76f",
+          "scores": [
+            0.5004196166992188,
+            0.9010224938392639,
+            1.3572850227355957,
+            0.3341142237186432,
+            0.697023332118988,
+            0.33271047472953796,
+            0.6565021276473999,
+            0.9240573048591614,
+            0.6363328695297241,
+            0.38649067282676697,
+            0.98453289270401,
+            0.7185779213905334,
+            1.1295579671859741,
+            0.32542362809181213,
+            0.5248427391052246,
+            0.15821300446987152
+          ],
+          "winner": 15,
+          "elites": [
+            15,
+            13,
+            5,
+            3,
+            9
+          ]
+        }
+      ]
+    }
+  ],
+  "timing_scope": "full CEM plan on cached initial observation/goal latents; encoding, model loading, warmups and output serialization excluded",
+  "ordering": "precision then batch in requested order in even repetitions, full reverse in odd repetitions",
+  "limitation": "one fixed initial development state; repeatable candidate equality does not establish identical batching decisions across every closed-loop state",
+  "precision_reference_trials": {
+    "fp32": {
+      "repeat": 0,
+      "batch_size": 1
+    },
+    "fp16": {
+      "repeat": 0,
+      "batch_size": 1
+    }
+  },
+  "fp32_reference_trial": {
+    "repeat": 0,
+    "batch_size": 1,
+    "precision": "fp32"
+  },
+  "summary": [
+    {
+      "batch_size": 1,
+      "precision": "fp32",
+      "median_plan_seconds": 3.078398521291092,
+      "grouping_only_confirmed_all_repeats": true,
+      "fp32_reference_actions_unchanged_all_repeats": true,
+      "fp32_reference_numerically_equivalent_all_repeats": true,
+      "fp32_reference_forecast_max_abs_diff": 0.0,
+      "max_sampled_mps_driver_bytes": 363577344
+    },
+    {
+      "batch_size": 2,
+      "precision": "fp32",
+      "median_plan_seconds": 3.1031701455358416,
+      "grouping_only_confirmed_all_repeats": true,
+      "fp32_reference_actions_unchanged_all_repeats": true,
+      "fp32_reference_numerically_equivalent_all_repeats": true,
+      "fp32_reference_forecast_max_abs_diff": 3.814697265625e-06,
+      "max_sampled_mps_driver_bytes": 1335607296
+    },
+    {
+      "batch_size": 4,
+      "precision": "fp32",
+      "median_plan_seconds": 2.841161083430052,
+      "grouping_only_confirmed_all_repeats": true,
+      "fp32_reference_actions_unchanged_all_repeats": true,
+      "fp32_reference_numerically_equivalent_all_repeats": true,
+      "fp32_reference_forecast_max_abs_diff": 3.814697265625e-06,
+      "max_sampled_mps_driver_bytes": 1335607296
+    },
+    {
+      "batch_size": 8,
+      "precision": "fp32",
+      "median_plan_seconds": 2.4346520830877125,
+      "grouping_only_confirmed_all_repeats": true,
+      "fp32_reference_actions_unchanged_all_repeats": true,
+      "fp32_reference_numerically_equivalent_all_repeats": true,
+      "fp32_reference_forecast_max_abs_diff": 3.814697265625e-06,
+      "max_sampled_mps_driver_bytes": 1369161728
+    },
+    {
+      "batch_size": 1,
+      "precision": "fp16",
+      "median_plan_seconds": 1.581073853885755,
+      "grouping_only_confirmed_all_repeats": true,
+      "fp32_reference_actions_unchanged_all_repeats": true,
+      "fp32_reference_numerically_equivalent_all_repeats": false,
+      "fp32_reference_forecast_max_abs_diff": 0.01593923568725586,
+      "max_sampled_mps_driver_bytes": 362545152
+    },
+    {
+      "batch_size": 2,
+      "precision": "fp16",
+      "median_plan_seconds": 1.1766751669347286,
+      "grouping_only_confirmed_all_repeats": true,
+      "fp32_reference_actions_unchanged_all_repeats": true,
+      "fp32_reference_numerically_equivalent_all_repeats": false,
+      "fp32_reference_forecast_max_abs_diff": 0.01593923568725586,
+      "max_sampled_mps_driver_bytes": 362545152
+    },
+    {
+      "batch_size": 4,
+      "precision": "fp16",
+      "median_plan_seconds": 1.2333208131603897,
+      "grouping_only_confirmed_all_repeats": true,
+      "fp32_reference_actions_unchanged_all_repeats": true,
+      "fp32_reference_numerically_equivalent_all_repeats": false,
+      "fp32_reference_forecast_max_abs_diff": 0.01593923568725586,
+      "max_sampled_mps_driver_bytes": 1335623680
+    },
+    {
+      "batch_size": 8,
+      "precision": "fp16",
+      "median_plan_seconds": 1.1464638125617057,
+      "grouping_only_confirmed_all_repeats": true,
+      "fp32_reference_actions_unchanged_all_repeats": true,
+      "fp32_reference_numerically_equivalent_all_repeats": false,
+      "fp32_reference_forecast_max_abs_diff": 0.01593923568725586,
+      "max_sampled_mps_driver_bytes": 1369178112
+    }
+  ],
+  "source_files_unchanged_during_probe": true,
+  "fastest_grouping_equivalent_configuration_on_this_probe": {
+    "batch_size": 8,
+    "precision": "fp16",
+    "median_plan_seconds": 1.1464638125617057,
+    "grouping_only_confirmed_all_repeats": true,
+    "fp32_reference_actions_unchanged_all_repeats": true,
+    "fp32_reference_numerically_equivalent_all_repeats": false,
+    "fp32_reference_forecast_max_abs_diff": 0.01593923568725586,
+    "max_sampled_mps_driver_bytes": 1369178112
+  },
+  "fastest_fp32_equivalent_configuration_on_this_probe": {
+    "batch_size": 8,
+    "precision": "fp32",
+    "median_plan_seconds": 2.4346520830877125,
+    "grouping_only_confirmed_all_repeats": true,
+    "fp32_reference_actions_unchanged_all_repeats": true,
+    "fp32_reference_numerically_equivalent_all_repeats": true,
+    "fp32_reference_forecast_max_abs_diff": 3.814697265625e-06,
+    "max_sampled_mps_driver_bytes": 1369161728
+  },
+  "precision_adoption": "not applied; fp16 requires separate quality assessment even if this single-state action is unchanged",
+  "candidate_banks_sha256": "05fedab3183a1b771d0580c7bb31b17769aa82a687651b4451ce7f579d54d450"
+}

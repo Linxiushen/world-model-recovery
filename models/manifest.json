@@ -1,0 +1,63 @@
+{
+  "schema": "world_model_recovery_adapter_bundle_v1",
+  "base_weights_included": false,
+  "type": "LoRA residual matrices only",
+  "models": [
+    {
+      "adaptation_seed": 0,
+      "file": "models/seed0/adapter.pt",
+      "bytes": 959443,
+      "sha256": "ae7349f7d73ee071f343c8059df5958eef2b5b0ed0c9f56e9ed768a52bbc5108",
+      "calibration_sha256": "9eb547bda6f0330db2b8baf22d2874161b9bf485c012727ae0cedac7f1408c83",
+      "calibrations": {
+        "fp32": {
+          "file": "models/seed0/calibration.json",
+          "sha256": "37326d6471e162ba0fd77bf4c7226415cec21a9abc72cd54bb2c86e7ab354b2f"
+        },
+        "fp16": {
+          "file": "models/seed0/calibration-fp16.json",
+          "sha256": "9eb547bda6f0330db2b8baf22d2874161b9bf485c012727ae0cedac7f1408c83"
+        }
+      },
+      "selected_calibration": "models/seed0/calibration-fp16.json"
+    },
+    {
+      "adaptation_seed": 1,
+      "file": "models/seed1/adapter.pt",
+      "bytes": 959443,
+      "sha256": "0ca5a47f9b90cd92547df5e467bbc56f5ae664cdfb72e980f25956482622272a",
+      "calibration_sha256": "b1ed955a7c03298c22ea5418aca914ed6d7d4b2a8d0a30c9a57e7904988dcf32",
+      "calibrations": {
+        "fp32": {
+          "file": "models/seed1/calibration.json",
+          "sha256": "c3fabeaab3fab123bd847bd83fa8769fa2833522b0e9712fdb1c79d73df5e763"
+        },
+        "fp16": {
+          "file": "models/seed1/calibration-fp16.json",
+          "sha256": "b1ed955a7c03298c22ea5418aca914ed6d7d4b2a8d0a30c9a57e7904988dcf32"
+        }
+      },
+      "selected_calibration": "models/seed1/calibration-fp16.json"
+    },
+    {
+      "adaptation_seed": 2,
+      "file": "models/seed2/adapter.pt",
+      "bytes": 959443,
+      "sha256": "707644f12bc30846ab7b2b5c3cf8fd998d83ab2e9e0be1b14b0ed8a6804f834d",
+      "calibration_sha256": "5d5f53019379b52df0c26d36365c4fb716b51cbd3bb90f146a564d6a99d1e977",
+      "calibrations": {
+        "fp32": {
+          "file": "models/seed2/calibration.json",
+          "sha256": "80ce07a576476fc696460a7d6679f4a4553b891d743f78395235219ec3e05eb8"
+        },
+        "fp16": {
+          "file": "models/seed2/calibration-fp16.json",
+          "sha256": "5d5f53019379b52df0c26d36365c4fb716b51cbd3bb90f146a564d6a99d1e977"
+        }
+      },
+      "selected_calibration": "models/seed2/calibration-fp16.json"
+    }
+  ],
+  "selected_predictor_precision": "fp16",
+  "encoder_precision": "fp32"
+}

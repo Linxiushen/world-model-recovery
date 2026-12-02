@@ -1,0 +1,25 @@
+{
+  "schema": "recorded_gallery_qa_v1",
+  "checked_utc": "2026-12-01T16:00:29.865488+00:00",
+  "available_traces": 27,
+  "expected_traces": 27,
+  "unique_slots": 27,
+  "source_and_output_hashes_match": true,
+  "same_freeze_identity": true,
+  "frozen_renderer_unchanged": true,
+  "all_declared_links_exist": true,
+  "partial_endpoints": 11,
+  "browser_checks": [
+    "Chinese index and 27/27 status rendered",
+    "All three policy options connected to correct recorded replay",
+    "Missing slots were explicit before completion",
+    "Source policy/condition/seed matches selected parent metadata",
+    "Adapted camera task10002 final Forecast=Actual=15",
+    "Residual camera task10002 at t5 displays recorded ALARM and error 1.079732",
+    "Partial baseline block task10000 Forecast20 Actual18 residual unavailable",
+    "Actual 2.10px physical disturbance is displayed",
+    "Oracle termination and image/proprio goal boundary visibly documented"
+  ],
+  "artifact_only_fix": "Replaced lazy reused iframe with eager new iframe per selection to prevent stale replay during rapid selector changes.",
+  "scope": "This verifies the fixed recorded gallery, not full experiment completion or adaptation benefit."
+}
